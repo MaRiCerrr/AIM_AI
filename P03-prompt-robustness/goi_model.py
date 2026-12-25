@@ -46,22 +46,26 @@ def render(template, values):
     return VARIABLE.sub(lambda m: escape(values[m[1]]), template)
 
 
-def call(version, values, call_model, **info):
-    """Điền prompt, gọi model và ghi log. info là thông tin thêm như model, effort, mã ca."""
-    template, meta = load_template(version)
-    prompt = render(template, values)
+def send(prompt, meta, call_model, **info):
+    """Gọi model với prompt đã điền và ghi một dòng log. info là thông tin thêm như model, effort, mã ca."""
     row = {"time": time.strftime("%Y-%m-%dT%H:%M:%S%z"), **meta, **info,
            "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest()}
     try:
         output = call_model(prompt)
         row["status"] = "ok"
         return output
-    except Exception as e:
+    except BaseException as e:
         row["status"] = f"lỗi: {type(e).__name__}"
         raise
     finally:
         with LOG.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def call(version, values, call_model, **info):
+    """Điền prompt, gọi model và ghi log."""
+    template, meta = load_template(version)
+    return send(render(template, values), meta, call_model, **info)
 
 
 def main():
