@@ -8,7 +8,7 @@ Bài thực hành của Viet trong chương trình AIM (lộ trình AI Augmented
 | Mã | Phần | Thư mục | Trạng thái |
 |---|---|---|---|
 | P01 | Instruction & context design | [`P01-ac-extraction/`](P01-ac-extraction/) | Đang làm, hạn 01/01/2027 |
-| P02 | Few-shot examples | [`P02-few-shot-examples/`](P02-few-shot-examples/) | Chưa bắt đầu |
+| P02 | Few-shot examples | [`P02-few-shot-examples/`](P02-few-shot-examples/) | Chờ mentor duyệt |
 | P03 | Prompt robustness | [`P03-prompt-robustness/`](P03-prompt-robustness/) | Chưa bắt đầu |
 
 **Qua module khi:** ít nhất 90% output đúng schema trên bộ đánh giá (ngưỡng do team đặt) và tốt hơn rõ so với phiên bản prompt trước trên tập holdout.
