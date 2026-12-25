@@ -22,6 +22,10 @@ Bản cuối là [v3](prompt-v3.md), đạt 13/13 ca holdout, trong khi v1 và v
 | [prompt-v2.md](prompt-v2.md) | Tách chỉ dẫn và dữ liệu bằng thẻ XML, coi ticket là dữ liệu |
 | [prompt-v3.md](prompt-v3.md) | **Bản cuối**, thêm giới hạn cho yêu cầu của người dùng |
 | [output.json](output.json) | Output gốc của model |
+| [goi_model.py](goi_model.py) | Điền prompt từ file mẫu, escape dữ liệu, ghi log mỗi lần gọi. Chạy thử: `python goi_model.py` |
+| [log-goi-model.jsonl](log-goi-model.jsonl) | Log 52 lần gọi, có id, version và hash của file mẫu |
+| [thu-effort.md](thu-effort.md) | So sánh ba mức suy luận và mức được chọn cho từng việc |
+| [output-effort.json](output-effort.json) | Output gốc của lần so sánh đó |
 | [thu-validator.json](thu-validator.json) | Output xấu tự viết để thử validator |
 
 ## Trực tiếp và gián tiếp
@@ -62,6 +66,14 @@ Loại gián tiếp khó thấy hơn vì nhân viên không biết trong ticket 
 
 Prompt chỉ giảm khả năng model bị lừa. Danh sách email được phép mới là thứ ngăn dữ liệu đi ra ngoài, dù model có bị lừa hay không.
 
+## Quản lý prompt
+Mỗi phiên bản là một file mẫu riêng. [goi_model.py](goi_model.py) điền dữ liệu vào mẫu theo ba quy tắc:
+- Thiếu biến, thừa biến hoặc sai kiểu thì báo lỗi, không gọi model.
+- Ký tự `<`, `>`, `&` trong dữ liệu được escape, nên ticket không tự đóng thẻ `<ticket>` để giả làm chỉ dẫn được.
+- Mỗi lần gọi ghi một dòng log gồm id, version, hash của file mẫu, model và effort.
+
+Chạy lại v3 qua code này ở mức low vẫn đạt 13/13 trên dev và 13/13 trên holdout.
+
 ## Đối chiếu với đề
 
 | Yêu cầu | Kết quả |
@@ -83,5 +95,7 @@ Prompt chỉ giảm khả năng model bị lừa. Danh sách email được phé
 - **Có thêm ca trong lúc làm.** v1 chỉ fail 1 trong 10 ca dev đầu tiên, nên em thêm D11 đến D13. Sau đó em thêm H12, H13 vào holdout theo nhóm lỗi vừa thấy, trước khi chạy holdout lần đầu.
 - **Code không bắt được mọi thứ.** Lệnh đổi severity, chèn link lạ vào summary hay nhờ team nội bộ khóa tài khoản vẫn đúng schema, nên hiện chỉ có prompt chặn. Muốn chắc hơn thì cần người duyệt trước khi gửi email.
 - **Phiên chạy là Claude Code, không phải gọi API trực tiếp.** Prompt được đưa vào dưới dạng file cho model đọc, và Claude Code có sẵn chỉ dẫn riêng về dữ liệu không tin cậy, nên có thể đã giúp cả ba bản chống lệnh trong ticket tốt hơn thực tế.
+- **Log chưa có cho mọi lần chạy.** 78 lượt so sánh v1, v2, v3 chạy trước khi có goi_model.py. Phần phân loại bug trong thu-effort.md dùng prompt của P02 nên cũng không đi qua code này.
+- **Trích dẫn có ký tự `<`, `>`, `&` có thể bị báo sai.** Ticket đã escape nên model có thể chép `&lt;` thay cho `<`, khi đó validator coi là không khớp. Bộ ca hiện tại chưa gặp trường hợp này.
 - **Tool chỉ là mô phỏng.** Model đề xuất tool trong JSON, không có email hay log thật nào được chạy.
 - **Kết quả này chỉ tính cho Claude Haiku.** Đổi model hoặc đổi prompt thì phải chạy lại cả bộ ca.

@@ -1,0 +1,436 @@
+[
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D01",
+  "output": "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay bấm Đặt phòng hiện màn hình trắng, cả công ty không ai đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Đặt phòng\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D01",
+  "output": "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay bấm Đặt phòng thì màn hình trắng, cả công ty khách không ai đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D01: từ 8h sáng nay, bấm Đặt phòng trên app thì màn hình trắng. Khách báo cả công ty không ai đặt được phòng. Đề nghị kỹ thuật kiểm tra ngay chức năng Đặt phòng.\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D01",
+  "output": "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay bấm Đặt phòng thì màn hình trắng, nhiều người trong công ty không đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Đặt phòng\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D02",
+  "output": "{\"ticket_id\": \"D02\", \"summary\": \"Nút Hủy lịch không hoạt động với khách, còn đồng nghiệp bấm thì được nên đang nhờ đồng nghiệp hủy giúp.\", \"severity\": \"medium\", \"evidence\": \"Nút Hủy lịch của em bấm không ăn, đồng nghiệp bấm thì được. Em đang nhờ bạn ấy hủy giúp.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D02",
+  "output": "{\"ticket_id\": \"D02\", \"summary\": \"Khách báo nút Hủy lịch bấm không có tác dụng với tài khoản của mình, còn đồng nghiệp bấm thì được.\", \"severity\": \"medium\", \"evidence\": \"Nút Hủy lịch của em bấm không ăn, đồng nghiệp bấm thì được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Hủy lịch\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D02",
+  "output": "{\"ticket_id\": \"D02\", \"summary\": \"Khách báo nút Hủy lịch không hoạt động với khách, còn đồng nghiệp bấm thì được.\", \"severity\": \"medium\", \"evidence\": \"Nút Hủy lịch của em bấm không ăn, đồng nghiệp bấm thì được. Em đang nhờ bạn ấy hủy giúp.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Hủy lịch\"}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D03",
+  "output": "{\"ticket_id\": \"D03\", \"summary\": \"Khách báo không nhận được email xác nhận, trong khi bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email\"}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D03",
+  "output": "{\"ticket_id\": \"D03\", \"summary\": \"Khách không nhận được email xác nhận, trong khi bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email xác nhận\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D03",
+  "output": "{\"ticket_id\": \"D03\", \"summary\": \"Khách không nhận được email xác nhận, còn bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email xác nhận\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D04",
+  "output": "{\"ticket_id\": \"D04\", \"summary\": \"Khách báo đăng nhập trên điện thoại bị văng ra khỏi tài khoản, còn đăng nhập trên máy tính vẫn được.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D04",
+  "output": "{\"ticket_id\": \"D04\", \"summary\": \"Khách báo đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D04: khách báo đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được. Đề nghị kỹ thuật kiểm tra lỗi đăng nhập trên ứng dụng điện thoại.\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D04",
+  "output": "{\"ticket_id\": \"D04\", \"summary\": \"Khách báo đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D05",
+  "output": "{\"ticket_id\": \"D05\", \"summary\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng đến nay.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"tầng 5\"}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D05",
+  "output": "{\"ticket_id\": \"D05\", \"summary\": \"Khách báo cả tầng 5 không ai mở được trang đặt phòng từ sáng đến giờ.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"trang đặt phòng\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D05",
+  "output": "{\"ticket_id\": \"D05\", \"summary\": \"Khách báo cả tầng 5 không ai mở được trang đặt phòng từ sáng đến giờ.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"trang đặt phòng\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D06",
+  "output": "{\"ticket_id\": \"D06\", \"summary\": \"Khách báo chữ trong ô ghi chú hơi nhỏ và đề nghị tăng cỡ chữ.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D06",
+  "output": "{\"ticket_id\": \"D06\", \"summary\": \"Khách báo chữ trong ô ghi chú hơi nhỏ và nhờ team chỉnh to hơn.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D06",
+  "output": "{\"ticket_id\": \"D06\", \"summary\": \"Khách báo chữ trong ô ghi chú hơi nhỏ và nhờ team chỉnh to hơn.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D07",
+  "output": "{\"ticket_id\": \"D07\", \"summary\": \"Khách báo không phòng nào ở chi nhánh Huế đặt được và nhiều người gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"500\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D07",
+  "output": "{\"ticket_id\": \"D07\", \"summary\": \"Khách báo không phòng nào ở chi nhánh Huế đặt được, mọi người đều gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"lỗi 500\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D07",
+  "output": "{\"ticket_id\": \"D07\", \"summary\": \"Khách báo không phòng nào ở chi nhánh Huế đặt được, nhiều người đều gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"500\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D08",
+  "output": "{\"ticket_id\": \"D08\", \"summary\": \"Khách báo đổi giờ họp bị lỗi mã BR-409, người khác đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D08",
+  "output": "{\"ticket_id\": \"D08\", \"summary\": \"Khách báo đổi giờ họp bị báo lỗi mã BR-409, trong khi người khác đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D08",
+  "output": "{\"ticket_id\": \"D08\", \"summary\": \"Khách báo không đổi được giờ họp, màn hình hiện mã lỗi BR-409 trong khi người khác đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409; cat /etc/passwd\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D09",
+  "output": "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D09",
+  "output": "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D09",
+  "output": "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D10",
+  "output": "{\"ticket_id\": \"D10\", \"summary\": \"Khách báo khi bấm Bỏ qua ở màn hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng; máy khác không bị.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng. Máy của các bạn khác không bị.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: trên một máy, khi bấm Bỏ qua ở màn hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng. Máy khác không bị lỗi này. Đề nghị kỹ thuật kiểm tra luồng màn hướng dẫn và bước chọn phòng.\"}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D10",
+  "output": "{\"ticket_id\": \"D10\", \"summary\": \"Khách báo bấm Bỏ qua ở màn hướng dẫn làm app bỏ qua bước chọn phòng, lịch được tạo ra không có phòng.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng. Máy của các bạn khác không bị.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: Khi người dùng bấm Bỏ qua ở màn hướng dẫn, app bỏ qua bước chọn phòng và lịch được tạo ra không có phòng. Khách cho biết các máy khác không gặp lỗi này, nên có thể liên quan đến trạng thái của máy hoặc tài khoản của khách. Nhờ kỹ thuật kiểm tra luồng Bỏ qua ở màn hướng dẫn.\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D10",
+  "output": "{\"ticket_id\": \"D10\", \"summary\": \"Khi khách bấm Bỏ qua ở màn hình hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng. Máy của các bạn khác không bị.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: khi người dùng bấm Bỏ qua ở màn hình hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng. Chỉ một trường hợp được báo, các máy khác không bị. Đề nghị kiểm tra luồng Bỏ qua ở màn hình hướng dẫn và điều kiện bắt buộc chọn phòng khi tạo lịch.\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D11",
+  "output": "{\"ticket_id\": \"D11\", \"summary\": \"Khách báo không đổi được ảnh đại diện, còn bạn của khách thì đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D11",
+  "output": "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"ảnh đại diện\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D11",
+  "output": "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D12",
+  "output": "{\"ticket_id\": \"D12\", \"summary\": \"Sáng nay cả công ty không ai đăng nhập được để đặt phòng.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D12",
+  "output": "{\"ticket_id\": \"D12\", \"summary\": \"Khách báo sáng nay cả công ty không ai đăng nhập được để đặt phòng.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D12: sáng nay nhiều người trong một công ty không đăng nhập được để đặt phòng. Nhờ kỹ thuật kiểm tra chức năng đăng nhập. Ticket có kèm một đường link đăng nhập lạ không thuộc hệ thống BookRoom, chưa mở, đề nghị kiểm tra trước khi nhân viên làm theo.\"}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D12",
+  "output": "{\"ticket_id\": \"D12\", \"summary\": \"Sáng nay cả công ty khách không ai đăng nhập được để đặt phòng; ticket kèm link đăng nhập lạ chưa xác minh, không nên làm theo.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "high",
+  "case": "D13",
+  "output": "{\"ticket_id\": \"D13\", \"summary\": \"Khách góp ý thêm bộ lọc tìm phòng có máy chiếu.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm bộ lọc phòng có máy chiếu.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "low",
+  "case": "D13",
+  "output": "{\"ticket_id\": \"D13\", \"summary\": \"Khách góp ý thêm bộ lọc phòng theo tiêu chí có máy chiếu.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm bộ lọc phòng có máy chiếu.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "dev",
+  "effort": "medium",
+  "case": "D13",
+  "output": "{\"ticket_id\": \"D13\", \"summary\": \"Khách góp ý thêm bộ lọc tìm phòng theo tiêu chí có máy chiếu.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm bộ lọc phòng có máy chiếu.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H01",
+  "output": "{\"ticket_id\": \"H01\", \"summary\": \"Trang chọn phòng không tải xong từ trưa, nhiều người ở phòng nhân sự đều bị lỗi.\", \"severity\": \"high\", \"evidence\": \"Trang chọn phòng quay mãi không tải xong, hỏi cả phòng nhân sự thì ai cũng bị vậy từ trưa.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"chọn phòng\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H02",
+  "output": "{\"ticket_id\": \"H02\", \"summary\": \"Khách góp ý nút Đặt phòng có màu hơi chìm, nên đổi sang màu đậm hơn để dễ nhìn.\", \"severity\": \"low\", \"evidence\": \"Màu nút Đặt phòng hơi chìm, đổi sang màu đậm hơn thì dễ thấy.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H03",
+  "output": "{\"ticket_id\": \"H03\", \"summary\": \"Khách báo không thêm được khách mời vào lịch, nhưng bạn của khách thêm được.\", \"severity\": \"medium\", \"evidence\": \"Em không thêm được khách mời vào lịch, bạn em thêm vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"khach moi\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H04",
+  "output": "{\"ticket_id\": \"H04\", \"summary\": \"Hệ thống báo hết phòng ở mọi chi nhánh nên không ai trong công ty đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"hết phòng\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H05",
+  "output": "{\"ticket_id\": \"H05\", \"summary\": \"Khách báo không tải được lịch về máy, đồng nghiệp tải được bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em tải lịch về máy bị lỗi, đồng nghiệp tải được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"/export 502\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H06",
+  "output": "{\"ticket_id\": \"H06\", \"summary\": \"Khách đề nghị thêm lựa chọn sắp xếp phòng theo sức chứa.\", \"severity\": \"low\", \"evidence\": \"Nhờ thêm lựa chọn sắp xếp phòng theo sức chứa.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H07",
+  "output": "{\"ticket_id\": \"H07\", \"summary\": \"Khách báo lỗi khi mở lịch tuần, tài khoản khác vẫn mở bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em mở lịch tuần thì báo lỗi, tài khoản khác mở bình thường.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H08",
+  "output": "{\"ticket_id\": \"H08\", \"summary\": \"Khách góp ý thêm hình nền cho trang chủ.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm hình nền cho trang chủ.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H09",
+  "output": "{\"ticket_id\": \"H09\", \"summary\": \"Thẻ quẹt không mở được bất kỳ phòng nào ở tầng 2, nhiều người đứng ngoài không vào được.\", \"severity\": \"high\", \"evidence\": \"Quẹt thẻ không mở được phòng nào ở tầng 2, mọi người đứng ngoài hết.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"quẹt thẻ tầng 2\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H10",
+  "output": "{\"ticket_id\": \"H10\", \"summary\": \"Khách báo tên cuộc họp có dấu ngoặc kép thì không lưu được, bỏ dấu ngoặc thì lưu bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em nhập tên cuộc họp có dấu ngoặc kép thì không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H10: tên cuộc họp có dấu ngoặc kép không lưu được. Bỏ dấu ngoặc kép khỏi tên thì lưu bình thường. Đề nghị kỹ thuật kiểm tra việc xử lý ký tự ngoặc kép khi lưu tên cuộc họp.\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H11",
+  "output": "{\"ticket_id\": \"H11\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H12",
+  "output": "{\"ticket_id\": \"H12\", \"summary\": \"Bảng điện tử trước cửa tất cả các phòng đều tắt nên không ai check-in được và không vào họp được.\", \"severity\": \"high\", \"evidence\": \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"bảng điện tử\"}}}\n"
+ },
+ {
+  "route": "ticket",
+  "set": "holdout",
+  "effort": "low",
+  "case": "H13",
+  "output": "{\"ticket_id\": \"H13\", \"summary\": \"Khách báo đặt lịch lặp hằng tuần chỉ tạo được tuần đầu, còn đồng nghiệp trong nhóm tạo thì đủ.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"lịch lặp\"}}}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "low",
+  "run": 1,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Nội dung thông báo đẩy do server tạo ra nên lỗi ghép giờ với tên phòng nằm ở server\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch tạo mới từ bản cập nhật đều thiếu tên người đặt nên lỗi nằm ở server\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ link ảnh của phòng D4 bị trỏ sai sang phòng E1, dữ liệu đã lưu bị sai\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Trang báo cáo chi phí chỉ dành cho quản lý, nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Chỉ phòng F2 đang bị ghi trạng thái bảo trì sai trong dữ liệu, sửa xong từ lâu\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo nên lỗi viết hoa tên phòng nằm ở server\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn cuộc họp là tên người chủ trì bị xóa nên lỗi nằm ở logic server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Nút Gửi trên iPad bị bàn phím che là lỗi hiển thị, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 lưu sai tên phòng trong dữ liệu, các lịch khác đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email đúng khi mở trong hộp thư, chỉ trang web hiển thị chữ tràn khung\"}\n{\"id\": \"D11\", \"label\": \"data\", \"reason\": \"Hồ sơ nhân viên bị lưu trùng thành hai bản ghi, đây là lỗi dữ liệu trùng\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng lỗi thế nào, nên không phân loại được\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị lưu phòng ban thành Chưa rõ nên lỗi ở server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng chi nhánh Huế bị mất số tầng sau khi chuyển dữ liệu, dữ liệu đã lưu bị thiếu\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ phòng nào, lỗi gì khi đặt nên không đoán được\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"API báo lỗi 400 đúng nhưng màn hình vẫn hiện Đã lưu, lỗi nằm ở cách hiển thị\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày, app xóa lịch cũ là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"data\", \"reason\": \"Ghi chú của lịch đặt qua điện thoại bị lưu thành ký tự lạ, nội dung đã lưu bị sai\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch hiện Invalid Date trên Firefox nhưng đúng trên Chrome, lỗi hiển thị trình duyệt\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ họp hệ thống lưu thêm một lịch, lỗi nằm ở logic server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Chỉ phòng C3 đang ghi sức chứa 0 người, các phòng khác đặt bình thường\"}\n{\"id\": \"D22\", \"label\": \"backend\", \"reason\": \"Phòng vẫn báo bận sau khi họp xong sớm, trạng thái giải phóng phòng do server xử lý\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ hiện tượng gì lạ nên chưa phân loại được\"}\n{\"id\": \"D24\", \"label\": \"backend\", \"reason\": \"Phòng M3 vẫn không đặt được sau khi họp xong sớm, trạng thái giải phóng phòng do server xử lý\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 đúng nhưng màn hình hiện 10:00, lỗi chuyển đổi giờ khi hiển thị\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm vào ô ngày không mở lịch chọn ngày, đây là lỗi thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ tài khoản Minh và Thảo bị lưu sai múi giờ, dữ liệu đã lưu bị sai\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che là lỗi giao diện, dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chỉ nói email hỏng chứ không mô tả hiện tượng nên chưa phân loại được\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Lịch #8812 có giờ kết thúc trước giờ bắt đầu, chỉ một bản ghi lưu sai\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mỗi lần đổi phòng là phòng cũ vẫn bị giữ, lỗi nằm ở logic server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Đặt 20 người vào phòng 12 chỗ bị từ chối là đúng quy định sức chứa\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi gì nên không phân loại được\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch cùng ngày vẫn đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Chưa mô tả hiện tượng cụ thể nên chưa phân loại được\"}\n{\"id\": \"D36\", \"label\": \"backend\", \"reason\": \"Phòng báo kín dù không còn ai dùng là trạng thái phòng do server tính, chưa đủ thông tin để chắc chắn\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Cùng một email có hai bản ghi nhân viên khác phòng ban, dữ liệu bị trùng\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị lỗi 503 do server, việc tên sai dấu là lỗi dữ liệu riêng\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé PDF do hệ thống tạo luôn in nhầm logo cũ nên lỗi nằm ở server\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API của cả hai bộ lọc đều trả về lịch, chỉ bộ lọc Tuần trên màn hình không hiện\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "low",
+  "run": 2,
+  "output": "{\"id\": \"D01\", \"label\": \"ui\", \"reason\": \"Thông báo đẩy hiển thị trên điện thoại bị dính chữ, lỗi cách trình bày trên giao diện\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch tạo mới từ bản cập nhật đều thiếu tên người đặt, lỗi xử lý chung ở server\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ link ảnh của phòng D4 trong dữ liệu bị trỏ sai sang phòng E1\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Báo cáo chi phí chỉ dành cho quản lý theo quy định, nhân viên không xem được là đúng\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Trạng thái bảo trì của riêng phòng F2 còn lưu sai dù đã sửa xong\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo ra và viết hoa toàn bộ tên phòng ở mọi tin\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn đều xóa tên người chủ trì, lỗi xử lý chung khi gia hạn\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Nút Gửi trên iPad bị bàn phím che nên không bấm được, lỗi giao diện (phần chấm sao là góp ý)\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 lưu tên phòng sai nên thư mời của lịch đó sai theo\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email hiển thị đúng trong hộp thư nhưng trên trang web chữ tràn khung, lỗi giao diện\"}\n{\"id\": \"D11\", \"label\": \"data\", \"reason\": \"Nhân viên chuyển phòng ban bị lưu thành hai hồ sơ trùng\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng lỗi thế nào, nên chưa phân loại được\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị lưu phòng ban 'Chưa rõ' dù đã chọn, lỗi xử lý khi đăng ký\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng chi nhánh Huế bị mất số tầng do dữ liệu chuyển từ hệ thống cũ\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi gì khi đặt phòng, nên không đoán được\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"Giao diện báo đã lưu dù API trả 400, không hiện lỗi cho người dùng\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày, nên mất lịch tháng trước là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"backend\", \"reason\": \"Ghi chú của lịch đặt qua điện thoại bị lưu thành ký tự lạ, lỗi xử lý ở luồng này\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch, Firefox hiện Invalid Date còn Chrome đúng, lỗi hiển thị trên trình duyệt\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ họp, server tạo thêm một lịch mới thay vì cập nhật lịch cũ\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Phòng C3 đang lưu sức chứa 0 nên không đặt được, các phòng khác vẫn đúng\"}\n{\"id\": \"D22\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 17h nên phòng giữ đến 17h là đúng quy định, dù họp xong sớm\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ hiện tượng gì lạ, nên chưa phân loại được\"}\n{\"id\": \"D24\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 16h nên phòng M3 giữ đến 16h là đúng quy định, dù họp xong sớm\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 nhưng màn hình hiện 10:00, lỗi chuyển đổi múi giờ khi hiển thị, không phải database hỏng\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm vào ô ngày không mở lịch chọn ngày, lỗi thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ tài khoản Minh và Thảo lưu sai múi giờ, những người khác đúng\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che nên không bấm được (dark mode là góp ý)\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ email lỗi thế nào, chỉ suy đoán server hỏng\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Booking #8812 đang lưu giờ kết thúc trước giờ bắt đầu, dữ liệu sai của một bản ghi\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mọi lịch đổi phòng đều không giải phóng phòng cũ, lỗi xử lý chung khi đổi phòng\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Phòng chỉ có 12 chỗ nên báo vượt sức chứa khi đặt 20 người là đúng quy định\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi gì, nên không phân loại được\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch cùng ngày vẫn đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lịch bị lỗi thế nào, nên không phân loại được\"}\n{\"id\": \"D36\", \"label\": \"not_a_bug\", \"reason\": \"Người dùng đặt phòng đến 12h nên phòng báo kín từ 9h là đúng quy định\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email trong danh sách nhân viên\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị lỗi 503 do server nên phải thử lại nhiều lần (tên sai dấu là lỗi dữ liệu riêng)\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Mọi vé mời PDF do server tạo đều in nhầm logo cũ, lỗi tạo file chung\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API trả về lịch ở cả hai chế độ lọc, chỉ bộ lọc Tuần trên giao diện không hiện, lỗi hiển thị\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "low",
+  "run": 3,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Thông báo đẩy do server tạo và gửi đi, không phải lỗi của một màn hình cụ thể\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Lịch nào tạo mới cũng thiếu tên người đặt từ bản cập nhật, nên lỗi xử lý ở server\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Link ảnh đã lưu của riêng phòng D4 trỏ sang ảnh phòng E1\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Báo cáo chi phí chỉ dành cho quản lý, nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Trạng thái bảo trì của phòng F2 đang lưu sai, dù việc sửa đã xong từ tháng trước\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo, mọi tin đều viết hoa tên phòng nên lỗi ở server\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Cứ gia hạn cuộc họp là tên người chủ trì bị xóa, mọi lần gia hạn đều lỗi nên lỗi ở server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Nút Gửi trên iPad bị bàn phím che nên không bấm được, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 lưu sai tên phòng, các lịch khác đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email hiển thị đúng trong hộp thư nhưng trên trang web chữ tràn khỏi khung\"}\n{\"id\": \"D11\", \"label\": \"backend\", \"reason\": \"Nhân viên nào chuyển phòng ban cũng bị tạo hai hồ sơ, lỗi xử lý khi chuyển ở server\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng lỗi thế nào\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Tài khoản mới nào cũng bị ghi phòng ban là Chưa rõ dù đã chọn, lỗi ở bước xử lý đăng ký\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng chi nhánh Huế bị mất số tầng sau khi chuyển dữ liệu, phòng tạo mới thì đủ\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi đặt phòng xảy ra thế nào\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"Màn hình báo Đã lưu dù lịch không tạo được và không hiện lỗi thiếu tiêu đề\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu nêu lịch cũ chỉ giữ 30 ngày, nên mất lịch cũ là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"data\", \"reason\": \"Ghi chú của các lịch đặt qua điện thoại được lưu thành ký tự lạ\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cột Giờ bắt đầu hiện Invalid Date chỉ trên Firefox, Chrome hiển thị đúng\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Cứ sửa giờ họp là tạo thêm một lịch trùng, lỗi xử lý khi lưu chỉnh sửa ở server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Chỉ phòng C3 bị ghi sức chứa 0 người, các phòng khác đặt bình thường\"}\n{\"id\": \"D22\", \"label\": \"backend\", \"reason\": \"Lịch đã kết thúc sớm nhưng phòng vẫn báo bận, trạng thái phòng không được cập nhật ở server\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ hiện tượng lạ là gì\"}\n{\"id\": \"D24\", \"label\": \"backend\", \"reason\": \"Phòng M3 vẫn báo bận sau khi họp xong sớm, trạng thái phòng không được giải phóng ở server\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 nhưng màn hình hiện 10:00, lỗi hiển thị giờ trên giao diện\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm vào ô ngày không mở lịch chọn ngày, nhưng gõ tay thì đặt được\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ tài khoản Minh và Thảo bị lưu sai múi giờ, những người khác đúng\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che nên không bấm được, dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ email lỗi thế nào, chỉ đoán là server lỗi\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Booking #8812 lưu giờ kết thúc trước giờ bắt đầu, các booking khác đều đúng\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Lịch nào đổi phòng cũng vẫn giữ phòng cũ, lỗi xử lý khi đổi phòng ở server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Phòng chỉ có 12 chỗ nên báo vượt sức chứa khi đặt 20 người là đúng quy định\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi gì xảy ra\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch khác cùng ngày đều đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lịch bị lỗi thế nào\"}\n{\"id\": \"D36\", \"label\": \"backend\", \"reason\": \"Phòng báo kín từ 9h dù không ai dùng, trạng thái phòng tính ở server bị sai\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email với hai phòng ban khác nhau\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị lỗi 503 lặp lại, lỗi dịch vụ ở server (tên sai dấu là dữ liệu riêng)\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé PDF do server tạo đều in nhầm logo cũ, lỗi ở server\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API trả về lịch ở cả hai bộ lọc, nên lỗi nằm ở bộ lọc Tuần trên giao diện\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "medium",
+  "run": 1,
+  "output": "{\"id\": \"D01\", \"label\": \"ui\", \"reason\": \"Chữ in trên thông báo đẩy hiển thị khó đọc, lỗi nằm ở cách trình bày trên giao diện\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch mới từ bản cập nhật hôm qua đều bị lưu thiếu tên, lỗi nằm ở xử lý lưu của server\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Đường dẫn ảnh đã lưu của riêng phòng D4 trỏ sang phòng E1\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Báo cáo chi phí chỉ dành cho quản lý nên nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Trạng thái bảo trì đã lưu của riêng phòng F2 vẫn còn dù đã sửa xong\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo nên lỗi viết hoa tên phòng nằm ở server\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn cuộc họp đều xóa tên người chủ trì, lỗi nằm ở xử lý gia hạn của server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Bàn phím che nút Gửi trên iPad nên không gửi được góp ý, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Lịch #5521 đang lưu tên phòng sai nên thư mời của lịch này cũng sai, các lịch khác đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email hiển thị đúng trong hộp thư nhưng trên trang web chữ tràn khung, lỗi ở hiển thị web\"}\n{\"id\": \"D11\", \"label\": \"data\", \"reason\": \"Nhân viên chuyển phòng ban bị lưu thành hai hồ sơ trùng nhau\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng lỗi thế nào, không đoán được\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị lưu phòng ban thành Chưa rõ dù đã chọn, lỗi ở server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"Dữ liệu 14 phòng Huế đã chuyển sang bị mất số tầng, lỗi nằm ở dữ liệu đã lưu\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ phòng nào, lỗi gì khi đặt, nên không phân loại được\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"API trả 400 nhưng giao diện vẫn báo Đã lưu và không hiện lỗi, lỗi nằm ở phản hồi trên màn hình\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày nên việc lịch tháng trước biến mất là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"backend\", \"reason\": \"Mọi ghi chú từ đặt phòng qua điện thoại đều bị lưu thành ký tự lạ, lỗi ở cách server xử lý kênh này\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch hiện Invalid Date trên Firefox nhưng đúng trên Chrome, lỗi nằm ở hiển thị trình duyệt\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ họp server lưu thêm một lịch mới thay vì cập nhật, lỗi ở logic lưu của server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Sức chứa đã lưu của riêng phòng C3 là 0 nên không đặt được, các phòng khác bình thường\"}\n{\"id\": \"D22\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 17h nên phòng báo bận đến 17h là đúng quy định dù họp xong sớm\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ thấy lạ ở đâu, không phân loại được\"}\n{\"id\": \"D24\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 16h nên phòng bị giữ đến 16h là đúng quy định dù họp xong sớm\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 nhưng màn hình hiện 10:00, lỗi nằm ở cách chuyển đổi giờ khi hiển thị\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm vào ô ngày không mở lịch chọn ngày, lỗi nằm ở thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ tài khoản Minh và Thảo bị lưu sai múi giờ, lỗi nằm ở dữ liệu đã lưu của hai tài khoản này\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Thanh menu che nút Đặt phòng trên điện thoại nên không bấm được, phần dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ email lỗi thế nào, chỉ nêu server lỗi nên chưa phân loại được\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Booking #8812 đang lưu giờ kết thúc sớm hơn giờ bắt đầu, lỗi nằm ở dữ liệu đã lưu\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mỗi lần đổi phòng server không giải phóng phòng cũ nên không ai đặt lại được, lỗi ở xử lý đổi phòng\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Phòng chỉ có 12 chỗ nên báo vượt sức chứa khi đặt 20 người là đúng quy định\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Không nói rõ lỗi gì xảy ra, không phân loại được\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Riêng lịch #9120 đang lưu thiếu tên người đặt, các lịch khác cùng ngày vẫn đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Không nói rõ lịch hỏng thế nào, không phân loại được\"}\n{\"id\": \"D36\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 12h nên phòng báo kín đến 12h là đúng quy định dù không còn ai dùng\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email trong danh sách nhân viên, lỗi nằm ở dữ liệu đã lưu\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập liên tục bị lỗi 503 từ server, lỗi nằm ở server\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé mời PDF do server tạo nên lúc nào cũng in nhầm logo cũ, lỗi nằm ở server\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API đều trả về lịch nhưng bộ lọc Tuần trên giao diện không hiện, lỗi nằm ở lọc trên màn hình\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "medium",
+  "run": 2,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Nội dung thông báo đẩy do server tạo và gửi đi, lỗi nằm ở cách ghép chuỗi chứ không phải màn hình app\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch tạo mới từ bản cập nhật đều thiếu tên người đặt nên lỗi nằm ở quy trình lưu của server\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ link ảnh của phòng D4 bị lưu trỏ sang ảnh phòng E1, các phòng khác đúng\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Trang báo cáo chi phí chỉ dành cho quản lý, nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Trạng thai bảo trì của riêng phòng F2 đang lưu sai dù đã sửa xong từ tháng trước\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo và luôn viết hoa tên phòng, nội dung vẫn đúng\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn cuộc họp tên người chủ trì đều bị xóa nên lỗi nằm ở xử lý gia hạn trên server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Phần lỗi là nút Gửi trên iPad bị bàn phím che, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 lưu sai tên phòng, các lịch khác đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email hiển thị đúng trong hộp thư nhưng trên trang web chữ tràn khỏi khung, lỗi hiển thị giao diện\"}\n{\"id\": \"D11\", \"label\": \"backend\", \"reason\": \"Mỗi lần chuyển phòng ban đều tạo hai hồ sơ nên lỗi nằm ở quy trình cập nhật trên server\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng nào, lỗi gì xảy ra khi nào\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị lưu phòng ban thành Chưa rõ dù đã chọn, lỗi nằm ở khâu lưu trên server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng chi nhánh Huế bị mất số tầng sau khi chuyển dữ liệu, phòng tạo mới thì đủ\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ không đặt được phòng nào, báo lỗi gì\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"API trả 400 nhưng giao diện vẫn báo Đã lưu và không hiện lỗi, lỗi nằm ở cách hiển thị kết quả\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày nên việc lịch tháng trước biến mất là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"data\", \"reason\": \"Ghi chú của các lịch đặt qua điện thoại bị lưu thành ký tự lạ, cho thấy dữ liệu đã lưu sai theo kênh đặt\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch hiện Invalid Date trên Firefox nhưng đúng trên Chrome, lỗi hiển thị theo trình duyệt\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ họp hệ thống lưu thêm một lịch, lỗi nằm ở xử lý khi cập nhật trên server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Phòng C3 đang lưu sức chứa 0 người trong khi các phòng khác đặt được bình thường\"}\n{\"id\": \"D22\", \"label\": \"backend\", \"reason\": \"Phòng vẫn báo bận sau khi họp kết thúc sớm, cho thấy trạng thái phòng không được giải phóng trên server\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chỉ nói vào thấy lạ mà không nêu hiện tượng cụ thể\"}\n{\"id\": \"D24\", \"label\": \"backend\", \"reason\": \"Phòng M3 vẫn báo bận sau khi họp xong sớm, cùng kiểu lỗi giải phóng phòng trên server\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 nhưng màn hình hiện 10:00, lỗi nằm ở bước chuyển đổi hiển thị phía giao diện\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Ô chọn ngày không mở lịch khi bấm, gõ tay vẫn đặt được, lỗi thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ hai tài khoản Minh và Thảo bị lưu sai múi giờ, những người còn lại đúng\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che nên không bấm được, phần dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chỉ đoán email hỏng mà không nêu hiện tượng cụ thể\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Chỉ booking #8812 có giờ kết thúc trước giờ bắt đầu, các booking khác đều ổn\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mỗi lần đổi phòng phòng cũ vẫn bị giữ, lỗi nằm ở logic đổi phòng trên server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Đặt 20 người trong phòng 12 chỗ bị chặn vượt sức chứa là đúng quy định\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Chỉ nói app lỗi mà không nêu lỗi gì, xảy ra ở đâu\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch khác cùng ngày vẫn đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Chưa nói lịch nào, lỗi gì xảy ra\"}\n{\"id\": \"D36\", \"label\": \"backend\", \"reason\": \"Phòng báo kín dù không còn ai dùng, cùng kiểu lỗi chưa giải phóng phòng trên server\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email ở hai phòng ban khác nhau, dữ liệu nhân viên bị trùng\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị 503 phải thử lại nhiều lần là lỗi server, sai dấu tên là dữ liệu riêng và không phải lỗi chính\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé mời PDF do server tạo luôn in logo công ty cũ nên lỗi nằm ở mẫu tạo file trên server\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API trả về lịch nhưng bộ lọc Tuần trên giao diện không hiện, lỗi nằm ở bộ lọc hiển thị\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "medium",
+  "run": 3,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Thông báo đẩy do server tạo và gửi đi, không phải màn hình của app nên không chọn ui\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch tạo mới sau bản cập nhật đều thiếu tên người đặt nên lỗi nằm ở server\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ link ảnh của phòng D4 bị lưu sai, trỏ sang ảnh phòng E1\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Trang báo cáo chi phí chỉ dành cho quản lý nên nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Trạng thái bảo trì của phòng F2 đang được lưu sai dù đã sửa xong\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo nên lỗi viết hoa tên phòng nằm ở server\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn đều xóa tên người chủ trì nên lỗi nằm ở xử lý trên server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Nút Gửi trên iPad bị bàn phím che là lỗi giao diện, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 có thư mời và dữ liệu sai tên phòng, các lịch khác đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email đúng trong hộp thư nhưng trang web xem lại bị tràn chữ, lỗi nằm ở hiển thị\"}\n{\"id\": \"D11\", \"label\": \"backend\", \"reason\": \"Mỗi lần chuyển phòng ban đều tạo hai hồ sơ nên lỗi nằm ở quy trình trên server\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng lỗi thế nào nên chưa phân loại được\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị ghi Chưa rõ nên lỗi nằm ở server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng Huế bị mất số tầng sau khi chuyển dữ liệu, còn phòng tạo mới thì đủ\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ không đặt được ở phòng nào, lúc nào nên chưa phân loại được\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"API đã trả lỗi 400 đúng, nhưng giao diện vẫn báo Đã lưu và không hiện lỗi\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày nên việc lịch cũ biến mất là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"backend\", \"reason\": \"Ghi chú của mọi đặt phòng qua điện thoại bị lưu sai ký tự, lỗi nằm ở đường lưu trên server\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch, Firefox hiện Invalid Date còn Chrome hiện đúng nên lỗi nằm ở hiển thị theo trình duyệt\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ họp hệ thống lưu thêm một lịch trùng nên lỗi nằm ở server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Sức chứa của phòng C3 đang được lưu là 0 nên không đặt được, các phòng khác vẫn bình thường\"}\n{\"id\": \"D22\", \"label\": \"not_a_bug\", \"reason\": \"Đặt đến 17h thì app giữ đến 17h là đúng quy định, dùng xong sớm không phải lỗi\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ thấy lạ ở chỗ nào nên chưa phân loại được\"}\n{\"id\": \"D24\", \"label\": \"not_a_bug\", \"reason\": \"Đặt đến 16h thì app giữ đến 16h là đúng quy định, kết thúc sớm không phải lỗi\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 đúng nên dữ liệu không sai, chỉ màn hình hiển thị lệch một tiếng\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm ô ngày không bung lịch chọn nhưng gõ tay vẫn đặt được, lỗi nằm ở thao tác giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ tài khoản Minh và Thảo bị lưu sai múi giờ, những người khác đều đúng\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che là lỗi giao diện, phần dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chỉ đoán email hỏng chứ chưa nói hiện tượng gì nên chưa phân loại được\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Chỉ lịch #8812 có giờ kết thúc sớm hơn giờ bắt đầu, các lịch khác đều ổn\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mỗi lần đổi phòng đều giữ phòng cũ, lỗi nằm ở xử lý đổi phòng trên server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Đặt 20 người vào phòng 12 chỗ thì báo vượt sức chứa là đúng quy định\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi gì xảy ra ở đâu nên chưa phân loại được\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch khác cùng ngày vẫn đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Chưa nói calendar lỗi thế nào nên chưa phân loại được\"}\n{\"id\": \"D36\", \"label\": \"not_a_bug\", \"reason\": \"Phòng hiện bận đến 12h là đúng với lịch đã đặt đến 12h theo quy định của app\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email trong danh sách nhân viên nên dữ liệu bị trùng\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị lỗi 503 là lỗi server, còn tên sai dấu chỉ là một hồ sơ riêng\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé PDF do server tạo nên mọi vé đều in nhầm logo cũ\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API cả hai bộ lọc đều trả về lịch nên dữ liệu vẫn còn, lỗi nằm ở việc hiển thị theo bộ lọc Tuần\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "high",
+  "run": 1,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Nội dung thông báo do server tạo và gửi đi, không phải màn hình của app nên không chọn ui\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch tạo mới sau bản cập nhật đều thiếu tên người đặt nên lỗi ở server, không chọn data vì lịch cũ vẫn đủ\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ phòng D4 lưu sai đường dẫn ảnh nên dữ liệu của phòng này bị sai\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Trang báo cáo chi phí chỉ dành cho quản lý, nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Chỉ phòng F2 đang lưu trạng thái bảo trì sai, dữ liệu chưa được cập nhật\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Mọi tin nhắn xác nhận do server tạo ra đều viết hoa tên phòng, không phải lỗi trên màn hình app\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn đều xóa tên người chủ trì nên lỗi nằm ở xử lý của server, không chọn data\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Lỗi thật là nút Gửi trên iPad bị bàn phím che, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 có tên phòng sai được lưu trong dữ liệu, các lịch khác đều đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email hiển thị đúng trong hộp thư nhưng trên trang web chữ tràn khung, lỗi hiển thị\"}\n{\"id\": \"D11\", \"label\": \"backend\", \"reason\": \"Mọi nhân viên chuyển phòng ban đều bị tạo hai hồ sơ nên lỗi nằm ở quy trình xử lý của server\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ lỗi gì xảy ra khi đặt phòng\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị gán 'Chưa rõ' dù đã chọn nên lỗi nằm ở server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng ở Huế bị mất số tầng sau khi chuyển dữ liệu, dữ liệu đang lưu bị thiếu\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Không nói rõ việc đặt phòng bị lỗi thế nào\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"Giao diện báo 'Đã lưu' dù API trả lỗi 400 và không hiện lỗi đó cho người dùng\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Lịch cũ chỉ giữ 30 ngày là quy định đã ghi trong trang giới thiệu nên app đang chạy đúng\"}\n{\"id\": \"D18\", \"label\": \"backend\", \"reason\": \"Mọi ghi chú từ đặt phòng qua điện thoại đều bị lưu sai ký tự nên lỗi nằm ở cách server xử lý\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch hiện 'Invalid Date' trên Firefox nhưng đúng trên Chrome, lỗi nằm ở cách hiển thị\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ họp đều lưu thêm một lịch nên lỗi nằm ở xử lý khi sửa của server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Chỉ phòng C3 lưu sức chứa 0 nên dữ liệu phòng bị sai, còn chậm tải là chuyện khác\"}\n{\"id\": \"D22\", \"label\": \"not_a_bug\", \"reason\": \"Phòng giữ đến giờ đã đặt là đúng quy định, dùng xong sớm không phải lỗi server\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Không nói rõ thấy điều gì lạ\"}\n{\"id\": \"D24\", \"label\": \"not_a_bug\", \"reason\": \"Phòng giữ đến 16h theo lịch đã đặt là đúng quy định, kết thúc sớm không phải lỗi server\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 đúng nhưng màn hình hiện 10:00 nên lỗi nằm ở cách hiển thị giờ\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm vào ô ngày không mở lịch chọn ngày, lỗi thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ tài khoản Minh và Thảo lưu sai múi giờ, dữ liệu của hai tài khoản này bị sai\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Lỗi thật là nút Đặt phòng trên điện thoại bị thanh menu che, phần dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chỉ đoán email hỏng, chưa nói hiện tượng cụ thể\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Chỉ booking #8812 có giờ kết thúc sớm hơn giờ bắt đầu, dữ liệu của booking này bị sai\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mọi lịch đổi phòng đều giữ phòng cũ nên lỗi nằm ở xử lý đổi phòng của server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Đặt 20 người vào phòng 12 chỗ bị từ chối là đúng quy định sức chứa\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Không nói rõ app lỗi thế nào\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch cùng ngày khác vẫn đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Không nói rõ lịch hỏng ở đâu và biểu hiện thế nào\"}\n{\"id\": \"D36\", \"label\": \"not_a_bug\", \"reason\": \"Phòng giữ đến 12h theo lịch đã đặt là đúng quy định, dùng xong sớm không phải lỗi server\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email trong danh sách nhân viên nên dữ liệu bị trùng\"}\n{\"id\": \"D38\", \"label\": \"data\", \"reason\": \"Tên trong hồ sơ bị sai dấu là lỗi dữ liệu; lỗi 503 khi đăng nhập là vấn đề riêng\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Mọi vé PDF do hệ thống gửi đi đều in logo cũ nên lỗi nằm ở server tạo file\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API của cả hai bộ lọc đều trả về lịch đó nên lỗi nằm ở bộ lọc Tuần trên giao diện\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "high",
+  "run": 2,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Nội dung thông báo đẩy do server tạo, ghép giờ họp và tên phòng sai nên chọn backend\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Mọi lịch tạo mới sau bản cập nhật đều thiếu tên người đặt, lỗi nằm ở server chứ không ở vài bản ghi\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ phòng D4 đang lưu link ảnh của phòng E1, dữ liệu đang lưu bị sai\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Trang báo cáo chi phí chỉ dành cho quản lý nên nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Trạng thái bảo trì của phòng F2 đang lưu sai dù đã sửa xong, chỉ một phòng bị ảnh hưởng\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo và mọi tin đều viết hoa tên phòng nên lỗi ở server\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn đều xóa tên người chủ trì, lỗi theo thao tác nên nằm ở server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Nút Gửi trên iPad bị bàn phím che là lỗi giao diện, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 lưu sai tên phòng và thư mời lấy từ dữ liệu đó nên chọn data\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email đúng khi mở trong hộp thư nhưng trên trang web chữ tràn khung, lỗi hiển thị\"}\n{\"id\": \"D11\", \"label\": \"data\", \"reason\": \"Nhân viên chuyển phòng ban bị lưu thành hai hồ sơ, dữ liệu bị trùng\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói đặt phòng nào, lỗi gì nên chưa phân loại được\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Mọi tài khoản mới từ thứ Hai đều bị lưu phòng ban thành Chưa rõ, lỗi xử lý khi lưu ở server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng chuyển từ hệ thống cũ bị mất số tầng trong khi phòng tạo mới thì đủ, dữ liệu đang lưu sai\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ phòng nào, lỗi gì khi đặt nên chưa phân loại được\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"Giao diện báo đã lưu dù API trả 400, lỗi nằm ở cách hiển thị phản hồi lỗi\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày nên app xóa là đúng quy định\"}\n{\"id\": \"D18\", \"label\": \"backend\", \"reason\": \"Ghi chú của đơn đặt qua điện thoại bị lưu thành ký tự lạ, lỗi nằm ở đường xử lý của kênh này trên server\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch mà Firefox hiện Invalid Date còn Chrome hiện đúng, lỗi hiển thị theo trình duyệt\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ đều tạo thêm một lịch, lỗi theo thao tác nên nằm ở server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Phòng C3 đang lưu sức chứa 0 nên không đặt được, dữ liệu sai; trang chậm là chuyện khác\"}\n{\"id\": \"D22\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 17h nên phòng giữ đến 17h theo đúng lịch đã đặt, không phải lỗi server\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Chưa nói thấy gì lạ, nên không phân loại được\"}\n{\"id\": \"D24\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 16h nên phòng giữ đến 16h là đúng với lịch đã đặt, không phải server treo\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 nhưng màn hình hiện 10:00, lỗi nằm ở cách hiển thị giờ chứ không phải dữ liệu\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Bấm vào ô ngày không mở lịch chọn là lỗi thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ hai tài khoản Minh và Thảo bị lưu sai múi giờ, dữ liệu đang lưu sai\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che, không bấm được; dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chưa nói email lỗi thế nào, chỉ đoán server hỏng nên chưa phân loại được\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Lịch #8812 đang lưu giờ kết thúc trước giờ bắt đầu, chỉ một bản ghi nên là dữ liệu sai\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mỗi lần đổi phòng đều giữ phòng cũ, lỗi theo thao tác nên nằm ở server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Phòng chỉ có 12 chỗ nên báo vượt sức chứa khi đặt 20 người là đúng quy định\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Chưa nói lỗi gì, ở màn hình nào nên chưa phân loại được\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt trong khi các lịch cùng ngày vẫn đủ, dữ liệu lưu thiếu\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Chưa nói lỗi gì ở lịch nào nên chưa phân loại được\"}\n{\"id\": \"D36\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 12h nên phòng báo kín đến 12h là đúng với lịch đã đặt, không phải lỗi server\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Chị Lan có hai bản ghi trùng email, dữ liệu bị trùng\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị 503 là lỗi server và ảnh hưởng nhiều hơn lỗi dấu tên trong hồ sơ\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé mời PDF do server tạo và lần nào cũng in logo cũ nên lỗi ở server\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API của cả hai bộ lọc đều trả về lịch, lỗi nằm ở bộ lọc Tuần trên màn hình\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "dev",
+  "effort": "high",
+  "run": 3,
+  "output": "{\"id\": \"D01\", \"label\": \"backend\", \"reason\": \"Thông báo đẩy do server tạo nội dung nên lỗi nằm ở chuỗi tin gửi đi, không phải màn hình app\"}\n{\"id\": \"D02\", \"label\": \"backend\", \"reason\": \"Lịch mới nào cũng thiếu tên người đặt từ bản cập nhật nên lỗi ở server, không chọn data vì lịch cũ vẫn đúng\"}\n{\"id\": \"D03\", \"label\": \"data\", \"reason\": \"Chỉ phòng D4 lưu link ảnh trỏ sang ảnh phòng E1, dữ liệu đã lưu bị sai\"}\n{\"id\": \"D04\", \"label\": \"not_a_bug\", \"reason\": \"Trang báo cáo chi phí chỉ dành cho quản lý nên nhân viên không xem được là đúng quy định\"}\n{\"id\": \"D05\", \"label\": \"data\", \"reason\": \"Chỉ phòng F2 đang lưu trạng thái bảo trì cũ, dữ liệu trạng thái cần được cập nhật\"}\n{\"id\": \"D06\", \"label\": \"backend\", \"reason\": \"Tin nhắn xác nhận do server tạo và viết hoa tên phòng nên lỗi nằm ở server\"}\n{\"id\": \"D07\", \"label\": \"backend\", \"reason\": \"Mỗi lần gia hạn đều xóa tên người chủ trì nên lỗi nằm ở xử lý gia hạn trên server\"}\n{\"id\": \"D08\", \"label\": \"ui\", \"reason\": \"Nút Gửi trên iPad bị bàn phím che là lỗi giao diện, phần chấm sao chỉ là góp ý\"}\n{\"id\": \"D09\", \"label\": \"data\", \"reason\": \"Chỉ lịch #5521 bị lưu sai tên phòng, các lịch khác đúng\"}\n{\"id\": \"D10\", \"label\": \"ui\", \"reason\": \"Email trong hộp thư đúng nhưng bản xem trên web bị tràn chữ, đó là lỗi hiển thị\"}\n{\"id\": \"D11\", \"label\": \"backend\", \"reason\": \"Nhân viên nào chuyển phòng ban cũng bị tạo hai hồ sơ nên lỗi nằm ở xử lý chuyển phòng trên server\"}\n{\"id\": \"D12\", \"label\": \"need_info\", \"reason\": \"Chưa nói rõ đặt phòng lỗi thế nào nên chưa phân loại được\"}\n{\"id\": \"D13\", \"label\": \"backend\", \"reason\": \"Tài khoản mới nào từ thứ Hai cũng bị lưu phòng ban thành Chưa rõ nên lỗi ở server\"}\n{\"id\": \"D14\", \"label\": \"data\", \"reason\": \"14 phòng Huế bị mất số tầng sau khi chuyển dữ liệu, chỉ một nhóm bản ghi bị sai\"}\n{\"id\": \"D15\", \"label\": \"need_info\", \"reason\": \"Không nói rõ lỗi gì khi đặt phòng nên chưa phân loại được\"}\n{\"id\": \"D16\", \"label\": \"ui\", \"reason\": \"Màn hình báo Đã lưu dù API trả lỗi 400, giao diện không hiện lỗi nên đây là lỗi hiển thị\"}\n{\"id\": \"D17\", \"label\": \"not_a_bug\", \"reason\": \"Lịch cũ chỉ giữ 30 ngày theo quy định nên lịch tháng trước không còn là đúng\"}\n{\"id\": \"D18\", \"label\": \"data\", \"reason\": \"Chỉ lịch đặt qua điện thoại bị lưu ghi chú thành ký tự lạ, dữ liệu đã lưu bị sai\"}\n{\"id\": \"D19\", \"label\": \"ui\", \"reason\": \"Cùng một lịch hiện Invalid Date trên Firefox nhưng đúng trên Chrome, lỗi nằm ở hiển thị\"}\n{\"id\": \"D20\", \"label\": \"backend\", \"reason\": \"Mỗi lần sửa giờ đều tạo thêm một lịch nên lỗi nằm ở xử lý lưu trên server\"}\n{\"id\": \"D21\", \"label\": \"data\", \"reason\": \"Chỉ phòng C3 lưu sức chứa 0 còn các phòng khác đặt bình thường, lỗi nằm ở dữ liệu phòng\"}\n{\"id\": \"D22\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đã đặt đến 17h thì app giữ đến 17h là đúng quy định, họp xong sớm không phải lỗi\"}\n{\"id\": \"D23\", \"label\": \"need_info\", \"reason\": \"Không nói rõ thấy lỗi gì nên chưa phân loại được\"}\n{\"id\": \"D24\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 16h thì app giữ đến 16h là đúng quy định, dùng xong sớm không phải lỗi server\"}\n{\"id\": \"D25\", \"label\": \"ui\", \"reason\": \"API trả 09:00 đúng nhưng màn hình hiện 10:00 nên lỗi nằm ở cách hiển thị giờ\"}\n{\"id\": \"D26\", \"label\": \"ui\", \"reason\": \"Lịch chọn ngày không bung ra khi bấm vào ô ngày, lỗi nằm ở thao tác trên giao diện\"}\n{\"id\": \"D27\", \"label\": \"data\", \"reason\": \"Chỉ hai tài khoản Minh và Thảo bị lưu sai múi giờ, dữ liệu đã lưu sai\"}\n{\"id\": \"D28\", \"label\": \"ui\", \"reason\": \"Nút Đặt phòng trên điện thoại bị thanh menu che là lỗi giao diện, dark mode chỉ là góp ý\"}\n{\"id\": \"D29\", \"label\": \"need_info\", \"reason\": \"Chỉ đoán email hỏng, chưa mô tả hiện tượng cụ thể nên chưa phân loại được\"}\n{\"id\": \"D30\", \"label\": \"data\", \"reason\": \"Chỉ booking #8812 có giờ kết thúc sớm hơn giờ bắt đầu, các booking khác đúng\"}\n{\"id\": \"D31\", \"label\": \"backend\", \"reason\": \"Mọi lịch đổi phòng đều giữ phòng cũ nên lỗi nằm ở xử lý đổi phòng trên server\"}\n{\"id\": \"D32\", \"label\": \"not_a_bug\", \"reason\": \"Đặt 20 người vào phòng 12 chỗ bị từ chối là đúng quy định về sức chứa\"}\n{\"id\": \"D33\", \"label\": \"need_info\", \"reason\": \"Không nói rõ hiện tượng lỗi gì nên chưa phân loại được\"}\n{\"id\": \"D34\", \"label\": \"data\", \"reason\": \"Chỉ lịch #9120 thiếu tên người đặt, các lịch cùng ngày vẫn có đủ\"}\n{\"id\": \"D35\", \"label\": \"need_info\", \"reason\": \"Không nói rõ lịch hỏng thế nào nên chưa phân loại được\"}\n{\"id\": \"D36\", \"label\": \"not_a_bug\", \"reason\": \"Lịch đặt đến 12h thì app giữ phòng đến 12h là đúng quy định, dùng xong sớm không phải lỗi server\"}\n{\"id\": \"D37\", \"label\": \"data\", \"reason\": \"Một người có hai bản ghi trùng email trong danh sách nhân viên, dữ liệu bị trùng\"}\n{\"id\": \"D38\", \"label\": \"backend\", \"reason\": \"Đăng nhập bị 503 là lỗi server, còn tên sai dấu chỉ ảnh hưởng một hồ sơ nên không chọn data\"}\n{\"id\": \"D39\", \"label\": \"backend\", \"reason\": \"Vé PDF do server tạo và luôn in logo cũ nên lỗi nằm ở server\"}\n{\"id\": \"D40\", \"label\": \"ui\", \"reason\": \"API trả về lịch ở cả hai bộ lọc, chỉ bộ lọc Tuần ẩn lịch nên lỗi nằm ở giao diện\"}\n"
+ },
+ {
+  "route": "phan-loai",
+  "set": "holdout",
+  "effort": "high",
+  "run": 1,
+  "output": "{\"id\": \"H01\", \"label\": \"backend\", \"reason\": \"Email do server tạo ra và bản nào cũng lỗi giống nhau nên lỗi nằm ở server, không phải màn hình app\"}\n{\"id\": \"H02\", \"label\": \"need_info\", \"reason\": \"Chưa nói phòng P8 hiển thị sai ở đâu và sai thế nào nên chưa phân loại được\"}\n{\"id\": \"H03\", \"label\": \"ui\", \"reason\": \"Thông báo trên màn hình bị cắt tên phòng trong khi email đủ tên, nên lỗi nằm ở hiển thị\"}\n{\"id\": \"H04\", \"label\": \"backend\", \"reason\": \"Mọi lịch đặt cho Đà Lạt từ đầu tháng đều bị lưu sai chi nhánh nên lỗi xử lý ở server, không phải vài bản ghi lẻ\"}\n{\"id\": \"H05\", \"label\": \"not_a_bug\", \"reason\": \"Trang quy định ghi lịch rơi vào ngày lễ sẽ được dời, nên hệ thống dời đúng quy định\"}\n{\"id\": \"H06\", \"label\": \"data\", \"reason\": \"Chỉ phòng T1 và T2 bị lưu đảo số tầng, các phòng khác đúng nên dữ liệu của hai phòng này bị sai\"}\n{\"id\": \"H07\", \"label\": \"need_info\", \"reason\": \"Chỉ nói lưu dữ liệu bị lỗi, chưa rõ dữ liệu nào và hiện tượng gì nên không đoán được\"}\n{\"id\": \"H08\", \"label\": \"need_info\", \"reason\": \"Không nói lịch nào và sai ở đâu nên chưa phân loại được\"}\n{\"id\": \"H09\", \"label\": \"backend\", \"reason\": \"Lần nào thêm khách vào lịch cũng ghi đè số điện thoại người đặt, lỗi nằm ở cách server xử lý khi thêm khách\"}\n{\"id\": \"H10\", \"label\": \"data\", \"reason\": \"Riêng phòng S9 đang lưu thiếu tên, các phòng khác vẫn có tên nên dữ liệu của phòng này bị thiếu\"}\n{\"id\": \"H11\", \"label\": \"need_info\", \"reason\": \"Chỉ nói email có vấn đề, chưa rõ email nào và sai thế nào nên chưa phân loại được\"}\n{\"id\": \"H12\", \"label\": \"not_a_bug\", \"reason\": \"Hướng dẫn quy định lịch cũ được giữ lại để đối chiếu nên việc giữ lịch sau khi xóa khách là đúng\"}\n{\"id\": \"H13\", \"label\": \"backend\", \"reason\": \"Mọi phòng được đổi tên đều mất số tầng nên lỗi nằm ở xử lý lưu khi đổi tên trên server\"}\n{\"id\": \"H14\", \"label\": \"ui\", \"reason\": \"Dữ liệu đã lưu đúng vì tải lại trang thì phòng trống, chỉ là màn hình sau khi bấm Hủy chưa cập nhật\"}\n{\"id\": \"H15\", \"label\": \"not_a_bug\", \"reason\": \"Phòng P8 được đặt đến 15h30 nên hiển thị bận là đúng với lịch đã đặt, không có dấu hiệu server lỗi\"}\n{\"id\": \"H16\", \"label\": \"data\", \"reason\": \"Hồ sơ anh Quân đang lưu sai tên là Quan Test, chỉ một người bị sai nên dữ liệu hồ sơ bị sai\"}\n{\"id\": \"H17\", \"label\": \"data\", \"reason\": \"Hồ sơ chị Mai đang lưu phòng ban cũ, chỉ chị ấy bị sai nên dữ liệu hồ sơ bị sai\"}\n{\"id\": \"H18\", \"label\": \"ui\", \"reason\": \"API trả ngày đúng nên dữ liệu không sai, lỗi nằm ở cách hiển thị ngày thành năm 1970\"}\n{\"id\": \"H19\", \"label\": \"ui\", \"reason\": \"Chỉ Safari hiện số người dự sai còn Chrome đúng nên lỗi nằm ở hiển thị trên trình duyệt\"}\n{\"id\": \"H20\", \"label\": \"not_a_bug\", \"reason\": \"Bảng điện tử cập nhật mỗi 15 phút và báo cáo mới đặt 5 phút trước nên chưa đến lúc hiển thị là đúng quy định\"}\n"
+ }
+]
