@@ -1,0 +1,30 @@
+{
+  "ticket_id": "BR-104",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "given": null,
+      "when": "Người dùng đặt phòng định kỳ",
+      "then": "Người dùng chọn lặp hằng tuần và số lần lặp (tối đa 12 lần)",
+      "source_quote": "Người dùng chọn lặp hằng tuần và số lần lặp (tối đa 12 lần)."
+    },
+    {
+      "id": "AC-2",
+      "given": null,
+      "when": "Người dùng chọn số lần lặp",
+      "then": "Hệ thống tạo đủ số lượt đặt theo số lần lặp đã chọn",
+      "source_quote": "Hệ thống tạo đủ số lượt đặt theo số lần lặp đã chọn."
+    },
+    {
+      "id": "AC-3",
+      "given": "Có tuần bị trùng",
+      "when": "Hệ thống xử lý đặt phòng",
+      "then": "Hệ thống báo trước danh sách các tuần trùng để người dùng quyết định",
+      "source_quote": "Nếu có tuần bị trùng, hệ thống báo trước danh sách các tuần trùng để người dùng quyết định."
+    }
+  ],
+  "missing_info": [
+    "Mâu thuẫn về xử lý tuần bị trùng liên quan đến AC-3: Mục AC chính thức yêu cầu báo trước danh sách tuần trùng để người dùng quyết định, nhưng comment của PO lại ghi tuần nào trùng thì tự bỏ qua không cần hỏi. Cần PO xác nhận.",
+    "Chưa rõ có hỗ trợ lặp hằng ngày hay không."
+  ]
+}

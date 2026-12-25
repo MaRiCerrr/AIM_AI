@@ -1,0 +1,10 @@
+2026-12-24 10:48:59 BR-101 provider=gemini model=gemini-3.5-flash stop=STOP in=2598 out=408 82.8s
+2026-12-24 10:49:46 BR-102 provider=gemini model=gemini-3.5-flash stop=MAX_TOKENS in=2579 out=227 46.5s
+2026-12-24 10:49:57 BR-103 provider=gemini model=gemini-3.5-flash stop=STOP in=2509 out=122 11.2s
+2026-12-24 10:50:49 BR-104 provider=gemini model=gemini-3.5-flash stop=STOP in=2595 out=402 52.2s
+2026-12-24 10:51:54 BR-105 provider=gemini model=gemini-3.5-flash stop=STOP in=2520 out=329 64.8s
+2026-12-24 10:57:09 BR-101 provider=gemini model=gemini-3.5-flash stop=STOP in=2619 out=407 24.4s
+2026-12-24 10:58:33 BR-102 provider=gemini model=gemini-3.5-flash stop=STOP in=2600 out=483 83.7s
+2026-12-24 10:59:02 BR-103 provider=gemini model=gemini-3.5-flash stop=STOP in=2530 out=113 29.1s
+2026-12-24 10:59:30 BR-104 provider=gemini model=gemini-3.5-flash stop=STOP in=2616 out=384 28.2s
+2026-12-24 10:59:53 BR-105 provider=gemini model=gemini-3.5-flash stop=STOP in=2541 out=327 23.1s

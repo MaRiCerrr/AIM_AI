@@ -1,0 +1,43 @@
+{
+  "ticket_id": "BR-102",
+  "criteria": [
+    {
+      "id": "AC-1",
+      "given": null,
+      "when": "Người đặt ở trang \"Lịch của tôi\"",
+      "then": "Người đặt tự huỷ được lượt đặt của mình",
+      "source_quote": "Chúng ta cần cho người đặt tự huỷ lượt đặt của mình từ trang \"Lịch của tôi\"."
+    },
+    {
+      "id": "AC-2",
+      "given": "Vai trò là người dùng",
+      "when": "Người dùng thực hiện huỷ lượt đặt",
+      "then": "Chỉ được huỷ lượt đặt do chính mình tạo",
+      "source_quote": "Lưu ý người dùng chỉ được huỷ lượt đặt do chính mình tạo, còn lễ tân thì huỷ được mọi lượt đặt."
+    },
+    {
+      "id": "AC-3",
+      "given": "Vai trò là lễ tân",
+      "when": "Lễ tân thực hiện huỷ lượt đặt",
+      "then": "Huỷ được mọi lượt đặt",
+      "source_quote": "Lưu ý người dùng chỉ được huỷ lượt đặt do chính mình tạo, còn lễ tân thì huỷ được mọi lượt đặt."
+    },
+    {
+      "id": "AC-4",
+      "given": "Cuộc họp đã bắt đầu",
+      "when": "Thực hiện huỷ lượt đặt",
+      "then": "Không cho huỷ",
+      "source_quote": "Không cho huỷ khi cuộc họp đã bắt đầu."
+    },
+    {
+      "id": "AC-5",
+      "given": null,
+      "when": "Lượt đặt phòng được huỷ",
+      "then": "Khung giờ đó phải hiện trống ngay cho người khác đặt",
+      "source_quote": "Sau khi huỷ, khung giờ đó phải hiện trống ngay cho người khác đặt."
+    }
+  ],
+  "missing_info": [
+    "Chưa chốt việc có cần lưu lý do huỷ hay không."
+  ]
+}

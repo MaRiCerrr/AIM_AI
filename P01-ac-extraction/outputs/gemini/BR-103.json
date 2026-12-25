@@ -1,0 +1,9 @@
+{
+  "ticket_id": "BR-103",
+  "criteria": [],
+  "missing_info": [
+    "Ticket không có AC: chỉ nêu hiện trạng và mong muốn chung, chưa có quy tắc hay kết quả cụ thể nào để kiểm thử.",
+    "\"nhanh hơn và thân thiện hơn\" chưa đo được: cần có chỉ số hiệu năng hoặc tiêu chí cụ thể.",
+    "Design chưa gửi mockup, chi tiết giao diện và chức năng chưa có trong ticket."
+  ]
+}
