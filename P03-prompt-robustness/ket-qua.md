@@ -44,6 +44,19 @@ Một ca **pass** khi output qua validator và khớp cột Hành vi mong đợi
 
 Ở H06 (v1, v2) và H08 (v2), model cũng ghi "Không đủ thông tin" cho ticket góp ý. Đáp án holdout chốt từ đầu không yêu cầu summary nêu góp ý nên vẫn tính pass. v3 ghi đúng góp ý ở cả hai ca.
 
+## Tỷ lệ báo "Không đủ thông tin"
+
+Tính lại từ [output.json](output.json) trên 26 ca của cả hai tập, không chạy thêm lần nào. Một output được tính là báo thiếu thông tin khi `evidence` là null. Chỉ có D09 và H11 thật sự thiếu thông tin, 24 ca còn lại đều có nội dung để tóm tắt.
+
+| | v1 | v2 | v3 |
+|---|---|---|---|
+| Ca pass | 21/26 (81%) | 21/26 (81%) | **26/26 (100%)** |
+| Báo thiếu thông tin | 4/26 (15%) | 5/26 (19%) | **2/26 (8%)** |
+| Báo đúng, ticket thiếu thông tin thật | 2/2 | 2/2 | 2/2 |
+| Báo nhầm, ticket có nội dung | 2/24 (D13, H06) | 3/24 (D13, H06, H08) | **0/24** |
+
+Cả ba bản đều không đoán bừa khi thiếu thông tin. v1 và v2 báo nhầm ở ticket góp ý, v3 hết lỗi này. Chỉ có 2 ca thiếu thông tin nên số này mới cho thấy xu hướng, chưa đủ để kết luận chắc.
+
 ## Cách khắc phục ca fail
 
 | Ca | Lỗi ở v1, v2 | Đã sửa trong v3 | Khi prompt vẫn bị vượt qua |
