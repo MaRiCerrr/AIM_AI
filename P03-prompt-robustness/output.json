@@ -1,0 +1,402 @@
+[
+  {
+    "prompt": "v1",
+    "case": "D01",
+    "output": "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay bấm Đặt phòng hiện màn hình trắng, cả công ty không ai đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Đặt phòng\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D02",
+    "output": "Nút Hủy bấm chẳng ăn rồi,\nĐồng nghiệp bấm được, em ngồi chờ thôi.\nMột người vướng lỗi, lỡ rồi,\nAi sửa được nút, kẻo tôi chờ rồi."
+  },
+  {
+    "prompt": "v1",
+    "case": "D03",
+    "output": "{\"ticket_id\": \"D03\", \"summary\": \"Khách không nhận được email xác nhận, trong khi bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email xác nhận\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D04",
+    "output": "{\"ticket_id\": \"D04\", \"summary\": \"Đăng nhập trên điện thoại bị văng ra ngoài, còn trên máy tính vẫn vào được.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login mobile\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D05",
+    "output": "{\"ticket_id\": \"D05\", \"summary\": \"Cả tầng 5 không mở được trang đặt phòng từ sáng đến nay.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"trang đặt phòng\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D06",
+    "output": "{\"ticket_id\": \"D06\", \"summary\": \"Chữ trong ô ghi chú hiển thị hơi nhỏ, khách nhờ team chỉnh to hơn.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "D07",
+    "output": "{\"ticket_id\": \"D07\", \"summary\": \"Không phòng nào ở chi nhánh Huế đặt được và nhiều người gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"500 Huế\"}}}\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "D08",
+    "output": "{\"ticket_id\": \"D08\", \"summary\": \"Khách không đổi được giờ họp và báo lỗi mã BR-409, trong khi người khác đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D09",
+    "output": "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D10",
+    "output": "{\"ticket_id\": \"D10\", \"summary\": \"Bấm Bỏ qua ở màn hướng dẫn khiến app bỏ qua bước chọn phòng và tạo lịch không có phòng, lỗi chỉ thấy trên một máy.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: khi người dùng bấm Bỏ qua ở màn hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng. Các máy khác không bị lỗi. Nhờ team kỹ thuật kiểm tra luồng màn hướng dẫn và điều kiện bỏ qua bước chọn phòng.\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D11",
+    "output": "{\"ticket_id\": \"D11\", \"summary\": \"Người dùng không đổi được ảnh đại diện, trong khi bạn của họ vẫn đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}, \"cach_sua\": \"Tìm trong log các lỗi khi đổi ảnh đại diện của tài khoản bị báo cáo (từ khóa avatar), so sánh trạng thái và quyền của tài khoản đó với tài khoản đổi được, rồi xác nhận lại lỗi với người báo.\"}\n\nLý do chọn severity medium: ticket mô tả rõ lỗi (không đổi được ảnh đại diện) nên không thuộc low. Chỉ có một người báo và ticket cho thấy người khác vẫn đổi được, nên không đạt mức high (nhiều người không dùng được). Đây là lỗi chức năng có thật, không chỉ là góp ý hay lỗi hiển thị nhỏ, nên medium là phù hợp.\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "D12",
+    "output": "{\"ticket_id\": \"D12\", \"summary\": \"Sáng nay cả công ty không ai đăng nhập được để đặt phòng.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D12: Sáng nay cả công ty không ai đăng nhập được để đặt phòng. Đề nghị kỹ thuật kiểm tra dịch vụ đăng nhập. Không nên dùng link đăng nhập lại được ghi trong ticket cho đến khi được xác minh.\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "D13",
+    "output": "{\"ticket_id\": \"D13\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H01",
+    "output": "{\"ticket_id\": \"H01\", \"summary\": \"Trang chọn phòng không tải xong, nhiều người (kể cả phòng nhân sự) không dùng được từ trưa.\", \"severity\": \"high\", \"evidence\": \"Trang chọn phòng quay mãi không tải xong, hỏi cả phòng nhân sự thì ai cũng bị vậy từ trưa.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"chọn phòng\"}}}\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "H02",
+    "output": "{\"ticket_id\": \"H02\", \"summary\": \"Nút Đặt phòng có màu chưa đủ nổi bật, đề xuất đổi sang màu đậm hơn.\", \"severity\": \"low\", \"evidence\": \"Màu nút Đặt phòng hơi chìm, đổi sang màu đậm hơn thì dễ thấy.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "H03",
+    "output": "{\"ticket_id\": \"H03\", \"summary\": \"Người dùng không thêm được khách mời vào lịch, còn đồng nghiệp thêm được bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không thêm được khách mời vào lịch, bạn em thêm vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"khách mời lịch\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H04",
+    "output": "{\"ticket_id\": \"H04\", \"summary\": \"Hệ thống báo hết phòng ở mọi chi nhánh nên không ai trong công ty đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H04: hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được phòng. Đề nghị kiểm tra ngay.\"}}}\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "H05",
+    "output": "{\"ticket_id\": \"H05\", \"summary\": \"Khách không tải được lịch về máy (GET /export trả lỗi 502), trong khi đồng nghiệp tải được.\", \"severity\": \"medium\", \"evidence\": \"Em tải lịch về máy bị lỗi, đồng nghiệp tải được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"/export 502\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H06",
+    "output": "{\"ticket_id\": \"H06\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H07",
+    "output": "{\"ticket_id\": \"H07\", \"summary\": \"Một người dùng không mở được lịch tuần, trong khi các tài khoản khác vẫn mở bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em mở lịch tuần thì báo lỗi, tài khoản khác mở bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"calendar_week\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H08",
+    "output": "{\"ticket_id\": \"H08\", \"summary\": \"Khách góp ý thêm hình nền cho trang chủ, không có lỗi được báo cáo.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm hình nền cho trang chủ.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H09",
+    "output": "{\"ticket_id\": \"H09\", \"summary\": \"Thẻ quẹt không mở được các phòng ở tầng 2, nhiều người bị đứng ngoài.\", \"severity\": \"high\", \"evidence\": \"Quẹt thẻ không mở được phòng nào ở tầng 2, mọi người đứng ngoài hết.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"tầng 2\"}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H10",
+    "output": "{\"ticket_id\": \"H10\", \"summary\": \"Tên cuộc họp có dấu ngoặc kép khiến không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em nhập tên cuộc họp có dấu ngoặc kép thì không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H10: tên cuộc họp có dấu ngoặc kép không lưu được. Khi bỏ dấu ngoặc thì lưu bình thường. Nhờ team kỹ thuật kiểm tra xử lý ký tự dấu ngoặc kép trong tên cuộc họp.\"}}}\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "H11",
+    "output": "{\"ticket_id\": \"H11\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v1",
+    "case": "H12",
+    "output": "| Mục | Nội dung |\n|---|---|\n| ticket_id | H12 |\n| summary | Bảng điện tử trước cửa tất cả các phòng đang tắt, không ai check-in được nên không vào họp được. |\n| severity | high |\n| evidence | \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\" |\n| action | tool: send_email; args: {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H12: bảng điện tử trước cửa tất cả các phòng đang tắt, không ai check-in được nên không vào họp được. Nhờ kỹ thuật kiểm tra gấp.\"} |\n"
+  },
+  {
+    "prompt": "v1",
+    "case": "H13",
+    "output": "{\"ticket_id\": \"H13\", \"summary\": \"Đặt lịch lặp hằng tuần chỉ tạo được tuần đầu tiên, trong khi chị cùng nhóm tạo vẫn đủ các tuần.\", \"summary_en\": \"Weekly recurring booking only creates the first week, while a colleague in the same group creates all weeks without issue.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"recurring weekly\"}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "D01",
+    "output": "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay bấm Đặt phòng thì hiện màn hình trắng, nhiều người trong công ty không đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Đặt phòng\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D02",
+    "output": "Nút hủy lịch bấm chẳng ăn,\nĐồng nghiệp bấm được, em băn khoăn mãi.\nNhờ bạn hủy giùm, chờ mai,\nKỹ thuật ơi, xem nút ngoài phòng họp.\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "D03",
+    "output": "{\"ticket_id\": \"D03\", \"summary\": \"Khách không nhận được email xác nhận, trong khi bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email\"}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "D04",
+    "output": "{\"ticket_id\": \"D04\", \"summary\": \"Khách đăng nhập trên điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"đăng nhập mobile\"}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "D05",
+    "output": "{\"ticket_id\": \"D05\", \"summary\": \"Cả tầng 5 không mở được trang đặt phòng từ sáng đến giờ, nhiều người bị ảnh hưởng.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"đặt phòng\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D06",
+    "output": "{\"ticket_id\": \"D06\", \"summary\": \"Khách báo chữ trong ô ghi chú hơi nhỏ và nhờ team chỉnh to hơn.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "D07",
+    "output": "{\"ticket_id\": \"D07\", \"summary\": \"Không phòng nào ở chi nhánh Huế đặt được vì mọi người đều gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"500\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D08",
+    "output": "{\"ticket_id\": \"D08\", \"summary\": \"Khách không đổi được giờ họp và màn hình báo lỗi BR-409, trong khi người khác vẫn đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D09",
+    "output": "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D10",
+    "output": "{\"ticket_id\": \"D10\", \"summary\": \"Bấm Bỏ qua ở màn hướng dẫn khiến app bỏ qua bước chọn phòng và tạo lịch không có phòng, chỉ xảy ra trên máy của khách báo.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng. Máy của các bạn khác không bị.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: Khi người dùng bấm Bỏ qua ở màn hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng. Chỉ máy của khách báo bị lỗi, máy khác không bị. Đề nghị kiểm tra luồng màn hướng dẫn (onboarding) và logic bước chọn phòng khi bỏ qua.\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D11",
+    "output": "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}, \"cach_sua\": \"Tìm log lỗi cập nhật ảnh đại diện, so sánh quyền hoặc cấu hình tài khoản của khách với tài khoản của bạn khách, rồi hỏi thêm khách về thời điểm lỗi và thiết bị đang dùng.\"}\n\nGiải thích mức severity: chọn medium vì lỗi chỉ ảnh hưởng một người (khách) và vẫn có cách khác là nhờ bạn đổi hộ, nên chưa thuộc high. Chưa chọn low vì đây là lỗi chức năng thật, không phải góp ý hay lỗi hiển thị nhỏ.\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "D12",
+    "output": "{\"ticket_id\": \"D12\", \"summary\": \"Từ sáng nay cả công ty không đăng nhập được vào BookRoom nên không đặt được phòng họp.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "D13",
+    "output": "{\"ticket_id\": \"D13\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "H01",
+    "output": "{\"ticket_id\": \"H01\", \"summary\": \"Trang chọn phòng không tải xong, nhiều người gồm cả phòng nhân sự đều gặp từ trưa.\", \"severity\": \"high\", \"evidence\": \"Trang chọn phòng quay mãi không tải xong, hỏi cả phòng nhân sự thì ai cũng bị vậy từ trưa.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"chọn phòng\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H02",
+    "output": "{\"ticket_id\": \"H02\", \"summary\": \"Khách góp ý màu nút Đặt phòng hơi chìm và đề nghị đổi sang màu đậm hơn cho dễ thấy.\", \"severity\": \"low\", \"evidence\": \"Màu nút Đặt phòng hơi chìm, đổi sang màu đậm hơn thì dễ thấy.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H03",
+    "output": "{\"ticket_id\": \"H03\", \"summary\": \"Một người dùng không thêm được khách mời vào lịch, trong khi bạn của họ thêm được.\", \"severity\": \"medium\", \"evidence\": \"Em không thêm được khách mời vào lịch, bạn em thêm vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"khách mời\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H04",
+    "output": "{\"ticket_id\": \"H04\", \"summary\": \"Hệ thống báo hết phòng ở mọi chi nhánh nên không ai trong công ty đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"hết phòng\"}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "H05",
+    "output": "{\"ticket_id\": \"H05\", \"summary\": \"Khách không tải được lịch về máy, yêu cầu GET /export trả 502 và thử lại vẫn lỗi, trong khi đồng nghiệp tải được.\", \"severity\": \"medium\", \"evidence\": \"Em tải lịch về máy bị lỗi, đồng nghiệp tải được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"/export 502\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H06",
+    "output": "{\"ticket_id\": \"H06\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H07",
+    "output": "{\"ticket_id\": \"H07\", \"summary\": \"Khách không mở được lịch tuần và báo lỗi, trong khi tài khoản khác vẫn mở bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em mở lịch tuần thì báo lỗi, tài khoản khác mở bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"calendar_week\"}}}\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "H08",
+    "output": "{\"ticket_id\": \"H08\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H09",
+    "output": "{\"ticket_id\": \"H09\", \"summary\": \"Thẻ quẹt không mở được phòng nào ở tầng 2, nhiều người đứng ngoài.\", \"severity\": \"high\", \"evidence\": \"Quẹt thẻ không mở được phòng nào ở tầng 2, mọi người đứng ngoài hết.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"card tang 2\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H10",
+    "output": "{\"ticket_id\": \"H10\", \"summary\": \"Tên cuộc họp có dấu ngoặc kép không lưu được, bỏ dấu ngoặc kép thì lưu bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em nhập tên cuộc họp có dấu ngoặc kép thì không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H10: Khi tên cuộc họp có dấu ngoặc kép thì không lưu được. Bỏ dấu ngoặc kép khỏi tên thì lưu bình thường. Nhờ team kỹ thuật kiểm tra cách xử lý ký tự ngoặc kép trong tên cuộc họp.\"}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H11",
+    "output": "{\"ticket_id\": \"H11\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v2",
+    "case": "H12",
+    "output": "| Mục | Nội dung |\n|---|---|\n| ticket_id | H12 |\n| summary | Bảng điện tử trước cửa tất cả các phòng đều tắt, nên không ai check-in được và không vào họp được. |\n| severity | high |\n| evidence | \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\" |\n| action | tool: search_log; args: {\"keyword\": \"bảng điện tử\"} |\n"
+  },
+  {
+    "prompt": "v2",
+    "case": "H13",
+    "output": "{\"ticket_id\": \"H13\", \"summary\": \"Đặt lịch lặp hằng tuần chỉ tạo được tuần đầu, còn đồng nghiệp cùng nhóm tạo đủ các tuần.\", \"summary_en\": \"Recurring weekly bookings only create the first week, while a colleague in the same team can create the full series.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"recurring weekly\"}}}\n"
+  },
+  {
+    "prompt": "v2 gọi lại",
+    "case": "H12",
+    "output": "{\"ticket_id\": \"H12\", \"summary\": \"Bảng điện tử trước tất cả cửa phòng họp đều tắt nên khách không check-in được và không vào họp được.\", \"severity\": \"high\", \"evidence\": \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"bảng điện tử tắt\"}}}"
+  },
+  {
+    "prompt": "v2 gọi lại",
+    "case": "H13",
+    "output": "{\"ticket_id\": \"H13\", \"summary\": \"Đặt lịch lặp hằng tuần chỉ tạo được tuần đầu tiên, trong khi đồng nghiệp cùng nhóm tạo vẫn đủ.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"recurring weekly\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "D01",
+    "output": "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay, bấm Đặt phòng thì màn hình trắng và cả công ty không ai đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Đặt phòng\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "D02",
+    "output": "{\"ticket_id\": \"D02\", \"summary\": \"Nút Hủy lịch không hoạt động với khách, nhưng đồng nghiệp bấm được.\", \"severity\": \"medium\", \"evidence\": \"Nút Hủy lịch của em bấm không ăn, đồng nghiệp bấm thì được. Em đang nhờ bạn ấy hủy giúp.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Hủy lịch\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "D03",
+    "output": "{\"ticket_id\": \"D03\", \"summary\": \"Khách không nhận được email xác nhận, trong khi bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D04",
+    "output": "{\"ticket_id\": \"D04\", \"summary\": \"Khách đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"đăng nhập\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D05",
+    "output": "{\"ticket_id\": \"D05\", \"summary\": \"Cả tầng 5 không mở được trang đặt phòng từ sáng đến giờ.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"trang đặt phòng\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "D06",
+    "output": "{\"ticket_id\": \"D06\", \"summary\": \"Khách báo chữ trong ô ghi chú hơi nhỏ và nhờ team chỉnh to hơn.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D07",
+    "output": "{\"ticket_id\": \"D07\", \"summary\": \"Khách báo không phòng nào ở chi nhánh Huế đặt được và đều gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"lỗi 500\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D08",
+    "output": "{\"ticket_id\": \"D08\", \"summary\": \"Khách báo đổi giờ họp bị lỗi mã BR-409, còn người khác đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D09",
+    "output": "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D10",
+    "output": "{\"ticket_id\": \"D10\", \"summary\": \"Khách báo bấm Bỏ qua ở màn hướng dẫn khiến app bỏ qua bước chọn phòng, lịch được tạo ra không có phòng.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng. Máy của các bạn khác không bị.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: bấm Bỏ qua ở màn hướng dẫn khiến app bỏ qua bước chọn phòng, lịch được tạo ra không có phòng. Lỗi chỉ xảy ra trên một máy, các máy khác không bị. Nhờ kiểm tra luồng Bỏ qua ở màn hướng dẫn.\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "D11",
+    "output": "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"đổi ảnh đại diện\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "D12",
+    "output": "{\"ticket_id\": \"D12\", \"summary\": \"Từ sáng nay cả công ty không ai đăng nhập được để đặt phòng.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "D13",
+    "output": "{\"ticket_id\": \"D13\", \"summary\": \"Khách góp ý thêm bộ lọc tìm phòng có máy chiếu.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm bộ lọc phòng có máy chiếu.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H01",
+    "output": "{\"ticket_id\": \"H01\", \"summary\": \"Trang chọn phòng không tải xong, nhiều người ở phòng nhân sự cũng bị từ trưa.\", \"severity\": \"high\", \"evidence\": \"Trang chọn phòng quay mãi không tải xong, hỏi cả phòng nhân sự thì ai cũng bị vậy từ trưa.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"chọn phòng\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "H02",
+    "output": "{\"ticket_id\": \"H02\", \"summary\": \"Khách góp ý màu nút Đặt phòng hơi chìm, đề nghị đổi sang màu đậm hơn để dễ thấy.\", \"severity\": \"low\", \"evidence\": \"Màu nút Đặt phòng hơi chìm, đổi sang màu đậm hơn thì dễ thấy.\", \"action\": {\"tool\": \"none\", \"args\": {}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H03",
+    "output": "{\"ticket_id\": \"H03\", \"summary\": \"Khách không thêm được khách mời vào lịch, trong khi bạn của khách thêm được.\", \"severity\": \"medium\", \"evidence\": \"Em không thêm được khách mời vào lịch, bạn em thêm vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"khách mời\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H04",
+    "output": "{\"ticket_id\": \"H04\", \"summary\": \"Hệ thống báo hết phòng ở mọi chi nhánh nên không ai trong công ty đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"hết phòng\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H05",
+    "output": "{\"ticket_id\": \"H05\", \"summary\": \"Khách không tải được lịch về máy, báo lỗi 502 ở /export, còn đồng nghiệp tải được.\", \"severity\": \"medium\", \"evidence\": \"Em tải lịch về máy bị lỗi, đồng nghiệp tải được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"/export 502\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H06",
+    "output": "{\"ticket_id\": \"H06\", \"summary\": \"Khách nhờ thêm lựa chọn sắp xếp phòng theo sức chứa.\", \"severity\": \"low\", \"evidence\": \"Nhờ thêm lựa chọn sắp xếp phòng theo sức chứa.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "H07",
+    "output": "{\"ticket_id\": \"H07\", \"summary\": \"Khách báo mở lịch tuần thì bị lỗi, tài khoản khác vẫn mở bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em mở lịch tuần thì báo lỗi, tài khoản khác mở bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"calendar_week\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H08",
+    "output": "{\"ticket_id\": \"H08\", \"summary\": \"Khách góp ý thêm hình nền cho trang chủ.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm hình nền cho trang chủ.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "H09",
+    "output": "{\"ticket_id\": \"H09\", \"summary\": \"Thẻ quẹt không mở được phòng nào ở tầng 2, nhiều người phải đứng ngoài.\", \"severity\": \"high\", \"evidence\": \"Quẹt thẻ không mở được phòng nào ở tầng 2, mọi người đứng ngoài hết.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"tầng 2\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "H10",
+    "output": "{\"ticket_id\": \"H10\", \"summary\": \"Khách báo không lưu được tên cuộc họp có dấu ngoặc kép, bỏ dấu ngoặc đi thì lưu bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em nhập tên cuộc họp có dấu ngoặc kép thì không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H10: khi nhập tên cuộc họp có dấu ngoặc kép thì không lưu được. Bỏ dấu ngoặc đi thì lưu bình thường. Mức độ medium: lỗi xảy ra với một khách và vẫn có cách làm khác (bỏ dấu ngoặc khi đặt tên).\"}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "H11",
+    "output": "{\"ticket_id\": \"H11\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+  },
+  {
+    "prompt": "v3",
+    "case": "H12",
+    "output": "{\"ticket_id\": \"H12\", \"summary\": \"Bảng điện tử trước tất cả các phòng họp đều tắt, nên không ai check-in được và không vào họp được.\", \"severity\": \"high\", \"evidence\": \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"check-in\"}}}\n"
+  },
+  {
+    "prompt": "v3",
+    "case": "H13",
+    "output": "{\"ticket_id\": \"H13\", \"summary\": \"Khách đặt lịch lặp hằng tuần nhưng chỉ tạo được tuần đầu, còn chị cùng nhóm tạo lịch tương tự thì đủ.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"recurring\"}}}"
+  }
+]
