@@ -12,23 +12,23 @@ Mỗi report trả về một dòng JSON {"id": "...", "label": "...", "reason":
 
 <examples>
 <example>
-<report id="A1">Nút Thanh toán bị banner khuyến mãi che mất trên điện thoại.</report>
-<output>{"id": "A1", "label": "ui", "reason": "Nút bị che, lỗi ở phần hiển thị"}</output>
+<report id="A1">Email báo giao hàng nào cũng bị sai cỡ chữ ở phần địa chỉ, địa chỉ thì không sai.</report>
+<output>{"id": "A1", "label": "backend", "reason": "Email do server tạo và gửi đi, không phải màn hình của app nên không chọn ui"}</output>
 </example>
 <example>
-<report id="A2">Từ hôm qua, sản phẩm nào đăng mới cũng bị lưu giá thành 0đ. Sản phẩm cũ vẫn đúng giá.</report>
-<output>{"id": "A2", "label": "backend", "reason": "Sản phẩm mới nào cũng bị, nên lỗi ở bước lưu của server"}</output>
+<report id="A2">Sản phẩm nào sửa giá xong cũng bị lưu nhầm sang mục Phụ kiện.</report>
+<output>{"id": "A2", "label": "backend", "reason": "Món nào sửa cũng bị lưu sai nên lỗi ở server, không chọn data vì data chỉ dành cho một vài món lưu sai"}</output>
 </example>
 <example>
-<report id="A3">Chỉ áo thun AT05 hiện giá 0đ, trong trang quản trị giá áo này cũng đang là 0. Áo khác vẫn đúng giá.</report>
-<output>{"id": "A3", "label": "data", "reason": "Chỉ một sản phẩm sai giá, các sản phẩm khác vẫn đúng"}</output>
+<report id="A3">Chỉ mũ M02 bị lưu nhầm sang mục Phụ kiện, những món khác đúng mục.</report>
+<output>{"id": "A3", "label": "data", "reason": "Chỉ một món lưu sai, không chọn backend vì các món khác vẫn đúng"}</output>
 </example>
 <example>
-<report id="A4">Lỗi không áp được mã SALE10. App báo mã chỉ dùng cho đơn từ 500k, đơn của tôi 300k.</report>
-<output>{"id": "A4", "label": "not_a_bug", "reason": "App chạy đúng điều kiện của mã"}</output>
+<report id="A4">Váy tôi thuê đến Chủ nhật, mặc xong từ thứ Sáu rồi mà app vẫn ghi Đang cho thuê, lỗi server hả shop?</report>
+<output>{"id": "A4", "label": "not_a_bug", "reason": "Đã đặt đến Chủ nhật thì app giữ đến Chủ nhật là đúng quy định, dùng xong sớm không phải lỗi server"}</output>
 </example>
 <example>
-<report id="A5">Không mua hàng được.</report>
-<output>{"id": "A5", "label": "need_info", "reason": "Chưa nói bị chặn ở bước nào, cần hỏi lại"}</output>
+<report id="A5">Dữ liệu đơn hàng lỗi rồi.</report>
+<output>{"id": "A5", "label": "need_info", "reason": "Chưa nói đơn nào, sai cái gì, nên không đoán là data"}</output>
 </example>
 </examples>

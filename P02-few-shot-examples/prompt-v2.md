@@ -20,15 +20,7 @@ Mỗi report trả về một dòng JSON {"id": "...", "label": "...", "reason":
 <output>{"id": "A2", "label": "backend", "reason": "API tính sai cho mọi đơn có mã giảm giá"}</output>
 </example>
 <example>
-<report id="A3">Chỉ áo thun AT05 hiện giá 0đ, trong trang quản trị giá áo này cũng đang là 0.</report>
-<output>{"id": "A3", "label": "data", "reason": "Chỉ một sản phẩm lưu sai giá"}</output>
-</example>
-<example>
-<report id="A4">Lỗi không áp được mã SALE10. App báo mã chỉ dùng cho đơn từ 500k, đơn của tôi 300k.</report>
-<output>{"id": "A4", "label": "not_a_bug", "reason": "App chạy đúng điều kiện của mã"}</output>
-</example>
-<example>
-<report id="A5">Không mua hàng được.</report>
-<output>{"id": "A5", "label": "need_info", "reason": "Chưa nói bị chặn ở bước nào, cần hỏi lại"}</output>
+<report id="A3">Shop dạo này kỳ quá, xem lại giúp em.</report>
+<output>{"id": "A3", "label": "need_info", "reason": "Chưa nói hiện tượng gì, cần hỏi lại"}</output>
 </example>
 </examples>

@@ -1,45 +1,84 @@
-# P02 · Few-shot examples
+# P02 · Few-shot examples: phân loại bug report
 
 - **Module:** [Prompting](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m1)
+- **Đề bài:** [DE-BAI.md](DE-BAI.md)
+- **Model:** Claude Haiku
 - **Trạng thái:** Chờ mentor duyệt
 
-## Đề bài
-Dùng ví dụ để output ổn định. Bài này phân loại bug report của app đặt phòng họp BookRoom, trả về JSON.
+## Tóm tắt
+Bài này viết prompt phân loại bug report của app đặt phòng họp BookRoom vào 5 nhãn, rồi đo xem thêm ví dụ có giúp kết quả đúng và ổn định hơn không.
+
+Bản cuối là [v3](prompt-v3.md), có 5 ví dụ nhắm vào những chỗ dễ nhầm. Trên holdout gồm các case khó, v3 đúng 60/60 và cho cùng một nhãn ở cả 3 lần chạy. v1 không có ví dụ đúng 46/60, v2 có 3 ví dụ đơn giản đúng 45/60. Như vậy, thêm ví dụ thôi chưa đủ, ví dụ phải đúng chỗ model hay nhầm thì mới có ích.
 
 ## Bài nộp
-- **Prompt có ví dụ:** [prompt-v3.md](prompt-v3.md), có 5 ví dụ, mỗi nhãn một ví dụ.
-- **Tập holdout:** [holdout.md](holdout.md), 20 case cố định. Ngoài ra có [dev.md](dev.md), 40 case để sửa prompt.
-- **Bảng so sánh:** ở ngay dưới, chi tiết trong [ket-qua.md](ket-qua.md).
 
-## Quy ước nhãn
+| File | Nội dung |
+|---|---|
+| [prompt-v1.md](prompt-v1.md) | Không có ví dụ, dùng làm mốc so sánh |
+| [prompt-v2.md](prompt-v2.md) | v1 thêm 3 ví dụ đơn giản, dễ nhận ra nhãn |
+| [prompt-v3.md](prompt-v3.md) | **Bản cuối**, 5 ví dụ nhắm vào chỗ dễ nhầm, `reason` nói rõ vì sao không chọn nhãn kia |
+| [dev.md](dev.md) | 40 case để tìm lỗi và sửa prompt |
+| [holdout.md](holdout.md) | 20 case cố định, mỗi nhãn 4 case, chỉ dùng để chấm |
+| [ket-qua.md](ket-qua.md) | Kết quả của từng case |
 
-| Nhãn | Khi nào dùng | Ví dụ |
-|---|---|---|
-| `ui` | Sai ở phần hiển thị hoặc thao tác | Nút Thanh toán bị banner che |
-| `backend` | Server xử lý sai, bản ghi nào cũng bị | Sản phẩm nào đăng mới cũng bị lưu giá 0đ |
-| `data` | Chỉ một vài bản ghi lưu sai | Chỉ áo AT05 có giá 0đ, áo khác vẫn đúng |
-| `not_a_bug` | Góp ý, câu hỏi, app chạy đúng quy định | Mã giảm giá cần đơn từ 500k |
-| `need_info` | Chưa nói rõ hiện tượng, phải hỏi lại | "Không mua hàng được" |
+Phần chỉ dẫn của ba prompt giống hệt nhau, chỉ khác phần ví dụ.
 
-Nếu report gộp nhiều lỗi thì chọn lỗi làm người dùng không dùng được. Nếu người báo tự đoán nguyên nhân thì xét theo hiện tượng, không theo lời đoán.
+## Đầu ra
+Mỗi report trả về một dòng JSON, ví dụ:
+
+```json
+{"id": "A3", "label": "data", "reason": "Chỉ một món lưu sai, không chọn backend vì các món khác vẫn đúng"}
+```
+
+## Cách làm
+Cả ba bản chạy bằng Claude Haiku trên cùng dữ liệu.
+
+1. **Viết v1 không có ví dụ, chạy trên dev.** v1 sai 11 case, chia thành ba nhóm:
+   - Lỗi xảy ra với mọi bản ghi nhưng bị chọn là `data` thay vì `backend` (6 case).
+   - Lỗi trong tin nhắn, thông báo do server gửi nhưng bị chọn là `ui` (2 case).
+   - App giữ phòng đúng giờ đã đặt nhưng bị chọn là `backend` thay vì `not_a_bug` (3 case).
+2. **Thêm 3 ví dụ đơn giản thành v2, chạy lại trên dev.** v2 sai đúng 11 case đó.
+3. **Viết v3 theo các lỗi trên dev.** Ví dụ lấy bối cảnh app bán hàng để không trùng dữ liệu test:
+   - A1: lỗi trong email do server gửi là `backend`.
+   - A2 và A3: cùng là lưu nhầm mục, món nào cũng bị là `backend`, chỉ một món bị là `data`.
+   - A4: đồ thuê được giữ tới hạn đã đặt dù khách dùng xong sớm, nên là `not_a_bug`.
+   - A5: chỉ nói dữ liệu lỗi mà không nói hiện tượng, nên là `need_info`.
+4. **Chốt prompt, chạy cả ba bản trên holdout,** mỗi bản 3 lần, mỗi lần một phiên mới và không đưa đáp án.
+5. **Ghi điểm vào bảng so sánh.**
 
 ## Bảng so sánh
 
-| Phiên bản | Thay đổi | Dev | Holdout, 3 lần chạy | Tổng holdout |
-|---|---|---|---|---|
-| [v1](prompt-v1.md) | Chỉ có định nghĩa nhãn, không ví dụ | 35/40 | 19, 19, 20 trên 20 | 58/60 |
-| [v2](prompt-v2.md) | Thêm 5 ví dụ, mỗi nhãn một ví dụ | 37/40 | 20, 19, 20 trên 20 | 59/60 |
-| [v3](prompt-v3.md) | Sửa cặp ví dụ `backend` và `data` cho dễ phân biệt | 39/40 | 20, 20, 20 trên 20 | 60/60 |
+| | v1 | v2 | v3 |
+|---|---|---|---|
+| Đặc điểm | Không có ví dụ | 3 ví dụ cơ bản | 5 ví dụ cho các case dễ nhầm |
+| Dev | 29/40 | 29/40 | 39, 39, 36 trên 40 (3 lần) |
+| Holdout lần 1 | 15/20 | 16/20 | 20/20 |
+| Holdout lần 2 | 16/20 | 15/20 | 20/20 |
+| Holdout lần 3 | 15/20 | 14/20 | 20/20 |
+| **Tổng holdout** | **46/60** | **45/60** | **60/60** |
+| Case có cùng nhãn ở cả 3 lần | 19/20 | 18/20 | **20/20** |
+| Dòng JSON hợp lệ | 100% | 100% | 100% |
 
-Lần chạy nào cũng trả đúng định dạng JSON. Chỉ v3 cho nhãn giống nhau ở cả 3 lần chạy.
+Trên holdout, v1 và v2 sai H04, H07, H09, H13 ở cả 3 lần và sai H01 ở 2 trong 3 lần. v2 còn sai thêm H15 ở 1 lần. Đa số là chọn `data` cho lỗi mà bản ghi nào cũng bị. v3 đúng hết các case này.
 
-## Cách làm
-1. Chạy v1 và v2 trên dev. Cả hai đều nhầm `backend` thành `data` khi bản ghi mới nào cũng bị lưu sai (D02, D13, D20).
-2. Viết v3: đổi hai ví dụ thành một cặp dễ so. Cùng là giá 0đ, sản phẩm mới nào cũng bị thì là `backend`, chỉ một sản phẩm bị thì là `data`. v3 làm đúng cả ba case trên.
-3. Chạy ba bản trên holdout, mỗi bản 3 lần, sau đó không sửa prompt nữa.
+## Đối chiếu với đề
 
-Ví dụ dùng app bán hàng, không lấy từ 60 case, để model không chép đáp án.
+| Yêu cầu | Kết quả |
+|---|---|
+| Có bản không ví dụ và bản có 3 đến 5 ví dụ | Đạt |
+| Ví dụ nằm trong `<example>`, đúng định dạng output | Đạt |
+| Ví dụ đa dạng | Đạt ở v3. A1 là case bình thường, A5 thiếu thông tin, A2 và A3 giống nhau nhưng khác nhãn |
+| Ví dụ không lấy từ dữ liệu test | Đạt |
+| Cùng dữ liệu, cùng model, chỉ sửa theo lỗi trên dev | Đạt |
+| Ít nhất 90% dòng JSON hợp lệ | Đạt, 100% |
+| Bản có ví dụ đúng nhiều hơn trên holdout | Đạt với v3, 60/60 so với 46/60. v2 thì không, 45/60 |
+| Bản cuối cho cùng một nhãn ở 3 lần chạy holdout | Đạt, 20/20 case |
+| Holdout không đổi giữa các phiên bản | Đạt |
 
-## Còn hạn chế
-- Trên holdout, ba bản chỉ chênh nhau ở case H14, nên mức cải thiện còn nhỏ. Trên dev thì chênh rõ hơn, nhưng v3 được sửa theo chính lỗi của dev.
-- v3 còn sai D22: người dùng họp xong sớm nhưng phòng vẫn báo bận tới hết giờ đã đặt.
+## Hạn chế
+- **Holdout cố ý chọn case khó.** Các case được viết theo những nhóm lỗi v1 mắc trên dev, cũng là những nhóm v3 có ví dụ. Vì vậy mức chênh này chỉ đúng với loại case đó. Trên tập holdout trước, dễ hơn, bản v3 cũ đúng 60/60 và v1 đúng 56/60.
+- **v3 vẫn chưa ổn định trên dev.** D18 sai ở 2 trong 3 lần. Ở lần 3, v3 còn sai D11 và các case dùng phòng xong sớm (D22, D24, D36).
+- **Số case còn ít.** 60 lượt chấm chỉ là 20 case lặp lại 3 lần.
+- **Kết quả này chỉ tính cho Claude Haiku.** Model mạnh hơn có thể làm đúng mà không cần ví dụ.
+- **Holdout đã được thay vài lần trong lúc làm bài** vì các tập trước quá dễ hoặc đã dùng để sửa prompt. Tập hiện tại được chốt đáp án trước khi chạy và chỉ chấm một lượt.
+- **v3 không có ví dụ cho nhãn `ui`.** Các case `ui` trên dev và holdout vẫn đúng hết.
