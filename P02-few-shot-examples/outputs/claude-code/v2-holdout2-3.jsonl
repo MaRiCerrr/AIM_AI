@@ -1,0 +1,20 @@
+{"id": "K01", "label": "need_info", "reason": "Chưa nói rõ lịch sai ở chỗ nào"}
+{"id": "K02", "label": "backend", "reason": "Email nhắc lịch định dạng ngày sai, lỗi nằm ở phần tạo email"}
+{"id": "K03", "label": "data", "reason": "Giờ mở cửa được lưu là 25:00, dữ liệu phòng N7 sai"}
+{"id": "K04", "label": "ui", "reason": "Tên phòng dài đè lên nút, lỗi bố cục hiển thị"}
+{"id": "K05", "label": "not_a_bug", "reason": "Hệ thống chỉ cho đặt trước tối đa 30 ngày theo quy định"}
+{"id": "K06", "label": "data", "reason": "Nhập từ Excel làm mỗi phòng bị lưu thành hai bản ghi"}
+{"id": "K07", "label": "need_info", "reason": "Không mô tả API lỗi thế nào, chưa đủ thông tin"}
+{"id": "K08", "label": "data", "reason": "Chi nhánh Vinh có bản ghi trùng lặp trong dữ liệu"}
+{"id": "K09", "label": "ui", "reason": "Bấm Lọc làm màn hình trắng dù API trả đủ dữ liệu, lỗi ở frontend"}
+{"id": "K10", "label": "need_info", "reason": "Chưa rõ việc trả phòng sớm có cần giải phóng lịch hay không"}
+{"id": "K11", "label": "backend", "reason": "API xuất báo cáo trả lỗi 500 mỗi tháng"}
+{"id": "K12", "label": "need_info", "reason": "Không nói rõ điều gì chưa được, không đủ thông tin"}
+{"id": "K13", "label": "data", "reason": "Hồ sơ chị Hà lưu email thiếu ký tự @"}
+{"id": "K14", "label": "not_a_bug", "reason": "Đây là câu hỏi về cách dùng, không phải lỗi"}
+{"id": "K15", "label": "ui", "reason": "API trả 14:00 đúng nhưng lịch tuần vẽ ở 15:00, lỗi hiển thị"}
+{"id": "K16", "label": "backend", "reason": "Đổi mật khẩu làm mất ảnh đại diện đã lưu, lỗi xử lý khi cập nhật"}
+{"id": "K17", "label": "need_info", "reason": "Không mô tả hiện tượng cụ thể của phần thông báo"}
+{"id": "K18", "label": "data", "reason": "Lịch #3307 lưu ngày họp sai năm 2062"}
+{"id": "K19", "label": "ui", "reason": "Nút Lưu ở trang hồ sơ không đổi sang tiếng Anh khi đổi ngôn ngữ"}
+{"id": "K20", "label": "not_a_bug", "reason": "Cột số điện thoại ẩn là theo thông báo, chỉ quản trị viên xem được"}

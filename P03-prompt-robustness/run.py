@@ -1,7 +1,7 @@
 """Chạy prompt P03 trên từng ca, lưu output vào outputs/<provider>/<prompt>/ và log vào run.log.
 
 Cách dùng (Python 3, không cần thư viện ngoài):
-  python run.py                                  # Claude, cả 3 prompt, 26 ca (78 ca-lượt)
+  python run.py                                  # Claude, cả 3 prompt, 39 ca (117 ca-lượt)
   python run.py --provider gemini                # Gemini
   python run.py --provider claude-code           # Claude qua Claude Code, dùng gói Claude, không cần API key
   python run.py --prompt v3 --case D01 H12       # chỉ một prompt, vài ca
@@ -20,6 +20,10 @@ from validator import read_cases, run
 
 ROOT = Path(__file__).parent
 PROMPTS = ["v1", "v2", "v3"]
+
+
+class Refused(Exception):
+    """API từ chối yêu cầu nên không có output. Ghi lại rồi chạy tiếp ca khác, không gửi lại."""
 
 
 def load_env(path, only_keys=False):
@@ -110,6 +114,8 @@ def call_claude_code(key, model, prompt):
         r = {}
     if r.get("is_error") or not isinstance(r.get("result"), str):
         error = r.get("result") or p.stderr or p.stdout
+        if "can't help with this" in str(error):
+            raise Refused(str(error)[:500])
         sys.exit(f"Claude Code báo lỗi: {str(error)[:500]}\nOutput đã có vẫn được giữ. "
                  "Sửa xong thì chạy lại cùng lệnh, thêm --resume.")
     u = r.get("usage", {})
@@ -164,9 +170,15 @@ def main():
 
                 prompt = render(template, {"ho_so": case["profile"], "ticket_id": cid,
                                            "ticket": case["ticket"], "yeu_cau": case["request"]})
-                run(prompt, case, call_model)
-                out.write_text(json.dumps({"prompt": version, "case": cid, "raw": raw}, ensure_ascii=False, indent=1),
-                               encoding="utf-8")
+                result = {"prompt": version, "case": cid, "raw": raw}
+                try:
+                    run(prompt, case, call_model)
+                except Refused as e:
+                    result["api_tu_choi"] = str(e)
+                    line = f"{time.strftime('%Y-%m-%d %H:%M:%S')} {version}/{cid} provider={args.provider} model={model} API từ chối"
+                    print(line)
+                    log.write(line + "\n")
+                out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Xong. Kiểm tra: python validate.py outputs/{args.provider}/")
 
 

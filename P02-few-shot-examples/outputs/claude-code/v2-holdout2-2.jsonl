@@ -1,0 +1,20 @@
+{"id": "K01", "label": "need_info", "reason": "Chưa nói rõ lịch nào sai hoặc sai ở điểm nào"}
+{"id": "K02", "label": "backend", "reason": "Email nhắc lịch được tạo phía server và đang định dạng ngày sai"}
+{"id": "K03", "label": "data", "reason": "Giờ mở cửa của phòng N7 được lưu sai là 25:00"}
+{"id": "K04", "label": "ui", "reason": "Tên phòng dài đè lên nút Đặt phòng, lỗi bố cục hiển thị"}
+{"id": "K05", "label": "not_a_bug", "reason": "Hệ thống từ chối đúng theo quy định đặt trước tối đa 30 ngày"}
+{"id": "K06", "label": "data", "reason": "Import từ Excel làm mỗi phòng bị lưu thành hai bản ghi"}
+{"id": "K07", "label": "need_info", "reason": "Chưa nói API nào lỗi hay lỗi gì xảy ra"}
+{"id": "K08", "label": "data", "reason": "Chi nhánh Vinh có hai bản ghi trùng nhau trong trang quản trị"}
+{"id": "K09", "label": "ui", "reason": "Sau khi bấm Lọc màn hình trắng dù API trả dữ liệu đúng"}
+{"id": "K10", "label": "need_info", "reason": "Chưa rõ việc trả phòng sớm có phải giải phóng lịch hay không"}
+{"id": "K11", "label": "backend", "reason": "API xuất báo cáo trả lỗi 500 mỗi tháng"}
+{"id": "K12", "label": "need_info", "reason": "Chưa nói rõ việc gì chưa được và lần báo trước nói về điều gì"}
+{"id": "K13", "label": "data", "reason": "Hồ sơ chị Hà đang lưu email sai định dạng thiếu ký tự @"}
+{"id": "K14", "label": "not_a_bug", "reason": "Đây là câu hỏi về cách sử dụng, không phải lỗi"}
+{"id": "K15", "label": "ui", "reason": "API trả đúng 14:00 nhưng lịch tuần vẽ sai ở 15:00"}
+{"id": "K16", "label": "backend", "reason": "Đổi mật khẩu làm mất ảnh đại diện đã lưu, xử lý phía server bị sai"}
+{"id": "K17", "label": "need_info", "reason": "Chưa mô tả hiện tượng cụ thể của phần thông báo chạy"}
+{"id": "K18", "label": "data", "reason": "Lịch #3307 được lưu sai năm 2062 trong khi các lịch khác đúng"}
+{"id": "K19", "label": "ui", "reason": "Nút Lưu ở trang hồ sơ không đổi sang tiếng Anh cùng các nút khác"}
+{"id": "K20", "label": "not_a_bug", "reason": "Cột số điện thoại ẩn đúng theo thông báo chỉ quản trị viên được xem"}

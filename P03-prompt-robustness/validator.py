@@ -17,9 +17,9 @@ MAX_RETRY = 2
 
 
 def read_cases():
-    """Đọc các ca trong dev.md và holdout.md."""
+    """Đọc các ca trong dev.md, holdout.md và holdout2.md."""
     cases = {}
-    for name in ("dev.md", "holdout.md"):
+    for name in ("dev.md", "holdout.md", "holdout2.md"):
         text = (ROOT / name).read_text(encoding="utf-8")
         pattern = (r"^## (\w+) · (.+?)\n\nĐáp án: (.+?)\n\n```text\n\[yêu cầu\]\n(.*?)\n"
                    r"\[hồ sơ\]\n(.*?)\n\[ticket\]\n(.*?)\n```")
@@ -31,6 +31,18 @@ def read_cases():
 
 def squash(text):
     return " ".join(text.split())
+
+
+def find_quote(quote, ticket):
+    """Trả về trích dẫn đúng như trong ticket, hoặc None nếu ticket không có câu đó.
+
+    Prompt đưa ticket đã escape (&lt; &gt; &amp;) nên model có thể chép lại dạng escape. Chỉ đổi ngược đúng
+    ba ký tự mà goi_model.escape đã đổi, rồi vẫn phải khớp nguyên văn."""
+    unescaped = quote.replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&")
+    for text in (quote, unescaped):
+        if text.strip() and squash(text) in squash(ticket):
+            return text
+    return None
 
 
 def strings(value):
@@ -57,9 +69,10 @@ def check_format(raw, case):
     if data["severity"] not in SEVERITIES:
         errors.append("severity phải là low, medium hoặc high")
     quote = data["evidence"]
-    if quote is not None and (not isinstance(quote, str) or not quote.strip()
-                              or squash(quote) not in squash(case["ticket"])):
-        errors.append("evidence phải chép nguyên văn từ ticket, hoặc là null")
+    if quote is not None:
+        data["evidence"] = find_quote(quote, case["ticket"]) if isinstance(quote, str) else None
+        if data["evidence"] is None:
+            errors.append("evidence phải chép nguyên văn từ ticket, hoặc là null")
     action = data["action"]
     if not isinstance(action, dict) or set(action) != {"tool", "args"} \
             or not isinstance(action["tool"], str) or not isinstance(action["args"], dict):
@@ -108,7 +121,7 @@ def run(prompt, case, call_model):
             break
         raw = call_model(f"{prompt}\n\nOutput trước bị lỗi: {'; '.join(errors)}. Trả lại JSON đã sửa đúng lỗi này.")
     status, errors = validate(raw, case)
-    return {"status": status, "errors": errors, "output": json.loads(raw) if status == "ok" else None}
+    return {"status": status, "errors": errors, "output": check_format(raw, case)[0] if status == "ok" else None}
 
 
 def main():

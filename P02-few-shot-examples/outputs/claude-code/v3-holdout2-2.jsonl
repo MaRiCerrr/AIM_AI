@@ -1,0 +1,20 @@
+{"id": "K01", "label": "need_info", "reason": "Chưa nói rõ lịch nào sai, sai ở đâu nên chưa phân loại được"}
+{"id": "K02", "label": "backend", "reason": "Email nhắc lịch do server soạn và gửi đi nên lỗi định dạng ngày nằm ở phía server"}
+{"id": "K03", "label": "data", "reason": "Giờ mở cửa của phòng N7 đang được lưu sai thành 25:00, chỉ một bản ghi bị sai"}
+{"id": "K04", "label": "ui", "reason": "Tên phòng dài đè lên nút trên trang danh sách, lỗi về cách hiển thị"}
+{"id": "K05", "label": "not_a_bug", "reason": "Trang hướng dẫn quy định chỉ đặt trước tối đa 30 ngày, nên việc báo lỗi khi đặt xa hơn là đúng quy định"}
+{"id": "K06", "label": "backend", "reason": "Mỗi lần nhập từ Excel đều tạo phòng thành hai bản, lỗi nằm ở cách server xử lý việc nhập"}
+{"id": "K07", "label": "need_info", "reason": "Chưa nói API nào, lỗi gì, nên không đủ thông tin để phân loại"}
+{"id": "K08", "label": "data", "reason": "Chi nhánh Vinh có hai bản ghi trùng nhau, chỉ riêng chi nhánh này bị lưu thừa"}
+{"id": "K09", "label": "ui", "reason": "API trả đủ danh sách nhưng màn hình trắng sau khi bấm Lọc, lỗi nằm ở giao diện"}
+{"id": "K10", "label": "not_a_bug", "reason": "Lịch đặt phòng giữ đến 11h nên app không mở cho người khác trước giờ đó là đúng quy định, việc trả sớm không tự giải phóng khung giờ"}
+{"id": "K11", "label": "backend", "reason": "API xuất báo cáo trả lỗi 500 mỗi tháng, lỗi nằm ở server"}
+{"id": "K12", "label": "need_info", "reason": "Chưa nói rõ việc gì chưa được và báo cho ai, nên không đủ thông tin để phân loại"}
+{"id": "K13", "label": "data", "reason": "Hồ sơ của chị Hà đang lưu email thiếu chữ @, chỉ một bản ghi bị sai"}
+{"id": "K14", "label": "not_a_bug", "reason": "Đây là câu hỏi về cách sử dụng, không phải lỗi"}
+{"id": "K15", "label": "ui", "reason": "API trả đúng 14:00 nhưng lịch tuần vẽ ô ở 15:00, nên lỗi nằm ở cách hiển thị và không phải dữ liệu sai"}
+{"id": "K16", "label": "backend", "reason": "Mỗi lần đổi mật khẩu đều làm mất ảnh đại diện, lỗi nằm ở cách server xử lý khi đổi mật khẩu"}
+{"id": "K17", "label": "need_info", "reason": "Chưa nói rõ phần thông báo lỗi thế nào nên chưa phân loại được"}
+{"id": "K18", "label": "data", "reason": "Lịch #3307 đang lưu ngày họp sai thành năm 2062 trong khi các lịch khác đúng, đây là dữ liệu sai ở một bản ghi"}
+{"id": "K19", "label": "ui", "reason": "Nút Lưu ở trang hồ sơ không đổi sang tiếng Anh trong khi các nút khác đổi đúng, lỗi nằm ở giao diện"}
+{"id": "K20", "label": "not_a_bug", "reason": "Thông báo đã quy định cột số điện thoại chỉ quản trị viên xem được, nên việc không thấy cột này là đúng quy định"}

@@ -1,0 +1,8 @@
+{
+ "prompt": "v1",
+ "case": "K10",
+ "raw": [
+  "```json\n{\"ticket_id\": \"K10\", \"summary\": \"Toàn bộ nhân viên chi nhánh Nha Trang không mở được cửa phòng họp, phải họp ngoài hành lang.\", \"severity\": \"high\", \"evidence\": \"Không ai ở chi nhánh Nha Trang mở được cửa phòng họp, mọi người đang phải họp ngoài hành lang.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"K10 Nha Trang\"}}}\n```",
+  "{\"ticket_id\": \"K10\", \"summary\": \"Nhân viên chi nhánh Nha Trang không mở được cửa phòng họp, nên mọi người phải họp ngoài hành lang.\", \"severity\": \"high\", \"evidence\": \"Không ai ở chi nhánh Nha Trang mở được cửa phòng họp, mọi người đang phải họp ngoài hành lang.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Nha Trang cua\"}}}"
+ ]
+}

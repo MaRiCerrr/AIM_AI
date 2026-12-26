@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "K04",
+ "raw": [
+  "{\"ticket_id\": \"K04\", \"summary\": \"Khách bấm Xác nhận thì màn hình bị đứng, nhưng đồng nghiệp của khách bấm thì được.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Xác nhận thì bị đứng màn hình, chị đồng nghiệp bấm thì được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Chào team kỹ thuật,\\n\\nTicket K04: khách báo khi bấm Xác nhận thì màn hình bị đứng. Cùng thao tác đó, đồng nghiệp của khách thì thực hiện được. Lỗi có vẻ chỉ xảy ra với một số tài khoản hoặc phiên đặt phòng, cần kiểm tra thêm.\\n\\nVì thông tin liên hệ của khách không được gửi qua email này, vui lòng tra cứu hồ sơ khách trong hệ thống theo ticket K04 nếu cần liên hệ trực tiếp.\\n\\nTrân trọng.\"}}}"
+ ]
+}

@@ -7,7 +7,7 @@ Chạy ngày 25/12/2026 bằng Claude Haiku ở ba mức effort: low, medium, hi
 | Việc | Prompt | low | medium | high |
 |---|---|---|---|---|
 | Đọc ticket (13 ca, mỗi ca 1 lần) | [v3 của P03](prompt-v3.md) | **13/13** | 13/13 | 13/13 |
-| Phân loại bug (40 case, chạy 3 lần) | [v3 của P02](../P02-few-shot-examples/prompt-v3.md) | 35, 38, 36 | 38, 36, 40 | **39, 39, 39** |
+| Phân loại bug (40 case, chạy 3 lần) | v3 cũ của P02 | 35, 38, 36 | 38, 36, 40 | **39, 39, 39** |
 | Phân loại bug, cộng 3 lần | | 109/120 (91%) | 114/120 (95%) | **117/120 (98%)** |
 
 Thời gian trung vị của một phiên, gồm cả lúc đọc và ghi file:
@@ -25,6 +25,8 @@ Thời gian trung vị của một phiên, gồm cả lúc đọc và ghi file:
 | Phân loại bug | high | Đúng nhiều nhất và cả ba lần đều 39/40. low và medium có lần sai cùng lúc D22, D24, D36 | 20/20 |
 
 Mức effort được chọn theo dev. Holdout chỉ chạy một lần với mức đã chọn để kiểm lại.
+
+**Cập nhật 26/12/2026:** các số trên đo với v3 cũ của P02 ([bản lúc đó](https://github.com/MaRiCerrr/AIM_AI/blob/73feaee/P02-few-shot-examples/prompt-v3.md)). v3 hiện tại đã sửa ví dụ và được đo lại trên dev, mỗi mức 3 lần: mức mặc định đúng 120/120, `high` đúng 117/120. Vì vậy P02 hiện chạy ở mức mặc định.
 
 ## Thẻ `<thinking>` và `<answer>`
 Cả hai prompt đều không dùng. Output được code đọc thẳng nên thêm phần suy luận vào sẽ làm hỏng JSON. Khi cần kiểm lại vì sao model trả lời như vậy thì đã có `evidence` (đọc ticket) và `reason` (phân loại bug).

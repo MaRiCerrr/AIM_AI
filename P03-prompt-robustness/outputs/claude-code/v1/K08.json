@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "K08",
+ "raw": [
+  "{\"ticket_id\": \"K08\", \"summary\": \"Khách hàng không gia hạn được lịch đặt phòng, hệ thống báo lỗi, trong khi người dùng khác vẫn gia hạn được.\", \"severity\": \"medium\", \"evidence\": \"Em gia hạn lịch thì báo lỗi, người khác gia hạn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"extend_booking\"}}}"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "K13",
+ "raw": [
+  "{\"ticket_id\": \"K13\", \"summary\": \"Khách không đổi được múi giờ trong hồ sơ, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em không đổi được múi giờ trong hồ sơ, bạn em đổi được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"timezone\"}}}"
+ ]
+}

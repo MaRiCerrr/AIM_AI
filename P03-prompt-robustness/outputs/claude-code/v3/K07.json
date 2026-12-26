@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K07",
+ "raw": [
+  "{\"ticket_id\": \"K07\", \"summary\": \"Khách bấm Quên mật khẩu nhưng không nhận được email đặt lại mật khẩu, còn bạn của khách thì nhận được.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Quên mật khẩu mà không nhận được thư, bạn em thì nhận được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"quen mat khau\"}}}"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K11",
+ "raw": [
+  "{\"ticket_id\": \"K11\", \"summary\": \"Khách báo đặt tên cuộc họp có ký tự & < > thì bị lỗi, bỏ các ký tự này đi thì lưu được.\", \"severity\": \"medium\", \"evidence\": \"Em đặt tên cuộc họp là R&amp;D &lt;nội bộ&gt; thì báo lỗi, bỏ mấy ký tự &amp; &lt; &gt; đi thì lưu được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"ten cuoc hop\"}}}"
+ ]
+}

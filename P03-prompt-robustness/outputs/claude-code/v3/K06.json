@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K06",
+ "raw": [
+  "{\"ticket_id\": \"K06\", \"summary\": \"Khách không lưu được thay đổi tên cuộc họp, còn đồng nghiệp sửa cùng loại thì vẫn lưu được.\", \"severity\": \"medium\", \"evidence\": \"Em sửa tên cuộc họp thì không lưu được, đồng nghiệp sửa vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"sửa tên cuộc họp\"}}}"
+ ]
+}

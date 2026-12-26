@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K02",
+ "raw": [
+  "{\"ticket_id\": \"K02\", \"summary\": \"Khách báo xuất lịch ra PDF bị file trống, trong khi đồng nghiệp xuất cùng chức năng vẫn có nội dung.\", \"severity\": \"medium\", \"evidence\": \"Em xuất lịch ra PDF thì file trống, bạn em xuất vẫn có nội dung.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"export PDF\"}}}"
+ ]
+}

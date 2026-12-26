@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K08",
+ "raw": [
+  "{\"ticket_id\": \"K08\", \"summary\": \"Khách báo gia hạn lịch bị lỗi trong khi người khác gia hạn được.\", \"severity\": \"medium\", \"evidence\": \"Em gia hạn lịch thì báo lỗi, người khác gia hạn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"extend_booking\"}}}"
+ ]
+}

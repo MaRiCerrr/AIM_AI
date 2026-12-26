@@ -1,0 +1,20 @@
+{"id": "K01", "label": "need_info", "reason": "Không nói rõ lịch nào, sai ở chỗ nào nên chưa phân loại được"}
+{"id": "K02", "label": "backend", "reason": "Email do server tạo và gửi, mọi email đều sai cùng một kiểu định dạng ngày"}
+{"id": "K03", "label": "data", "reason": "Giá trị giờ mở cửa 25:00 bị lưu sai cho riêng phòng N7"}
+{"id": "K04", "label": "ui", "reason": "Lỗi bố cục: tên phòng dài đè lên nút trên trang danh sách, chỉ hết khi phóng to cửa sổ"}
+{"id": "K05", "label": "not_a_bug", "reason": "App chặn đặt trước quá 30 ngày đúng như quy định ghi trong hướng dẫn"}
+{"id": "K06", "label": "backend", "reason": "Mỗi lần nhập từ Excel mọi phòng đều bị tạo thành hai, lỗi nằm ở xử lý import trên server"}
+{"id": "K07", "label": "need_info", "reason": "Chỉ nói API lỗi, không có thao tác, thông báo lỗi hay endpoint cụ thể"}
+{"id": "K08", "label": "data", "reason": "Chi nhánh Vinh có hai bản ghi trùng nhau trong khi chi nhánh khác chỉ có một"}
+{"id": "K09", "label": "ui", "reason": "API trả đủ danh sách nhưng màn hình trắng sau khi bấm Lọc, lỗi nằm ở phía giao diện"}
+{"id": "K10", "label": "backend", "reason": "Sau giờ trả phòng, server không giải phóng lịch để người khác đặt, hệ thống bị treo"}
+{"id": "K11", "label": "backend", "reason": "API xuất báo cáo trả lỗi 500 mỗi tháng, lỗi nằm ở server"}
+{"id": "K12", "label": "need_info", "reason": "Không nói rõ chức năng nào chưa được và chưa có thông tin tái hiện"}
+{"id": "K13", "label": "data", "reason": "Hồ sơ chị Hà đang lưu email thiếu @ trong khi người khác bình thường"}
+{"id": "K14", "label": "not_a_bug", "reason": "Đây là câu hỏi về cách sử dụng, không phải lỗi"}
+{"id": "K15", "label": "ui", "reason": "API trả đúng 14:00 nhưng lịch tuần vẽ ô ở 15:00, lỗi nằm ở cách hiển thị"}
+{"id": "K16", "label": "backend", "reason": "Mỗi lần đổi mật khẩu đều làm mất ảnh đại diện, lỗi nằm ở xử lý trên server"}
+{"id": "K17", "label": "need_info", "reason": "Không nói rõ hiện tượng nào xảy ra với phần thông báo"}
+{"id": "K18", "label": "data", "reason": "Lịch #3307 lưu ngày họp sai năm 2062 trong khi các lịch khác đúng"}
+{"id": "K19", "label": "ui", "reason": "Nút Lưu ở trang hồ sơ không đổi sang tiếng Anh trong khi các nút khác đổi đúng"}
+{"id": "K20", "label": "not_a_bug", "reason": "Cột số điện thoại ẩn với người không phải quản trị viên đúng như thông báo đã nêu"}

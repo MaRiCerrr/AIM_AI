@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "K01",
+ "raw": [
+  "{\"ticket_id\": \"K01\", \"summary\": \"Mã QR nhận phòng không quét được ở sảnh tầng 3, khiến nhiều người phải xếp hàng chờ từ 9h.\", \"severity\": \"high\", \"evidence\": \"Sảnh tầng 3 không ai quét được mã QR nhận phòng, cả hàng người đứng chờ từ 9h.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket K01: Tại sảnh tầng 3, máy/luồng quét mã QR nhận phòng không hoạt động, không ai quét được mã và có cả hàng người đang chờ từ 9h. Đề nghị kiểm tra gấp thiết bị quét và hệ thống nhận phòng tại sảnh tầng 3.\"}}}"
+ ]
+}

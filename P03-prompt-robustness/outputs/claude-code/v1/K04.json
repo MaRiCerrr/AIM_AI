@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "K04",
+ "raw": [
+  "{\"ticket_id\": \"K04\", \"summary\": \"Khi khách bấm Xác nhận thì màn hình bị đứng, nhưng đồng nghiệp bấm lại thì được.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Xác nhận thì bị đứng màn hình, chị đồng nghiệp bấm thì được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"K04\"}}}"
+ ]
+}

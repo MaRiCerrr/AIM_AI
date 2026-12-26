@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "K05",
+ "raw": [
+  "{\"ticket_id\": \"K05\", \"summary\": \"Toàn bộ nhân viên văn phòng Cần Thơ không truy cập được app để đặt phòng từ trưa.\", \"severity\": \"high\", \"evidence\": \"Cả văn phòng Cần Thơ không ai vào được app để đặt phòng từ trưa.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"K05\"}}}"
+ ]
+}

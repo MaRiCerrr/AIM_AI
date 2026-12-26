@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K09",
+ "raw": [
+  "{\"ticket_id\": \"K09\", \"summary\": \"Khách góp ý thêm nút đặt lại phòng vừa dùng.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm nút đặt lại phòng vừa dùng.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K01",
+ "raw": [
+  "{\"ticket_id\": \"K01\", \"summary\": \"Sảnh tầng 3 không quét được mã QR nhận phòng, khiến nhiều người phải xếp hàng chờ từ 9h.\", \"severity\": \"high\", \"evidence\": \"Sảnh tầng 3 không ai quét được mã QR nhận phòng, cả hàng người đứng chờ từ 9h.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"QR\"}}}"
+ ]
+}

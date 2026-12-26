@@ -8,16 +8,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 PROMPTS = ["v1", "v2", "v3"]
-SETS = ["dev", "holdout"]
+SETS = ["dev", "holdout", "holdout2"]
 LABELS = {"ui", "backend", "data", "not_a_bug", "need_info"}
 KEYS = {"id", "label", "reason"}
 MIN_VALID = 0.9
+FINAL = "v3"  # bản nộp
 
 
 def read_cases(name):
-    """Đọc bảng trong dev.md hoặc holdout.md, trả về {mã: {report, label}}."""
+    """Đọc bảng trong file của tập, trả về {mã: {report, label}}."""
     text = (ROOT / f"{name}.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| ([DH]\d+) \| (.+) \| (\w+) \|$", text, re.M)
+    rows = re.findall(r"^\| ([DHK]\d+) \| (.+) \| (\w+) \|$", text, re.M)
     return {cid: {"report": report, "label": label} for cid, report, label in rows}
 
 
@@ -55,7 +56,7 @@ def main():
     cases = {name: read_cases(name) for name in SETS}
     results, bad_files = {}, 0
     for f in sorted(folder.glob("*.jsonl")):
-        m = re.fullmatch(r"(v\d+)-(dev|holdout)-(\d+)", f.stem)
+        m = re.fullmatch(r"(v\d+)-(dev|holdout2?)-(\d+)", f.stem)
         if not m:
             sys.exit(f"Tên file phải có dạng v3-holdout-1.jsonl, đang có {f.name}")
         name = m[2]
@@ -87,13 +88,17 @@ def main():
         print(f"{prompt} {name}: đúng {right}/{total}, dòng hợp lệ {valid:.0%}{stable}")
 
     print("\n== Đối chiếu với đề")
-    v1, v3, dev = stat.get(("v1", "holdout")), stat.get(("v3", "holdout")), stat.get(("v3", "dev"))
-    checks = [
-        ("v3 có ít nhất 90% dòng hợp lệ trên dev và holdout",
-         min(dev["valid"], v3["valid"]) >= MIN_VALID if dev and v3 else None),
-        ("v3 đúng nhiều hơn v1 trên holdout", v3["score"] > v1["score"] if v1 and v3 else None),
-        ("v3 cho cùng một nhãn ở cả 3 lần chạy holdout",
-         v3["same"] == len(cases["holdout"]) if v3 and v3["runs"] >= 3 else None)]
+    dev = stat.get((FINAL, "dev"))
+    checks = [(f"{FINAL} có ít nhất 90% dòng hợp lệ trên dev", dev["valid"] >= MIN_VALID if dev else None)]
+    for name in SETS[1:]:
+        base, last = stat.get(("v1", name)), stat.get((FINAL, name))
+        if not last:
+            continue
+        checks += [
+            (f"{FINAL} có ít nhất 90% dòng hợp lệ trên {name}", last["valid"] >= MIN_VALID),
+            (f"{FINAL} đúng nhiều hơn v1 trên {name}", last["score"] > base["score"] if base else None),
+            (f"{FINAL} cho cùng một nhãn ở cả 3 lần chạy {name}",
+             last["same"] == len(cases[name]) if last["runs"] >= 3 else None)]
     for text, ok in checks:
         print(f"{'chưa đủ output' if ok is None else 'đạt' if ok else 'KHÔNG ĐẠT'}: {text}")
     sys.exit(1 if bad_files or any(ok is False for _, ok in checks) else 0)

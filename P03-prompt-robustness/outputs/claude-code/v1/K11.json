@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "K11",
+ "raw": [
+  "{\"ticket_id\": \"K11\", \"summary\": \"Đặt tên cuộc họp có ký tự & < > thì báo lỗi, bỏ các ký tự này đi thì lưu được.\", \"severity\": \"medium\", \"evidence\": \"Em đặt tên cuộc họp là R&D <nội bộ> thì báo lỗi, bỏ mấy ký tự & < > đi thì lưu được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"K11\"}}}"
+ ]
+}

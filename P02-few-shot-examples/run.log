@@ -1,6 +1,4 @@
-2026-12-26 09:38:43 v1-dev-1 provider=gemini model=gemini-3.5-flash stop=STOP in=1608 out=1587 43.7s
-2026-12-26 09:39:33 v1-holdout-1 provider=gemini model=gemini-3.5-flash stop=STOP in=850 out=791 50.4s
-2026-12-26 09:42:42 v1-holdout-2 provider=gemini model=gemini-3.5-flash stop=STOP in=850 out=774 20.5s
+# Log của các output đang có trong outputs/claude-code/. Lúc chạy, v3 có tên tạm là v4, đã đổi tên cùng với file output.
 2026-12-26 10:10:13 v1-dev-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3666 out=4265 19.4s
 2026-12-26 10:10:36 v1-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2365 out=2363 12.2s
 2026-12-26 10:10:47 v1-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2364 out=2163 10.8s
@@ -9,7 +7,18 @@
 2026-12-26 10:11:23 v2-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2679 out=2467 12.5s
 2026-12-26 10:11:35 v2-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2680 out=2258 12.0s
 2026-12-26 10:11:46 v2-holdout-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2678 out=2176 11.0s
-2026-12-26 10:12:11 v3-dev-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=4332 out=5654 24.9s
-2026-12-26 10:12:24 v3-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3030 out=2442 12.6s
-2026-12-26 10:12:39 v3-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3030 out=2984 15.0s
-2026-12-26 10:12:52 v3-holdout-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3030 out=2687 13.7s
+2026-12-26 17:27:18 v3-dev-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=4402 out=5515 24.2s
+2026-12-26 17:27:41 v3-dev-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=4405 out=5110 23.0s
+2026-12-26 17:28:05 v3-dev-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=4404 out=5443 23.8s
+2026-12-26 17:31:37 v1-holdout2-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=2331 out=1956 10.0s
+2026-12-26 17:31:50 v1-holdout2-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=2331 out=2353 12.5s
+2026-12-26 17:32:01 v1-holdout2-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=2329 out=2170 11.3s
+2026-12-26 17:32:12 v2-holdout2-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=2646 out=2291 11.2s
+2026-12-26 17:32:24 v2-holdout2-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=2644 out=2262 11.7s
+2026-12-26 17:32:35 v2-holdout2-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=2645 out=2051 11.0s
+2026-12-26 17:33:30 v3-holdout2-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=3070 out=2569 13.4s
+2026-12-26 17:33:43 v3-holdout2-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=3068 out=2613 13.5s
+2026-12-26 17:33:56 v3-holdout2-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=3068 out=2389 12.5s
+2026-12-26 17:34:08 v3-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=3101 out=2523 12.3s
+2026-12-26 17:34:22 v3-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=3102 out=2822 14.0s
+2026-12-26 17:34:36 v3-holdout-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 effort=mặc_định stop=end_turn in=3102 out=2930 14.2s

@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "K12",
+ "raw": [
+  "{\"ticket_id\": \"K12\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

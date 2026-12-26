@@ -1,6 +1,6 @@
 # Tập holdout
 
-20 case cố định, mỗi nhãn 4 case, chỉ dùng để chấm. Cả ba prompt được viết xong trước khi chạy tập này và không sửa gì sau đó.
+20 case cố định, mỗi nhãn 4 case, chỉ dùng để chấm. Prompt chỉ được sửa theo lỗi trên dev. v3 được sửa thêm một lần sau khi tập này đã chạy, nên có thêm [holdout2.md](holdout2.md) để kiểm lại.
 
 | Mã | Bug report | Đáp án |
 |---|---|---|

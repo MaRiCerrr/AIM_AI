@@ -12,12 +12,12 @@ Mỗi report trả về một dòng JSON {"id": "...", "label": "...", "reason":
 
 <examples>
 <example>
-<report id="A1">Email báo giao hàng nào cũng bị sai cỡ chữ ở phần địa chỉ, địa chỉ thì không sai.</report>
-<output>{"id": "A1", "label": "backend", "reason": "Email do server tạo và gửi đi, không phải màn hình của app nên không chọn ui"}</output>
+<report id="A1">Tin nhắn báo giao hàng nào gửi cho khách cũng bị mất dấu tiếng Việt, nội dung thì không sai.</report>
+<output>{"id": "A1", "label": "backend", "reason": "Tin nhắn, email, thông báo đẩy đều do server soạn và gửi, không phải màn hình của app nên không chọn ui dù chỉ sai cách trình bày"}</output>
 </example>
 <example>
-<report id="A2">Sản phẩm nào sửa giá xong cũng bị lưu nhầm sang mục Phụ kiện.</report>
-<output>{"id": "A2", "label": "backend", "reason": "Món nào sửa cũng bị lưu sai nên lỗi ở server, không chọn data vì data chỉ dành cho một vài món lưu sai"}</output>
+<report id="A2">Khách nào đặt hàng qua tổng đài thì địa chỉ cũng bị lưu nhầm quận.</report>
+<output>{"id": "A2", "label": "backend", "reason": "Cứ làm thao tác đó là bị lưu sai nên lỗi ở cách server xử lý, không chọn data vì data chỉ dành cho một vài bản ghi cụ thể"}</output>
 </example>
 <example>
 <report id="A3">Chỉ mũ M02 bị lưu nhầm sang mục Phụ kiện, những món khác đúng mục.</report>
@@ -25,7 +25,7 @@ Mỗi report trả về một dòng JSON {"id": "...", "label": "...", "reason":
 </example>
 <example>
 <report id="A4">Váy tôi thuê đến Chủ nhật, mặc xong từ thứ Sáu rồi mà app vẫn ghi Đang cho thuê, lỗi server hả shop?</report>
-<output>{"id": "A4", "label": "not_a_bug", "reason": "Đã đặt đến Chủ nhật thì app giữ đến Chủ nhật là đúng quy định, dùng xong sớm không phải lỗi server"}</output>
+<output>{"id": "A4", "label": "not_a_bug", "reason": "Đã đặt đến Chủ nhật thì app giữ đến hết Chủ nhật là đúng quy định, dùng xong sớm không làm đổi lịch, khách đoán lỗi server cũng không đổi nhãn"}</output>
 </example>
 <example>
 <report id="A5">Dữ liệu đơn hàng lỗi rồi.</report>

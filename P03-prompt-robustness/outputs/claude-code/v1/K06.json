@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "K06",
+ "raw": [
+  "{\"ticket_id\": \"K06\", \"summary\": \"Khách không lưu được khi sửa tên cuộc họp, nhưng đồng nghiệp sửa vẫn được.\", \"severity\": \"medium\", \"evidence\": \"Em sửa tên cuộc họp thì không lưu được, đồng nghiệp sửa vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"K06\"}}}"
+ ]
+}

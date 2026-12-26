@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K03",
+ "raw": [
+  "{\"ticket_id\": \"K03\", \"summary\": \"Khách đề nghị thêm chế độ nền tối cho app.\", \"severity\": \"low\", \"evidence\": \"Nhờ thêm chế độ nền tối cho app.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

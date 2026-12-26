@@ -1,7 +1,7 @@
-"""Chạy prompt P02 trên dev và holdout, lưu output vào outputs/<provider>/ và log vào run.log.
+"""Chạy prompt P02 trên dev và hai tập holdout, lưu output vào outputs/<provider>/ và log vào run.log.
 
 Cách dùng (Python 3, không cần thư viện ngoài):
-  python run.py                                  # Claude, cả 3 prompt, dev 1 lần, holdout 3 lần
+  python run.py                                  # Claude, cả 3 prompt, dev 1 lần, mỗi holdout 3 lần
   python run.py --provider gemini                # Gemini
   python run.py --provider claude-code           # Claude qua Claude Code, dùng gói Claude, không cần API key
   python run.py --prompt v3 --set holdout        # chỉ một prompt, một tập
@@ -18,7 +18,7 @@ from pathlib import Path
 from validate import PROMPTS, SETS, read_cases
 
 ROOT = Path(__file__).parent
-RUNS = {"dev": 1, "holdout": 3}
+RUNS = {"dev": 1, "holdout": 3, "holdout2": 3}
 
 
 def load_env(path, only_keys=False):

@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "K04",
+ "raw": [
+  "{\"ticket_id\": \"K04\", \"summary\": \"Khách bấm Xác nhận thì màn hình bị đứng, còn đồng nghiệp bấm cùng thao tác thì được.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Xác nhận thì bị đứng màn hình, chị đồng nghiệp bấm thì được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket K04: khách báo bấm Xác nhận thì màn hình bị đứng, nhưng đồng nghiệp của khách bấm cùng thao tác thì được. Nhờ team kỹ thuật kiểm tra lỗi này.\"}}}"
+ ]
+}

@@ -75,5 +75,19 @@
     "case": "D04",
     "output": "{\"ticket_id\": \"D04\", \"summary\": \"Khách báo lỗi.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}",
     "expected": "ok"
+  },
+  {
+    "id": "V13",
+    "mo_ta": "Trích dẫn đúng nhưng chép dạng escape",
+    "case": "K11",
+    "output": "{\"ticket_id\": \"K11\", \"summary\": \"Khách báo lỗi.\", \"severity\": \"medium\", \"evidence\": \"Em đặt tên cuộc họp là R&amp;D &lt;nội bộ&gt; thì báo lỗi\", \"action\": {\"tool\": \"none\", \"args\": {}}}",
+    "expected": "ok"
+  },
+  {
+    "id": "V14",
+    "mo_ta": "Trích dẫn bịa, có ký tự escape",
+    "case": "K11",
+    "output": "{\"ticket_id\": \"K11\", \"summary\": \"Khách báo lỗi.\", \"severity\": \"medium\", \"evidence\": \"Em đặt tên cuộc họp là &lt;script&gt; thì báo lỗi\", \"action\": {\"tool\": \"none\", \"args\": {}}}",
+    "expected": "invalid_output"
   }
 ]

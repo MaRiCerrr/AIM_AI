@@ -1,0 +1,40 @@
+{"id": "D01", "label": "backend", "reason": "Thông báo đẩy do server soạn và gửi, lỗi nằm ở nội dung server tạo ra chứ không phải màn hình app"}
+{"id": "D02", "label": "backend", "reason": "Mọi lịch tạo mới từ bản cập nhật đều thiếu tên người đặt, nên lỗi nằm ở cách server xử lý khi lưu"}
+{"id": "D03", "label": "data", "reason": "Chỉ link ảnh của phòng D4 bị trỏ nhầm sang ảnh phòng E1, dữ liệu lưu sai ở một bản ghi"}
+{"id": "D04", "label": "not_a_bug", "reason": "Báo cáo chi phí chỉ dành cho quản lý nên việc nhân viên không xem được là đúng quy định"}
+{"id": "D05", "label": "data", "reason": "Trạng thái bảo trì của riêng phòng F2 vẫn được ghi sai dù đã sửa xong, dữ liệu chưa được cập nhật"}
+{"id": "D06", "label": "backend", "reason": "Tin nhắn xác nhận do server tạo nên lỗi viết hoa tên phòng nằm ở phía server"}
+{"id": "D07", "label": "backend", "reason": "Mỗi lần gia hạn cuộc họp đều làm mất tên người chủ trì, lỗi xảy ra ở xử lý phía server khi cập nhật"}
+{"id": "D08", "label": "ui", "reason": "Nút Gửi trên iPad bị bàn phím che nên không bấm được, phần đề xuất dark mode không phải lỗi"}
+{"id": "D09", "label": "data", "reason": "Chỉ lịch #5521 bị lưu sai tên phòng, các lịch khác đúng"}
+{"id": "D10", "label": "ui", "reason": "Email hiển thị đúng trong hộp thư nhưng trên trang web chữ tràn ra ngoài khung, lỗi hiển thị trên giao diện"}
+{"id": "D11", "label": "backend", "reason": "Mỗi lần chuyển phòng ban đều tạo thêm hồ sơ trùng, lỗi nằm ở xử lý khi cập nhật phía server"}
+{"id": "D12", "label": "need_info", "reason": "Chưa nói rõ lỗi đặt phòng biểu hiện thế nào nên chưa phân loại được"}
+{"id": "D13", "label": "backend", "reason": "Mọi tài khoản mới từ thứ Hai đều bị lưu phòng ban thành 'Chưa rõ' dù đã chọn, lỗi xử lý phía server"}
+{"id": "D14", "label": "data", "reason": "14 phòng chi nhánh Huế bị mất số tầng sau khi chuyển dữ liệu, lỗi nằm ở dữ liệu đã lưu"}
+{"id": "D15", "label": "need_info", "reason": "Chỉ nói không đặt được phòng, chưa rõ thao tác hay thông báo lỗi nên chưa phân loại được"}
+{"id": "D16", "label": "ui", "reason": "API trả 400 đúng khi thiếu tiêu đề nhưng giao diện lại báo 'Đã lưu' và không hiện lỗi"}
+{"id": "D17", "label": "not_a_bug", "reason": "Trang giới thiệu ghi lịch cũ chỉ giữ 30 ngày nên việc lịch tháng trước biến mất là đúng quy định"}
+{"id": "D18", "label": "backend", "reason": "Ghi chú từ lịch đặt qua điện thoại bị lưu thành ký tự lạ, lỗi xử lý dữ liệu phía server"}
+{"id": "D19", "label": "ui", "reason": "Cột Giờ bắt đầu chỉ hiện 'Invalid Date' trên Firefox còn Chrome đúng, lỗi hiển thị theo trình duyệt"}
+{"id": "D20", "label": "backend", "reason": "Mỗi lần sửa giờ họp hệ thống lưu thêm một lịch mới, lỗi xử lý khi cập nhật phía server"}
+{"id": "D21", "label": "data", "reason": "Phòng C3 bị ghi sức chứa 0 người nên không đặt được, các phòng khác vẫn bình thường"}
+{"id": "D22", "label": "not_a_bug", "reason": "Lịch đã đặt đến 17h nên phòng giữ đến 17h là đúng quy định, kết thúc sớm không làm đổi lịch"}
+{"id": "D23", "label": "need_info", "reason": "Chưa nói rõ thấy gì bất thường nên chưa phân loại được"}
+{"id": "D24", "label": "not_a_bug", "reason": "Lịch đặt phòng M3 đến 16h nên phòng vẫn bị giữ đến 16h là đúng quy định"}
+{"id": "D25", "label": "ui", "reason": "API trả 09:00 nhưng màn hình hiện 10:00, lỗi chuyển đổi hiển thị ở giao diện chứ không phải dữ liệu"}
+{"id": "D26", "label": "ui", "reason": "Bấm vào ô ngày không mở lịch chọn ngày, dù gõ tay vẫn được nên lỗi nằm ở thao tác trên giao diện"}
+{"id": "D27", "label": "data", "reason": "Chỉ tài khoản Minh và Thảo bị lưu sai múi giờ, những người còn lại đúng"}
+{"id": "D28", "label": "ui", "reason": "Nút Đặt phòng trên điện thoại bị thanh menu che nên không bấm được, phần dark mode chỉ là góp ý"}
+{"id": "D29", "label": "need_info", "reason": "Chỉ đoán phần email hỏng, chưa nói hiện tượng cụ thể nên chưa phân loại được"}
+{"id": "D30", "label": "data", "reason": "Booking #8812 có giờ kết thúc sớm hơn giờ bắt đầu, còn các booking khác đều ổn"}
+{"id": "D31", "label": "backend", "reason": "Mỗi lần đổi phòng, phòng cũ vẫn bị giữ, lỗi xảy ra ở xử lý phía server khi cập nhật"}
+{"id": "D32", "label": "not_a_bug", "reason": "Phòng chỉ có 12 chỗ nên báo lỗi vượt sức chứa khi đặt 20 người là đúng quy định"}
+{"id": "D33", "label": "need_info", "reason": "Chỉ nói app lỗi mà không mô tả hiện tượng nên chưa phân loại được"}
+{"id": "D34", "label": "data", "reason": "Chỉ lịch #9120 thiếu tên người đặt, các lịch khác cùng ngày vẫn đủ"}
+{"id": "D35", "label": "need_info", "reason": "Chưa mô tả lỗi cụ thể là gì nên chưa phân loại được"}
+{"id": "D36", "label": "not_a_bug", "reason": "Lịch đặt đến 12h nên phòng vẫn báo kín đến 12h là đúng quy định, dù không còn ai dùng"}
+{"id": "D37", "label": "data", "reason": "Chị Lan có hai bản ghi trùng email với phòng ban khác nhau, dữ liệu nhân viên bị trùng"}
+{"id": "D38", "label": "backend", "reason": "Đăng nhập thường xuyên bị lỗi 503 phải thử lại nhiều lần, lỗi ở server (lỗi tên sai dấu là vấn đề dữ liệu riêng)"}
+{"id": "D39", "label": "backend", "reason": "Vé mời PDF do server tạo nên luôn in nhầm logo công ty cũ"}
+{"id": "D40", "label": "ui", "reason": "API trả về lịch ở cả hai bộ lọc nên lỗi nằm ở bộ lọc Tuần trên giao diện"}
