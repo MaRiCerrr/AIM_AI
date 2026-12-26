@@ -79,18 +79,6 @@ Thứ tự agent mở file, gộp từ 69 phiên của v3:
 
 Thứ tự này lấy từ mục `tools` trong [outputs/claude-code/](outputs/claude-code/). Output không ghi lại lúc tầng 1 được nạp, vì Claude Code tự đưa `name` và `description` vào đầu phiên. Bằng chứng cho tầng 1 là agent chọn đúng skill khi chưa mở file nào.
 
-## Agent đọc gì sau khi gọi skill, bản v3
-
-| Diff | Câu | Tài liệu cần đọc | Đã đọc đúng |
-|---|---|---|---|
-| `pr-12.diff`, đặt phòng | G1, G4, G8 | `dat-phong.md` | 9/9 |
-| `pr-15.diff`, bảo mật | G2, G5, G9 | `bao-mat.md` | 9/9 |
-| `pr-18.diff`, giao diện | G3 | Không | 3/3 |
-| `pr-21.diff`, cả hai | G6, G7 | `dat-phong.md`, `bao-mat.md` | 6/6 |
-| Không nói file nào | G10 | Không | 3/3 |
-
-Phiên nào có viết báo cáo cũng đọc `assets/mau-bao-cao.md`.
-
 ## Kết quả review, bản v3
 
 | Diff | Lỗi trong đáp án | Tìm ra | Kết luận |

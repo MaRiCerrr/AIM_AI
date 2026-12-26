@@ -40,7 +40,7 @@ Sau khi chốt skill, v3 được chấm thêm trên 3 diff mới và khó hơn,
    python validate.py --spec-only          # chỉ kiểm spec của skill
    ```
 
-`run.py` chạy 3 bản trên 20 câu, mỗi câu 3 lần, tức 180 phiên, và chạy v3 thêm 9 phiên trên holdout mới. Mỗi phiên nằm trong một thư mục tạm chỉ có skill và các file diff, không có đáp án. Bài này không có lựa chọn gọi API như P02, P03, vì phải chạy trong một agent mới biết agent có tự gọi skill không.
+`run.py` chạy 3 bản trên 20 câu, mỗi câu 3 lần, tức 180 phiên, và chạy v3 thêm 9 phiên trên holdout mới. Mỗi phiên nằm trong một thư mục tạm chỉ có skill và các file diff, không có đáp án.
 
 ## Cấu trúc skill
 
@@ -85,8 +85,6 @@ Mỗi bản được chấm theo mẫu báo cáo của chính nó. Chi tiết t�
 | `pr-27.diff` | Diff sạch, logic có vòng lặp và nhiều điều kiện | Không báo nhầm lỗi, 3/3 |
 | `pr-30.diff` | Diff sạch, gọi một hàm không có trong diff | Nhắc hàm đó ở mục Cần xác nhận, 3/3. Có 2 lần góp ý thêm là thiếu test |
 
-Trước lần này có một lượt chạy khác, cũng bằng Claude Haiku nhưng không qua `run.py`: báo cáo đúng mẫu trên dev là v1 1/15, v2 2/15, v3 15/15. Cả ba bản cũng gọi skill đúng và tìm đủ lỗi.
-
 ## Đối chiếu với đề
 
 | Yêu cầu | Kết quả |
@@ -104,7 +102,7 @@ Trước lần này có một lượt chạy khác, cũng bằng Claude Haiku nh
 | Điều chưa rõ thì ghi vào Cần xác nhận | Đạt, 3/3 |
 
 ## Hạn chế
-- **Chưa chứng minh được v2 gọi skill tốt hơn v1.** Cả hai đều gọi đúng 60/60 lần. Trong một lượt thử lúc đầu, chạy trong phiên có sẵn ngữ cảnh khác, v1 chỉ được gọi 2/5 lần, nhưng chạy bằng phiên mới thì không gặp lại.
+- **Chưa chứng minh được v2 gọi skill tốt hơn v1.** Cả hai đều gọi đúng 60/60 lần.
 - **`validate.py` được sửa sau khi đã thấy kết quả.** Ở `pr-30.diff`, 2 trong 3 lần agent góp ý thêm là thiếu test, mức Thấp. Bản chấm lúc đầu tính đó là báo lỗi ở diff sạch, trong khi `dap-an.md` đã ghi từ trước là không tính sai. Vì vậy code chấm được sửa cho khớp với đáp án. Góp ý đó đúng, nhưng có 1 lần agent ghi sai số dòng.
 - **Holdout cũ không còn mới**, nên giờ chỉ dùng để kiểm tra hồi quy. Bộ câu này đã chạy với một bản nháp trước v3, và lỗi lệch mẫu ở lần đó được dùng để viết v3. Ngoài ra G8, G9 dùng lại diff của dev, chỉ `pr-21.diff` là diff mới.
 - **Holdout mới còn nhỏ.** Chỉ có 3 diff và v3 đạt hết. Diff nhiều file nhất cũng chỉ sửa 3 file code, chưa thử diff dài hàng trăm dòng.
