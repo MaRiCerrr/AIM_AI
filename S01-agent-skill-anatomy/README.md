@@ -18,7 +18,7 @@ Cả 3 bản đều gọi đúng và tìm đủ lỗi. Khác nhau rõ nhất là
 | [bookroom-code-review/](bookroom-code-review/) | **Thư mục skill**, bản v3 |
 | [anh-goi-skill.png](anh-goi-skill.png) | **Ảnh chụp** một lần agent gọi đúng skill |
 | [ket-qua.md](ket-qua.md) | Kết quả từng bản, từng câu |
-| [cac-ban/](cac-ban/) | `SKILL.md` của v1 và v2 để đối chiếu |
+| [skill-versions/](skill-versions/) | Hai bản trước của skill (v1, v2), giữ lại để so với v3 |
 | [test/](test/) | 20 câu thử (dev và holdout), 4 diff và đáp án |
 | [output.json](output.json) | Output gốc của 120 phiên chạy |
 
