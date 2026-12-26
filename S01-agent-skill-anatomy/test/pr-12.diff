@@ -1,0 +1,21 @@
+diff --git a/services/booking.py b/services/booking.py
+--- a/services/booking.py
++++ b/services/booking.py
+@@ -18,11 +18,13 @@
+ class BookingService:
+     def is_available(self, room_id, start, end):
+-        return not self.repo.exists_overlap(room_id, start, end)
++        for b in self.repo.list_by_room(room_id):
++            if start <= b.end and end >= b.start:
++                return False
++        return True
+ 
+     def check_in(self, booking):
+-        booking.checked_in_at = datetime.now(timezone.utc)
++        booking.checked_in_at = datetime.now()
+         self.repo.save(booking)
+ 
+     def cancel(self, booking):
+-        booking.status = "cancelled"
+-        self.repo.save(booking)
++        self.repo.delete(booking.id)

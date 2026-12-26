@@ -1,0 +1,17 @@
+diff --git a/api/customers.py b/api/customers.py
+--- a/api/customers.py
++++ b/api/customers.py
+@@ -9,5 +9,13 @@
+ router = APIRouter(prefix="/customers")
+ 
++@router.get("/{customer_id}")
++def get_customer(customer_id: str, current_user=Depends(get_current_user)):
++    row = db.execute(f"SELECT * FROM customers WHERE id = '{customer_id}'").fetchone()
++    if row is None:
++        raise HTTPException(404, "Không tìm thấy khách")
++    logger.info("Xem khách %s, SĐT %s", row.name, row.phone)
++    return {"id": row.id, "name": row.name, "phone": row.phone}
++
+ @router.get("/")
+ def list_customers(current_user=Depends(get_current_user)):
+     return repo.list_customers(company_id=current_user.company_id)

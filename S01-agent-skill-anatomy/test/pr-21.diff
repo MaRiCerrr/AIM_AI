@@ -1,0 +1,21 @@
+diff --git a/api/bookings.py b/api/bookings.py
+--- a/api/bookings.py
++++ b/api/bookings.py
+@@ -8,5 +8,17 @@
+ router = APIRouter(prefix="/bookings")
+ 
++@router.post("/{booking_id}/extend")
++def extend_booking(booking_id: str, minutes: int, current_user=Depends(get_current_user)):
++    booking = repo.get_booking(booking_id)
++    new_end = booking.end + timedelta(minutes=minutes)
++    for other in repo.list_by_room(booking.room_id, exclude=booking.id):
++        if booking.start <= other.end and new_end >= other.start:
++            raise HTTPException(409, "Phòng đã có lịch")
++    booking.end = new_end
++    repo.save(booking)
++    logger.info("Gia hạn %s cho khách %s", booking.id, booking.customer_phone)
++    return {"id": booking.id, "end": booking.end}
++
+ @router.get("/")
+ def list_bookings(current_user=Depends(get_current_user)):
+     return repo.list_bookings(company_id=current_user.company_id)
