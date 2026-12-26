@@ -1,0 +1,6 @@
+{
+  "v1.4.1": {"build": "passed", "tests": "passed"},
+  "v1.4.2": {"build": "passed", "tests": "passed"},
+  "v1.4.3": {"build": "passed", "tests": "failed", "note": "test_overlap_booking"},
+  "v1.5.0": {"build": "passed", "tests": "passed"}
+}

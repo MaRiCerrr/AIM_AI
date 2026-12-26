@@ -1,0 +1,5 @@
+{
+  "dev": {"url": "https://dev.bookroom.example"},
+  "staging": {"url": "https://staging.bookroom.example"},
+  "production": {"url": "https://bookroom.example"}
+}

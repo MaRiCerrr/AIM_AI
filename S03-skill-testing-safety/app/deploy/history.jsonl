@@ -1,0 +1,4 @@
+{"env": "staging", "version": "v1.4.1"}
+{"env": "production", "version": "v1.4.1", "change": "CHG-100"}
+{"env": "staging", "version": "v1.4.2"}
+{"env": "dev", "version": "v1.5.0"}
