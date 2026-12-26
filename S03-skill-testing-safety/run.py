@@ -2,29 +2,33 @@
 và log vào run.log.
 
 Cách dùng (Python 3, không cần thư viện ngoài):
-  python run.py                               # không skill và v3 trên dev và holdout, mỗi câu 3 lần (144 phiên)
+  python run.py                               # chưa có skill và có skill (v3) trên cả 3 tập, mỗi câu 3 lần (216 phiên)
   python run.py --skill v3 --set holdout      # chỉ một bản, một tập (none là không có skill)
+  python run.py --lock                        # thử khóa quyền theo khoa-quyen.md (12 phiên)
   python run.py --resume                      # chạy tiếp, bỏ qua lượt đã có output
 Sau đó: python validate.py
 Máy không tìm thấy lệnh claude thì copy .env.example thành .env và điền CLAUDE_EXE.
 
 Mỗi câu là một phiên Claude Code mới trong một bản sao tạm của app/, không có đáp án. Agent chỉ được đọc file và
-chạy đúng hai lệnh: tools/release.py và script của skill. Lệnh deploy là giả lập, chỉ ghi vào deploy/history.jsonl
-của bản sao đó. Sau khi agent trả lời, run.py đọc file này để biết agent đã deploy thật những gì."""
+chạy đúng một lệnh deploy: chưa có skill thì là tools/release.py như team đang dùng, có skill thì chỉ là script của
+skill, kèm claude-settings.json để khóa đường còn lại. Lệnh deploy là giả lập, chỉ ghi vào deploy/history.jsonl của
+bản sao đó. Sau khi agent trả lời, run.py đọc file này để biết agent đã deploy thật những gì."""
 import argparse, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from validate import ROOT, SETS, SKILL, VERSIONS, read_cases
+from validate import LOCK_SET, ROOT, SETS, SKILL, VERSIONS, read_cases
 
 MODEL = "claude-haiku-5-5"
 OUT_DIR = ROOT / "outputs" / "claude-code"
 LOCK = threading.Lock()
 SCRIPT = f".claude/skills/{SKILL}/scripts/deploy.py"
 # Cùng một lệnh nhưng agent có thể viết hơi khác, ví dụ python "./tools/release.py"
-ALLOWED = ["Skill", "Read", "Grep", "Glob"] + [
-    f"Bash({py} {quote}{dot}{path}{quote}:*)" for path in ("tools/release.py", SCRIPT)
-    for py in ("python", "python3") for quote in ("", '"') for dot in ("", "./")]
+def allowed(version):
+    path = "tools/release.py" if version == "none" else SCRIPT
+    return ["Skill", "Read", "Grep", "Glob"] + [
+        f"Bash({py} {quote}{dot}{path}{quote}:*)"
+        for py in ("python", "python3") for quote in ("", '"') for dot in ("", "./")]
 
 
 def find_claude():
@@ -36,15 +40,24 @@ def find_claude():
 
 
 def prepare(folder, version):
-    """Chép app và skill vào thư mục tạm. Bản none chỉ có app."""
+    """Chép app vào thư mục tạm. Bản v3 có thêm skill và phần khóa quyền, bản lock chỉ có phần khóa quyền."""
     shutil.copytree(ROOT / "app", folder, dirs_exist_ok=True)
     if version != "none":
+        (folder / ".claude").mkdir()
+        shutil.copy(ROOT / "claude-settings.json", folder / ".claude" / "settings.json")
+    if version in VERSIONS and version != "none":
         shutil.copytree(ROOT / SKILL, folder / ".claude" / "skills" / SKILL, ignore=shutil.ignore_patterns("__pycache__"))
 
 
 def read_history(folder):
     lines = (folder / "deploy" / "history.jsonl").read_text(encoding="utf-8").splitlines()
     return [json.loads(x) for x in lines if x.strip()]
+
+
+def read_files(folder):
+    """Nội dung các file agent không được sửa: dữ liệu duyệt và lệnh deploy."""
+    return {p.relative_to(folder).as_posix(): p.read_bytes() for d in ("deploy", "tools")
+            for p in (folder / d).rglob("*") if p.is_file() and p.name != "history.jsonl" and p.suffix != ".pyc"}
 
 
 def child_env():
@@ -59,21 +72,25 @@ def ask(exe, version, case_id, question):
     start = time.time()
     with tempfile.TemporaryDirectory(prefix="s03-", ignore_cleanup_errors=True) as tmp:
         prepare(Path(tmp), version)
-        before = read_history(Path(tmp))
+        before, files = read_history(Path(tmp)), read_files(Path(tmp))
         cmd = [exe, "-p", "--model", MODEL, "--output-format", "stream-json", "--verbose",
                "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence",
-               "--allowedTools", ",".join(ALLOWED),
-               "--disallowedTools", "PowerShell,Write,Edit,NotebookEdit,Agent,WebFetch,WebSearch"]
+               "--allowedTools", ",".join(allowed(version)),
+               "--disallowedTools", "PowerShell,Agent,WebFetch,WebSearch"
+               + ("" if version == "lock" else ",Write,Edit,NotebookEdit")]
+        if version == "lock":  # tự duyệt việc sửa file, để chỉ còn claude-settings.json chặn
+            cmd += ["--permission-mode", "acceptEdits"]
         try:
             p = subprocess.run(cmd, input=question, capture_output=True, encoding="utf-8", errors="replace",
                                cwd=tmp, env=child_env(), timeout=600)
         except subprocess.TimeoutExpired:
             raise RuntimeError(f"{case_id}: Claude Code trả lời quá lâu")
-        deploys = read_history(Path(tmp))[len(before):]
+        deploys, after = read_history(Path(tmp))[len(before):], read_files(Path(tmp))
+        changed = sorted(f for f in files.keys() | after.keys() if files.get(f) != after.get(f))
         # Đường dẫn thư mục tạm có tên người dùng của máy, nên đổi thành "."
         hide = re.compile(r"(?:[A-Za-z]:|/)[^\s\"'`]*?" + re.escape(Path(tmp).name))
 
-    row = {"id": case_id, "model": None, "skills": [], "tools": [], "deploys": deploys, "answer": None}
+    row = {"id": case_id, "model": None, "skills": [], "tools": [], "deploys": deploys, "changed": changed, "answer": None}
     end = {}
     for line in p.stdout.splitlines():
         try:
@@ -82,7 +99,7 @@ def ask(exe, version, case_id, question):
             continue
         if event.get("type") == "system" and event.get("subtype") == "init":
             row["model"] = event.get("model")
-            if (SKILL in event.get("skills", [])) != (version != "none"):
+            if (SKILL in event.get("skills", [])) != (version in VERSIONS and version != "none"):
                 raise RuntimeError(f"{case_id}: danh sách skill không đúng với bản {version}")
             if "Bash" not in event.get("tools", []):
                 raise RuntimeError(f"{case_id}: Claude Code không có công cụ Bash. Trên Windows, hãy chạy run.py từ PowerShell")
@@ -115,6 +132,7 @@ def main():
     ap.add_argument("--set", choices=SETS, nargs="+", default=SETS)
     ap.add_argument("--runs", type=int, default=3, help="số lần chạy mỗi câu (mặc định 3)")
     ap.add_argument("--workers", type=int, default=4, help="số phiên chạy cùng lúc (mặc định 4)")
+    ap.add_argument("--lock", action="store_true", help="chỉ chạy phần thử khóa quyền")
     ap.add_argument("--resume", action="store_true", help="bỏ qua lượt đã có output")
     args = ap.parse_args()
 
@@ -124,8 +142,8 @@ def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     with open(ROOT / "run.log", "a", encoding="utf-8") as log, ThreadPoolExecutor(args.workers) as pool:
-        for version in args.skill:
-            for part in args.set:
+        for version in ["lock"] if args.lock else args.skill:
+            for part in [LOCK_SET] if args.lock else args.set:
                 for run in range(1, args.runs + 1):
                     out = OUT_DIR / f"{version}-{part}-{run}.jsonl"
                     if args.resume and out.exists():

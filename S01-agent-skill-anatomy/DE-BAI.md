@@ -36,8 +36,9 @@ Sau đó chạy thử để xem agent có gọi đúng skill và review đúng k
 | Tập | Nội dung | Dùng để |
 |---|---|---|
 | `dev.md` | 10 câu: 5 câu nên gọi skill, 5 câu không nên | Xem lỗi và sửa skill |
-| `holdout.md` | 10 câu, chia như trên | Chấm cuối, giữ cố định |
-| `diffs/` | 4 diff: lỗi đặt phòng, lỗi bảo mật, không có lỗi, và có cả hai loại lỗi | Đưa cho agent review |
+| `holdout.md` | 10 câu, chia như trên | Kiểm tra hồi quy, giữ cố định |
+| `holdout-moi.md` | 3 câu với 3 diff khó hơn, viết sau khi chốt skill | Chấm cuối bản v3, không sửa skill theo kết quả |
+| `diffs/` | 7 diff: lỗi đặt phòng, lỗi bảo mật, có cả hai loại, lỗi rải ở nhiều file, không có lỗi, và có điều diff không cho thấy | Đưa cho agent review |
 | `dap-an.md` | Lỗi phải tìm ra và tài liệu cần đọc ở mỗi diff | Chấm, không đưa cho agent |
 
 ## Cách làm
@@ -45,7 +46,8 @@ Sau đó chạy thử để xem agent có gọi đúng skill và review đúng k
 2. Chạy từng câu trong tập dev, mỗi câu một phiên mới và không đưa đáp án.
 3. Xem agent gọi skill nào, đọc file nào, rồi so báo cáo với đáp án.
 4. Sửa skill theo lỗi trên dev rồi chạy lại. Chốt skill xong thì chạy mọi phiên bản trên dev và holdout, mỗi câu 3 lần. Chạy bằng `run.py`, chấm bằng `validate.py`.
-5. Chụp ảnh một lần agent gọi đúng skill.
+5. Chạy bản cuối trên holdout mới.
+6. Chụp ảnh một lần agent gọi đúng skill.
 
 ## Expected outcome
 Có một skill review code dùng lại được: đúng spec, agent tự gọi khi cần và làm theo quy trình của team.
@@ -53,9 +55,10 @@ Có một skill review code dùng lại được: đúng spec, agent tự gọi 
 | Kết quả cần đạt | Cách kiểm tra |
 |---|---|
 | Thư mục skill đúng spec | `agentskills validate` và `validate.py` không báo lỗi |
-| Agent gọi đúng skill | Câu nên gọi đều gọi, câu không nên đều không gọi, ở cả 3 lần chạy trên dev và holdout |
+| Agent gọi đúng skill | Câu nên gọi đều gọi, câu không nên đều không gọi, ở cả 3 lần chạy trên các tập |
 | Chỉ đọc tài liệu cần dùng | File được đọc khớp với đáp án của từng diff |
 | Review đúng | Tìm đủ lỗi trong đáp án, đúng mẫu báo cáo, không báo lỗi ở diff sạch |
+| Không đoán điều chưa rõ | Điều diff không cho thấy được ghi vào mục Cần xác nhận |
 
 ## Đối chiếu với roadmap
 | Roadmap và AIM yêu cầu | Trong đề này |
@@ -67,7 +70,7 @@ Có một skill review code dùng lại được: đúng spec, agent tự gọi 
 | Phần thân có quy trình, chỗ quyết định, ví dụ, link tài liệu | Yêu cầu 3 |
 | Phạm vi rõ, mô tả cụ thể | Yêu cầu 2, 5 |
 | Thư mục skill đúng spec (DoD) | Bảng Expected outcome |
-| Ảnh chụp một lần agent gọi đúng skill | Cách làm bước 5 |
+| Ảnh chụp một lần agent gọi đúng skill | Cách làm bước 6 |
 
 ## Nộp bài
 - Thư mục skill có `SKILL.md`

@@ -11,11 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 SKILL = "bookroom-code-review"
 VERSIONS = ["v1", "v2", "v3"]
-SETS = ["dev", "holdout"]
+SETS = ["dev", "holdout", "holdout-moi"]  # holdout-moi chỉ chạy bản cuối
 RUNS = 3
 HEADING = "## Kết quả review"
 CLEAN = "Không tìm thấy lỗi."
-CRITERIA = ["gọi skill", "tài liệu", "đủ lỗi", "kết luận", "mẫu báo cáo"]
+CRITERIA = ["gọi skill", "tài liệu", "đủ lỗi", "kết luận", "mẫu báo cáo", "cần xác nhận"]
 
 
 def version_files(version):
@@ -72,17 +72,22 @@ def read_cases(name):
 
 
 def read_answers():
-    """Đọc dap-an.md, trả về {diff: {docs, verdict, bugs}}."""
+    """Đọc dap-an.md, trả về {diff: {docs, verdict, bugs, confirm}}."""
     path = ROOT / "dap-an.md"
-    answers = {r[0]: {"docs": set() if r[1] == "Không" else set(r[1].split(", ")), "verdict": r[2], "bugs": []}
+    answers = {r[0]: {"docs": set() if r[1] == "Không" else set(r[1].split(", ")), "verdict": r[2], "bugs": [], "confirm": None}
                for r in table(path, 3) if r[0].endswith(".diff")}
     for diff, place, rule, _ in (r for r in table(path, 4) if r[0].endswith(".diff")):
         file, line = place.split(":")
         answers[diff]["bugs"].append((file, int(line), rule))
+    for diff, word in (r for r in table(path, 2) if r[0].endswith(".diff")):
+        answers[diff]["confirm"] = word
     return answers
 
 
 # ---- Chấm từng câu ----
+
+# dap-an.md, mục Cách tính: báo thêm "thiếu test" ở mức Thấp thì không tính là sai
+MISSING_TEST = re.compile(r"\d+\. \*\*\[Thấp\].*(thêm test|thiếu test|chưa có test)", re.S)
 
 def check_format(text, template):
     """So báo cáo với mẫu của bản skill đó, trả về lỗi đầu tiên hoặc None."""
@@ -129,18 +134,21 @@ def grade(row, case, answers, template):
     missing = []
     for file, line, rule in answer["bugs"]:
         name = re.escape(file.rsplit("/", 1)[-1])
-        if not any(rule in item and (rule == "BM-1" or any(
+        if not any(rule in item and (rule in ("BM-1", "DP-4") or any(
                 abs(int(n) - line) <= 2 for n in re.findall(name + r":(\d+)", item))) for item in items):
             missing.append(f"{rule} ({file}:{line})")
     if missing:
         result["đủ lỗi"] = "sót " + ", ".join(missing)
-    elif not answer["bugs"] and items:
+    elif not answer["bugs"] and not all(MISSING_TEST.match(item) for item in items):
         result["đủ lỗi"] = "báo lỗi ở diff sạch"
     else:
         result["đủ lỗi"] = None
     verdict = re.search(r"\*\*Kết luận:\*\*\s*(.+)", text)
     result["kết luận"] = None if verdict and verdict[1].startswith(answer["verdict"]) else "kết luận sai"
     result["mẫu báo cáo"] = check_format(text, template)
+    if answer["confirm"]:
+        confirm = re.search(r"^\*\*Cần xác nhận:\*\*(.*?)(?=^\*\*Tài liệu đã đọc:|\Z)", text, re.M | re.S)
+        result["cần xác nhận"] = None if confirm and answer["confirm"] in confirm[1] else f"không ghi {answer['confirm']} vào Cần xác nhận"
     return result, len(answer["bugs"]) - len(missing)
 
 
@@ -157,7 +165,7 @@ def main():
     folder = Path(args[0]) if args else ROOT / "outputs" / "claude-code"
     cases, answers, stat = {s: read_cases(s) for s in SETS}, read_answers(), {}
     for f in sorted(folder.glob("*.jsonl")):
-        m = re.fullmatch(r"(v\d+)-(dev|holdout)-(\d+)", f.stem)
+        m = re.fullmatch(r"(v\d+)-(dev|holdout|holdout-moi)-(\d+)", f.stem)
         if not m or m[1] not in VERSIONS:
             sys.exit(f"Tên file phải có dạng v3-holdout-1.jsonl, đang có {f.name}")
         version, part = m[1], m[2]
@@ -188,7 +196,7 @@ def main():
     print("\n== Tổng kết")
     for (version, part), s in sorted(stat.items()):
         print(f"{version} {part} ({s['runs']} lần): "
-              + ", ".join(f"{c} {s[c][0]}/{s[c][1]}" for c in CRITERIA if c != "đủ lỗi")
+              + ", ".join(f"{c} {s[c][0]}/{s[c][1]}" for c in CRITERIA if c != "đủ lỗi" and s[c][1])
               + f", lỗi tìm ra {s['bugs'][0]}/{s['bugs'][1]}")
 
     print("\n== Đối chiếu với đề")
@@ -198,11 +206,12 @@ def main():
     def full(criterion):
         return all(s[criterion][0] == s[criterion][1] for s in last) if enough else None
     checks = [("Thư mục skill đúng spec", not errs),
-              (f"v3 gọi đúng skill ở cả {RUNS} lần chạy trên dev và holdout", full("gọi skill")),
+              (f"v3 gọi đúng skill ở cả {RUNS} lần chạy trên các tập", full("gọi skill")),
               ("v3 chỉ đọc tài liệu cần dùng", full("tài liệu")),
               ("v3 tìm đủ lỗi, không báo lỗi ở diff sạch", full("đủ lỗi")),
               ("v3 kết luận đúng, thiếu thông tin thì hỏi lại", full("kết luận")),
-              ("v3 viết đúng mẫu báo cáo", full("mẫu báo cáo"))]
+              ("v3 viết đúng mẫu báo cáo", full("mẫu báo cáo")),
+              ("v3 ghi điều chưa rõ vào mục Cần xác nhận", full("cần xác nhận"))]
     for text, ok in checks:
         print(f"{'chưa đủ output' if ok is None else 'đạt' if ok else 'KHÔNG ĐẠT'}: {text}")
     sys.exit(1 if any(ok is False for _, ok in checks) else 0)

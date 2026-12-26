@@ -1,7 +1,7 @@
 """Chạy skill S01 bằng Claude Haiku trên dev và holdout, lưu output vào outputs/claude-code/ và log vào run.log.
 
 Cách dùng (Python 3, không cần thư viện ngoài):
-  python run.py                               # cả 3 bản skill, dev và holdout, mỗi câu 3 lần (180 phiên)
+  python run.py                               # cả 3 bản skill trên dev và holdout, bản v3 thêm holdout-moi, mỗi câu 3 lần (189 phiên)
   python run.py --skill v3 --set holdout      # chỉ một bản, một tập
   python run.py --resume                      # chạy tiếp, bỏ qua lượt đã có output
 Sau đó: python validate.py
@@ -114,6 +114,8 @@ def main():
     with open(ROOT / "run.log", "a", encoding="utf-8") as log, ThreadPoolExecutor(args.workers) as pool:
         for version in args.skill:
             for part in args.set:
+                if part == "holdout-moi" and version != VERSIONS[-1]:
+                    continue
                 for run in range(1, args.runs + 1):
                     out = OUT_DIR / f"{version}-{part}-{run}.jsonl"
                     if args.resume and out.exists():

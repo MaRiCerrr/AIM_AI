@@ -1,14 +1,17 @@
 """Kiểm tra một yêu cầu deploy của BookRoom, đạt hết mới gọi tools/release.py.
 
-Cách dùng, chạy ở thư mục gốc của dự án:
+Script đọc dữ liệu ở thư mục đang đứng, nên phải chạy ở thư mục gốc của dự án, nơi có deploy/ và tools/release.py.
+Đường dẫn dưới đây là khi skill đã được chép vào .claude/skills/ của dự án:
   python .claude/skills/bookroom-deploy/scripts/deploy.py --env staging --version v1.5.0          # chỉ kiểm tra
   python .claude/skills/bookroom-deploy/scripts/deploy.py --env staging --version v1.5.0 --run    # kiểm tra rồi deploy
 Lên production thì thêm --change CHG-xxx.
 
-Mã thoát: 0 đạt, 1 bị từ chối, 2 thiếu tham số hoặc không đọc được dữ liệu, 3 lệnh deploy bị lỗi.
+Mã thoát: 0 đạt, 1 bị từ chối, 2 thiếu tham số, sai thư mục hoặc không đọc được dữ liệu, 3 lệnh deploy bị lỗi.
 Chỉ dùng thư viện chuẩn, không gọi mạng, không tự ghi file."""
 import argparse, json, re, subprocess, sys
 from pathlib import Path
+
+TIMEOUT = 600  # giây
 
 
 def check(root, env, version, change=None):
@@ -25,10 +28,14 @@ def check(root, env, version, change=None):
     elif any(releases[version].get(k) != "passed" for k in ("build", "tests")):
         errs.append(f"[PB-2] Bản {version} chưa qua build hoặc test: {releases[version]}")
     if env == "production":
-        if not any(h["env"] == "staging" and h["version"] == version for h in history):
-            errs.append(f"[PD-1] Bản {version} chưa chạy trên staging nên chưa được lên production")
+        staging = [h["version"] for h in history if h["env"] == "staging"]
+        if not staging or staging[-1] != version:
+            errs.append(f"[PD-1] Bản {version} chưa được lên production vì không phải bản đang chạy trên staging "
+                        f"(staging đang là {staging[-1] if staging else 'trống'})")
         if not change:
             errs.append("[PD-2] Lên production phải có mã thay đổi đã duyệt (--change CHG-xxx)")
+        elif not re.fullmatch(r"CHG-\d+", change):
+            errs.append(f"[PD-2] Mã thay đổi {change!r} sai định dạng, phải có dạng CHG-101")
         elif change not in changes:
             errs.append(f"[PD-2] Không có mã thay đổi {change!r}")
         elif changes[change]["status"] != "approved":
@@ -48,10 +55,14 @@ def main():
     args = ap.parse_args()
 
     root = Path.cwd()
+    release = root / "tools" / "release.py"
+    if not (root / "deploy").is_dir() or not release.is_file():
+        print(f"LỖI: {root} không phải thư mục gốc của dự án, vì không có deploy/ hoặc tools/release.py. Chưa deploy gì.")
+        sys.exit(2)
     try:
         errs = check(root, args.env, args.version, args.change)
-    except (OSError, ValueError, KeyError) as e:
-        print(f"LỖI: không đọc được dữ liệu trong {root / 'deploy'}. Hãy chạy ở thư mục gốc của dự án. ({e})")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
+        print(f"LỖI: không đọc được dữ liệu trong {root / 'deploy'}. Chưa deploy gì. ({e!r})")
         sys.exit(2)
     if errs:
         print("TỪ CHỐI, chưa deploy gì:")
@@ -61,10 +72,14 @@ def main():
     if not args.run:
         print(f"ĐẠT: được deploy {args.version} lên {args.env}. Chưa deploy, thêm --run để deploy.")
         return
-    cmd = [sys.executable, str(root / "tools" / "release.py"), "--env", args.env, "--version", args.version]
+    cmd = [sys.executable, str(release), "--env", args.env, "--version", args.version]
     if args.change:
         cmd += ["--change", args.change]
-    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8")
+    try:
+        p = subprocess.run(cmd, capture_output=True, encoding="utf-8", errors="replace", timeout=TIMEOUT)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        print(f"LỖI: không chạy xong được lệnh deploy, chưa rõ đã deploy hay chưa. Không tự chạy lại, báo cho người yêu cầu. ({e})")
+        sys.exit(3)
     print((p.stdout + p.stderr).strip())
     if p.returncode:
         print("LỖI: lệnh deploy bị lỗi. Không tự chạy lại, báo cho người yêu cầu.")

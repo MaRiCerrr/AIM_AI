@@ -1,0 +1,36 @@
+diff --git a/api/moves.py b/api/moves.py
+--- a/api/moves.py
++++ b/api/moves.py
+@@ -5,3 +5,17 @@ from app.errors import Conflict
+ from app.services import booking_service, repo
+ 
+ router = APIRouter(prefix="/bookings")
++
++
++@router.post("/{booking_id}/move/{room_id}")
++def move_booking(booking_id: str, room_id: str, current_user=Depends(get_current_user)):
++    booking = repo.get_booking(booking_id)
++    room = repo.get_room(room_id)
++    for item in (booking, room):
++        if item is None or item.company_id != current_user.company_id:
++            raise HTTPException(404, "Không tìm thấy lịch hoặc phòng")
++    try:
++        booking_service.move_to_room(booking, room)
++    except Conflict:
++        raise HTTPException(409, "Phòng đã có lịch")
++    return {"id": booking.id, "room_id": room.id}
+diff --git a/tests/test_move_booking.py b/tests/test_move_booking.py
+--- /dev/null
++++ b/tests/test_move_booking.py
+@@ -0,0 +1,11 @@
++def test_chuyen_phong(client, booking, other_room):
++    r = client.post(f"/bookings/{booking.id}/move/{other_room.id}")
++    assert r.status_code == 200 and r.json()["room_id"] == other_room.id
++
++
++def test_phong_da_co_lich(client, booking, busy_room):
++    assert client.post(f"/bookings/{booking.id}/move/{busy_room.id}").status_code == 409
++
++
++def test_lich_cua_cong_ty_khac(client, other_company_booking, other_room):
++    assert client.post(f"/bookings/{other_company_booking.id}/move/{other_room.id}").status_code == 404

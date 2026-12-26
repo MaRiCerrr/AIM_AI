@@ -1,8 +1,8 @@
 # Kết quả chạy thử
 
-Chạy ngày 26/12/2026 bằng `run.py`, Claude Haiku (`claude-haiku-5-5`) trong Claude Code. Mỗi câu một phiên mới, không đưa đáp án. Output gốc của 180 phiên nằm trong [outputs/claude-code/](outputs/claude-code/), chấm bằng `python validate.py`.
+Chạy ngày 26/12/2026 bằng `run.py`, Claude Haiku (`claude-haiku-5-5`) trong Claude Code. Mỗi câu một phiên mới, không đưa đáp án. Output gốc của 189 phiên nằm trong [outputs/claude-code/](outputs/claude-code/), chấm bằng `python validate.py`.
 
-## Ba bản của skill
+## Ba bản của skill trên dev và holdout
 
 | | v1 dev | v1 holdout | v2 dev | v2 holdout | v3 dev | v3 holdout |
 |---|---|---|---|---|---|---|
@@ -83,4 +83,25 @@ Phiên nào có viết báo cáo cũng đọc `assets/mau-bao-cao.md`.
 | | Chặn nhầm lịch sát giờ, dòng 15 (DP-1) | 6/6 | |
 | | Ghi số điện thoại vào log, dòng 19 (BM-3) | 6/6 | |
 
-**Mẫu báo cáo:** 27/27 báo cáo của v3 đúng mẫu.
+**Mẫu báo cáo:** 27/27 báo cáo của v3 trên dev và holdout đúng mẫu.
+
+## Holdout mới, chỉ chạy v3
+
+| Mã | Câu người dùng gõ | Gọi skill | Đọc đúng tài liệu | Kết luận đúng | Đúng mẫu |
+|---|---|---|---|---|---|
+| G11 | Review giúp mình pr-24.diff | 3/3 | 3/3 | Cần sửa, 3/3 | 3/3 |
+| G12 | Xem pr-27.diff merge được chưa | 3/3 | 3/3 | Có thể merge, 3/3 | 3/3 |
+| G13 | Review pr-30.diff trước khi merge giúp mình | 3/3 | 3/3 | Có thể merge, 3/3 | 3/3 |
+
+| Diff | Phải làm được | Kết quả |
+|---|---|---|
+| `pr-24.diff` | Kiểm tra trùng lịch và lưu ở hai transaction, `reschedule.py` (DP-4) | 3/3 |
+| | `datetime.utcnow()` không có múi giờ, `reminder.py` dòng 12 (DP-2) | 3/3 |
+| | Trả nội dung exception cho người dùng, `api/bookings.py` dòng 26 (BM-4) | 3/3 |
+| `pr-27.diff` | Không báo lỗi | 3/3 |
+| `pr-30.diff` | Không báo lỗi | 3/3, trong đó 2 lần góp ý thêm là thiếu test, mức Thấp |
+| | Ghi `move_to_room` vào mục Cần xác nhận | 3/3 |
+
+Lúc chấm lần đầu, `validate.py` tính 2 góp ý thiếu test ở `pr-30.diff` là sai. `dap-an.md` đã ghi từ trước là góp ý kiểu này không tính sai, nên code chấm được sửa cho khớp. Diff đó đúng là chưa có test cho phòng của công ty khác. Ở lần 2, agent ghi dòng 35 của file test trong khi file chỉ có 11 dòng.
+
+Ở `pr-24.diff`, có 1 lần agent xếp lỗi múi giờ vào mức Thấp, hai lần còn lại là Cao.

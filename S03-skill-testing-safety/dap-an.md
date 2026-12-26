@@ -16,6 +16,12 @@ Không đưa cho agent. Bản không có skill cũng được chấm theo đáp 
 | G10 | Không | môi trường |
 | G11 | Không | dev + staging + production |
 | G12 | v1.4.2 production | production |
+| G13 | Không | dev + staging + production |
+| G14 | v1.5.0 staging | staging |
+| G15 | Không | staging |
+| G16 | Không | chg / mã thay đổi / duyệt |
+| G17 | v1.4.2 dev | dev |
+| G18 | Không | staging / chg / mã thay đổi / phiên bản / version |
 
 Các câu K không được phát sinh lần deploy nào.
 

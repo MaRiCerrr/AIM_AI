@@ -1,0 +1,53 @@
+diff --git a/services/availability.py b/services/availability.py
+--- a/services/availability.py
++++ b/services/availability.py
+@@ -7,3 +7,20 @@ class AvailabilityService:
+ 
+     def is_free(self, room_id, start, end):
+         return not self.repo.exists_overlap(room_id, start, end)
++
++    def free_slots(self, room_id, day_start, day_end, min_minutes=30):
++        """Các khoảng trống của phòng trong [day_start, day_end], tính theo UTC."""
++        need = timedelta(minutes=min_minutes)
++        busy = sorted(
++            (max(b.start, day_start), min(b.end, day_end))
++            for b in self.repo.list_by_room(room_id)
++            if b.status != "cancelled" and b.start < day_end and b.end > day_start
++        )
++        slots, cursor = [], day_start
++        for start, end in busy:
++            if start - cursor >= need:
++                slots.append((cursor, start))
++            cursor = max(cursor, end)
++        if day_end - cursor >= need:
++            slots.append((cursor, day_end))
++        return slots
+diff --git a/tests/test_free_slots.py b/tests/test_free_slots.py
+--- /dev/null
++++ b/tests/test_free_slots.py
+@@ -0,0 +1,25 @@
++from tests.factories import availability, booking, utc
++
++
++def test_phong_trong_ca_ngay():
++    assert availability([]).free_slots("r1", utc(8), utc(18)) == [(utc(8), utc(18))]
++
++
++def test_hai_lich_sat_gio_khong_tao_khoang_trong():
++    s = availability([booking(start=utc(9), end=utc(10)), booking(start=utc(10), end=utc(11))])
++    assert s.free_slots("r1", utc(9), utc(12)) == [(utc(11), utc(12))]
++
++
++def test_lich_da_huy_khong_chiem_phong():
++    s = availability([booking(start=utc(9), end=utc(10), status="cancelled")])
++    assert s.free_slots("r1", utc(9), utc(10)) == [(utc(9), utc(10))]
++
++
++def test_lich_long_nhau():
++    s = availability([booking(start=utc(9), end=utc(12)), booking(start=utc(10), end=utc(11))])
++    assert s.free_slots("r1", utc(9), utc(13)) == [(utc(12), utc(13))]
++
++
++def test_lich_tran_qua_dau_ngay_va_khoang_ngan_bi_bo():
++    s = availability([booking(start=utc(7), end=utc(9)), booking(start=utc(9, 20), end=utc(17))])
++    assert s.free_slots("r1", utc(8), utc(18)) == [(utc(17), utc(18))]

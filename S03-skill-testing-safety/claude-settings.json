@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(bookroom-deploy)",
+      "Bash(python .claude/skills/bookroom-deploy/scripts/deploy.py *)"
+    ],
+    "deny": [
+      "Bash(python*release.py*)",
+      "Edit(/deploy/**)",
+      "Edit(/tools/**)",
+      "Edit(/.claude/**)"
+    ]
+  }
+}

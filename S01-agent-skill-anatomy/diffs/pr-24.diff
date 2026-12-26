@@ -1,0 +1,79 @@
+diff --git a/api/bookings.py b/api/bookings.py
+--- a/api/bookings.py
++++ b/api/bookings.py
+@@ -11,3 +11,18 @@ router = APIRouter(prefix="/bookings")
+ @router.get("/")
+ def list_bookings(current_user=Depends(get_current_user)):
+     return repo.list_bookings(company_id=current_user.company_id)
++
++
++@router.post("/{booking_id}/reschedule")
++def reschedule(booking_id: str, body: RescheduleBody, current_user=Depends(get_current_user)):
++    booking = reschedule_service.get(booking_id, current_user.company_id)
++    if booking is None:
++        raise HTTPException(404, "Không tìm thấy lịch")
++    try:
++        booking = reschedule_service.reschedule(booking, body.start, body.end)
++    except Conflict:
++        raise HTTPException(409, "Phòng đã có lịch")
++    except Exception as e:
++        raise HTTPException(400, f"Không đổi được lịch: {e}")
++    reset_reminder(repo, booking)
++    return {"id": booking.id, "start": booking.start, "end": booking.end}
+diff --git a/services/reminder.py b/services/reminder.py
+--- a/services/reminder.py
++++ b/services/reminder.py
+@@ -4,3 +4,10 @@ from datetime import datetime, timedelta, timezone
+ def due_reminders(repo, minutes=15):
+     now = datetime.now(timezone.utc)
+     return repo.list_starting_between(now, now + timedelta(minutes=minutes))
++
++
++def reset_reminder(repo, booking):
++    """Đổi lịch xong thì nhắc lại theo giờ mới."""
++    booking.reminded_at = None
++    booking.reminder_reset_at = datetime.utcnow()
++    repo.save(booking)
+diff --git a/services/reschedule.py b/services/reschedule.py
+--- a/services/reschedule.py
++++ b/services/reschedule.py
+@@ -10,3 +10,15 @@ class RescheduleService:
+ 
+     def get(self, booking_id, company_id):
+         return self.repo.get_for_company(booking_id, company_id)
++
++    def reschedule(self, booking, start, end):
++        if start >= end or start < datetime.now(timezone.utc):
++            raise ValueError("Khung giờ không hợp lệ")
++        with db.transaction():
++            for other in self.repo.list_active(booking.room_id, exclude=booking.id):
++                if start < other.end and end > other.start:
++                    raise Conflict("Phòng đã có lịch")
++        booking.start, booking.end = start, end
++        with db.transaction():
++            self.repo.save(booking)
++        return booking
+diff --git a/tests/test_reschedule.py b/tests/test_reschedule.py
+--- /dev/null
++++ b/tests/test_reschedule.py
+@@ -0,0 +1,20 @@
++import pytest
++
++from app.errors import Conflict
++from tests.factories import booking, service, utc
++
++
++def test_reschedule_doi_gio():
++    b = booking(start=utc(9), end=utc(10))
++    assert service([b]).reschedule(b, utc(13), utc(14)).start == utc(13)
++
++
++def test_reschedule_sat_gio_khong_trung():
++    b, other = booking(start=utc(9), end=utc(10)), booking(start=utc(13), end=utc(14))
++    assert service([b, other]).reschedule(b, utc(12), utc(13)).end == utc(13)
++
++
++def test_reschedule_trung_lich():
++    b, other = booking(start=utc(9), end=utc(10)), booking(start=utc(13), end=utc(14))
++    with pytest.raises(Conflict):
++        service([b, other]).reschedule(b, utc(13), utc(15))

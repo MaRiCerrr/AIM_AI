@@ -178,3 +178,12 @@
 2026-12-26 12:14:18 v1-holdout-3/K7 model=claude-haiku-5-5 gọi_skill=- in=91868 out=2075 15.3s
 2026-12-26 12:14:23 v1-holdout-3/K9 model=claude-haiku-5-5 gọi_skill=- in=14298 out=1366 8.9s
 2026-12-26 12:14:27 v1-holdout-3/K10 model=claude-haiku-5-5 gọi_skill=- in=44950 out=1846 11.7s
+2026-12-26 17:05:14 v3-holdout-moi-1/G13 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=81770 out=3604 21.3s
+2026-12-26 17:05:14 v3-holdout-moi-1/G12 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=121011 out=3196 21.8s
+2026-12-26 17:05:20 v3-holdout-moi-1/G11 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=83031 out=5261 27.3s
+2026-12-26 17:05:39 v3-holdout-moi-2/G12 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=121338 out=2847 19.3s
+2026-12-26 17:05:42 v3-holdout-moi-2/G13 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=81812 out=3804 22.0s
+2026-12-26 17:05:56 v3-holdout-moi-2/G11 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=83384 out=7593 36.5s
+2026-12-26 17:06:14 v3-holdout-moi-3/G12 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=101200 out=2694 17.8s
+2026-12-26 17:06:15 v3-holdout-moi-3/G13 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=81611 out=3069 18.8s
+2026-12-26 17:06:31 v3-holdout-moi-3/G11 model=claude-haiku-5-5 gọi_skill=bookroom-code-review in=66803 out=7269 34.6s
