@@ -33,17 +33,18 @@ Sau đó chạy thử để xem agent có gọi đúng skill và review đúng k
 5. Phạm vi rõ ràng: chỉ review diff, không sửa code. Thiếu diff thì hỏi lại, không bịa.
 
 ## Dữ liệu test
-| File | Dùng để |
-|---|---|
-| `test/cau-goi.md` | 20 câu người dùng gõ. 10 câu dev để tìm lỗi và sửa skill, 10 câu holdout chỉ để chấm cuối. Mỗi tập có 5 câu nên gọi skill và 5 câu không nên |
-| `test/*.diff` | 4 diff để review: lỗi đặt phòng, lỗi bảo mật, không có lỗi, và có cả hai loại lỗi |
-| `test/dap-an.md` | Lỗi phải tìm ra và tài liệu cần đọc ở mỗi diff |
+| Tập | Nội dung | Dùng để |
+|---|---|---|
+| `dev.md` | 10 câu: 5 câu nên gọi skill, 5 câu không nên | Xem lỗi và sửa skill |
+| `holdout.md` | 10 câu, chia như trên | Chấm cuối, giữ cố định |
+| `diffs/` | 4 diff: lỗi đặt phòng, lỗi bảo mật, không có lỗi, và có cả hai loại lỗi | Đưa cho agent review |
+| `dap-an.md` | Lỗi phải tìm ra và tài liệu cần đọc ở mỗi diff | Chấm, không đưa cho agent |
 
 ## Cách làm
 1. Viết skill, kiểm bằng công cụ của spec (`agentskills validate`).
 2. Chạy từng câu trong tập dev, mỗi câu một phiên mới và không đưa đáp án.
 3. Xem agent gọi skill nào, đọc file nào, rồi so báo cáo với đáp án.
-4. Sửa skill theo lỗi trên dev rồi chạy lại. Chốt skill xong mới chạy holdout, mỗi câu 3 lần.
+4. Sửa skill theo lỗi trên dev rồi chạy lại. Chốt skill xong thì chạy mọi phiên bản trên dev và holdout, mỗi câu 3 lần. Chạy bằng `run.py`, chấm bằng `validate.py`.
 5. Chụp ảnh một lần agent gọi đúng skill.
 
 ## Expected outcome
@@ -51,7 +52,7 @@ Có một skill review code dùng lại được: đúng spec, agent tự gọi 
 
 | Kết quả cần đạt | Cách kiểm tra |
 |---|---|
-| Thư mục skill đúng spec | `agentskills validate` không báo lỗi |
+| Thư mục skill đúng spec | `agentskills validate` và `validate.py` không báo lỗi |
 | Agent gọi đúng skill | Câu nên gọi đều gọi, câu không nên đều không gọi, ở cả 3 lần chạy trên dev và holdout |
 | Chỉ đọc tài liệu cần dùng | File được đọc khớp với đáp án của từng diff |
 | Review đúng | Tìm đủ lỗi trong đáp án, đúng mẫu báo cáo, không báo lỗi ở diff sạch |
@@ -71,5 +72,6 @@ Có một skill review code dùng lại được: đúng spec, agent tự gọi 
 ## Nộp bài
 - Thư mục skill có `SKILL.md`
 - Ảnh chụp một lần agent gọi đúng skill
-- Bộ câu thử, diff thử và kết quả từng lần chạy
+- Bộ câu thử, diff thử, code chạy và code chấm
+- Output gốc và bảng so sánh các phiên bản
 - Ghi chú ngắn: cách làm, kết quả, chỗ còn hạn chế

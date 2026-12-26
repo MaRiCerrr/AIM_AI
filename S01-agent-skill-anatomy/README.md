@@ -8,19 +8,36 @@
 ## Tóm tắt
 Bài này đóng gói quy trình review code của team BookRoom thành một skill, rồi chạy thử để xem agent có gọi đúng skill, đọc đúng tài liệu và tìm đúng lỗi không.
 
-Skill có 3 bản, bản nộp là v3. Trên 20 câu, mỗi câu 3 lần, v3 được gọi ở 30/30 lần cần review và không bị gọi ở 30/30 lần không cần. Nó tìm ra 72/72 lỗi, không báo lỗi ở diff sạch và cả 27 báo cáo đều đúng mẫu.
+Bản cuối là [v3](bookroom-code-review/SKILL.md). Trên 20 câu, mỗi câu 3 lần, v3 được gọi ở 30/30 lần cần review và không bị gọi ở 30/30 lần không cần. Nó tìm ra 72/72 lỗi, không báo lỗi ở diff sạch và cả 27 báo cáo đều đúng mẫu.
 
-Cả 3 bản đều gọi đúng và tìm đủ lỗi. Khác nhau rõ nhất là mẫu báo cáo: v1 đúng mẫu 1/15, v2 2/15, v3 15/15 trên cùng tập dev. Chỉ đưa file mẫu thì chưa đủ, phải ghi rõ báo cáo bắt đầu, kết thúc ở đâu và không được thêm gì.
+v1 và v2 cũng gọi đúng và tìm đủ lỗi, nhưng báo cáo chỉ đúng mẫu 3/27 và 9/27. Như vậy, chỉ đưa file mẫu thì chưa đủ, phải ghi rõ báo cáo bắt đầu, kết thúc ở đâu và không được thêm gì.
 
 ## Bài nộp
+
 | File | Nội dung |
 |---|---|
 | [bookroom-code-review/](bookroom-code-review/) | **Thư mục skill**, bản v3 |
 | [anh-goi-skill.png](anh-goi-skill.png) | **Ảnh chụp** một lần agent gọi đúng skill |
+| [skill-versions/](skill-versions/) | Hai bản trước của skill (v1, v2) và mẫu báo cáo của chúng, giữ lại để so với v3 |
+| [dev.md](dev.md) | 10 câu để tìm lỗi và sửa skill |
+| [holdout.md](holdout.md) | 10 câu cố định, chỉ dùng để chấm |
+| [diffs/](diffs/), [dap-an.md](dap-an.md) | 4 file diff để review và lỗi phải tìm ra ở mỗi diff |
 | [ket-qua.md](ket-qua.md) | Kết quả từng bản, từng câu |
-| [skill-versions/](skill-versions/) | Hai bản trước của skill (v1, v2), giữ lại để so với v3 |
-| [test/](test/) | 20 câu thử (dev và holdout), 4 diff và đáp án |
-| [output.json](output.json) | Output gốc của 120 phiên chạy |
+| [outputs/claude-code/](outputs/claude-code/) | Output gốc của 180 phiên chạy bằng `run.py`, kèm [run.log](run.log) |
+| [run.py](run.py) | Gọi agent cho từng câu, lưu output vào `outputs/claude-code/` và log vào `run.log` |
+| [validate.py](validate.py) | Kiểm spec của skill, chấm output theo đáp án và so sánh các bản |
+
+## Cách chạy (Python 3, không cần thư viện ngoài)
+1. Cài Claude Code và đăng nhập gói Claude, không cần API key. Máy không tìm thấy lệnh `claude` thì copy `.env.example` thành `.env` và điền `CLAUDE_EXE`. Không commit `.env`.
+2. Chạy:
+   ```bash
+   python run.py                           # cả 3 bản, dev và holdout, thêm --resume để chạy tiếp khi bị dừng
+   python run.py --skill v3 --set holdout  # chỉ một bản, một tập
+   python validate.py                      # kiểm spec và chấm output đã nộp, không cần đăng nhập
+   python validate.py --spec-only          # chỉ kiểm spec của skill
+   ```
+
+`run.py` chạy 3 bản trên 20 câu, mỗi câu 3 lần, tức 180 phiên. Mỗi phiên nằm trong một thư mục tạm chỉ có skill và các file diff, không có đáp án. Bài này không có lựa chọn gọi API như P02, P03, vì phải chạy trong một agent mới biết agent có tự gọi skill không.
 
 ## Cấu trúc skill
 
@@ -35,13 +52,28 @@ Cả 3 bản đều gọi đúng và tìm đủ lỗi. Khác nhau rõ nhất là
 Muốn dùng thì chép thư mục `bookroom-code-review` vào `.claude/skills/` của dự án, rồi mở phiên Claude Code mới.
 
 ## Cách làm
-1. **Viết 3 bản, kiểm spec.** `agentskills validate` báo cả 3 hợp lệ. Thử đổi tên có chữ hoa, có hai gạch ngang liền nhau hoặc khác tên thư mục thì công cụ đều báo lỗi.
-   - **v1:** mô tả gắn với tên app BookRoom.
-   - **v2:** mô tả theo cách người dùng hay hỏi, kể cả khi không nhắc tên BookRoom.
-   - **v3:** đọc xong diff mới chọn tài liệu, đếm dòng theo file code mới, thêm mục "Cần xác nhận" và quy định chặt mẫu báo cáo.
-2. **Chạy cả 3 bản trên tập dev,** mỗi câu 3 lần, mỗi lần một phiên Claude Code mới (`claude -p --model haiku`).
-3. **Chọn v3, chạy holdout,** 10 câu, mỗi câu 3 lần.
-4. **Chụp ảnh** một phiên v3 review `pr-12.diff`. Phiên này chạy riêng, không nằm trong 120 phiên ở `output.json`. Ảnh chỉ cắt bớt phần bên dưới.
+1. **Viết v1, kiểm spec.** Mô tả của v1 gắn với tên app BookRoom.
+2. **Viết v2, sửa mô tả.** v2 mô tả theo cách người dùng hay hỏi, kể cả khi không nhắc tên BookRoom.
+3. **Viết v3 theo các lỗi thấy khi chạy thử.** v3 đọc xong diff mới chọn tài liệu, đếm dòng theo file code mới, thêm mục "Cần xác nhận" và quy định chặt mẫu báo cáo.
+4. **Chốt skill, chạy cả ba bản trên dev và holdout** bằng `run.py`, mỗi câu 3 lần, mỗi lần một phiên mới.
+5. **Chấm bằng `validate.py`** và ghi điểm vào bảng so sánh.
+6. **Chụp ảnh** một phiên v3 review `pr-12.diff`. Phiên này chạy riêng, không nằm trong `outputs/`. Ảnh chỉ cắt bớt phần bên dưới.
+
+## Bảng so sánh
+
+| | v1 | v2 | v3 |
+|---|---|---|---|
+| Đặc điểm | Mô tả gắn với tên app | Mô tả theo cách người dùng hỏi | Quy định chặt cách đọc diff và mẫu báo cáo |
+| Gọi hoặc không gọi skill đúng | 60/60 | 60/60 | 60/60 |
+| Đọc đúng tài liệu | 28/30 | 29/30 | **30/30** |
+| Tìm ra lỗi trong đáp án | 72/72 | 72/72 | 72/72 |
+| Kết luận đúng, không rõ file nào thì hỏi lại | 30/30 | 29/30 | 30/30 |
+| Báo cáo đúng mẫu, dev | 3/15 | 6/15 | **15/15** |
+| Báo cáo đúng mẫu, holdout | 0/12 | 3/12 | **12/12** |
+
+Mỗi bản được chấm theo mẫu báo cáo của chính nó. Chi tiết từng câu nằm trong [ket-qua.md](ket-qua.md).
+
+Trước lần này có một lượt chạy khác, cũng bằng Claude Haiku nhưng không qua `run.py`: báo cáo đúng mẫu trên dev là v1 1/15, v2 2/15, v3 15/15. Cả ba bản cũng gọi skill đúng và tìm đủ lỗi.
 
 ## Đối chiếu với đề
 
@@ -52,16 +84,16 @@ Muốn dùng thì chép thư mục `bookroom-code-review` vào `.claude/skills/`
 | Phần thân có các bước, chỗ quyết định, ví dụ, link tài liệu | Đạt |
 | Quy tắc chi tiết để trong `references/` | Đạt |
 | Phạm vi rõ, thiếu diff thì hỏi lại | Đạt, G10 hỏi lại ở cả 3 lần |
-| Thư mục skill đúng spec | Đạt |
+| Thư mục skill đúng spec | Đạt, kiểm bằng `validate.py` và công cụ `agentskills validate` |
 | Agent gọi đúng skill ở cả 3 lần chạy | Đạt, 60/60 trên dev và holdout |
 | Chỉ đọc tài liệu cần dùng | Đạt, 30/30 |
 | Tìm đủ lỗi, không báo lỗi ở diff sạch | Đạt, 72/72 và 3/3 |
 | Báo cáo đúng mẫu | Đạt, 27/27 |
 
 ## Hạn chế
-- **Chưa chứng minh được v2 tốt hơn v1.** Hai bản cho kết quả gần như nhau. Một lượt thử trước đó, chạy trong phiên có sẵn ngữ cảnh khác, v1 chỉ được gọi 2/5 lần, nhưng chạy bằng phiên mới thì được gọi 15/15.
-- **Holdout không còn mới hoàn toàn.** Bộ câu này đã chạy một lần với bản nháp trước v3, và lỗi lệch mẫu ở lần đó được dùng để viết v3. Ngoài ra G8, G9 dùng lại diff của dev, chỉ `pr-21.diff` là diff mới.
-- **Diff thử ngắn và lỗi khá rõ.** Chưa thử diff dài hay nhiều file.
+- **Chưa chứng minh được v2 gọi skill tốt hơn v1.** Cả hai đều gọi đúng 60/60 lần. Trong một lượt thử lúc đầu, chạy trong phiên có sẵn ngữ cảnh khác, v1 chỉ được gọi 2/5 lần, nhưng chạy bằng phiên mới thì không gặp lại.
+- **Holdout không còn mới hoàn toàn.** Bộ câu này đã chạy với một bản nháp trước v3, và lỗi lệch mẫu ở lần đó được dùng để viết v3. Ngoài ra G8, G9 dùng lại diff của dev, chỉ `pr-21.diff` là diff mới.
+- **Diff thử ngắn và lỗi khá rõ.** Bản nào cũng tìm đủ lỗi nên bộ diff này không cho thấy bản nào review giỏi hơn. Chưa thử diff dài hay nhiều file.
 - **Chưa so với lúc không có skill.**
 - **Quy tắc trong `references/` là tự soạn** cho app giả định BookRoom.
-- **Kết quả này chỉ tính cho Claude Haiku.** Đổi model hoặc đổi mô tả thì phải chạy lại 20 câu.
+- **Kết quả này chỉ tính cho Claude Haiku.** Đổi model hoặc đổi mô tả thì phải chạy lại cả bộ câu.

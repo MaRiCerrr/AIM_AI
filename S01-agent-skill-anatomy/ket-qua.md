@@ -1,28 +1,31 @@
 # Kết quả chạy thử
 
-Chạy ngày 26/12/2026 bằng Claude Haiku (`claude-haiku-5-5`) trong Claude Code. Mỗi câu một phiên mới, không đưa đáp án. Output gốc của 120 phiên nằm trong [output.json](output.json).
+Chạy ngày 26/12/2026 bằng `run.py`, Claude Haiku (`claude-haiku-5-5`) trong Claude Code. Mỗi câu một phiên mới, không đưa đáp án. Output gốc của 180 phiên nằm trong [outputs/claude-code/](outputs/claude-code/), chấm bằng `python validate.py`.
 
 ## Ba bản của skill
 
-| | v1 | v2 | v3 (bản nộp) | v3 |
-|---|---|---|---|---|
-| Tập, mỗi câu 3 lần | Dev | Dev | Dev | Holdout |
-| Gọi skill khi cần review | 15/15 | 15/15 | 15/15 | 15/15 |
-| Không gọi khi không cần | 15/15 | 15/15 | 15/15 | 15/15 |
-| Tài liệu được đọc khớp đáp án | 15/15 | 15/15 | 15/15 | 15/15 |
-| Tìm đủ lỗi, đúng số dòng | 36/36 | 36/36 | 36/36 | 36/36 |
-| Không báo lỗi ở diff sạch | 3/3 | 3/3 | 3/3 | Không có diff sạch |
-| Báo cáo đúng mẫu | 1/15 | 2/15 | **15/15** | **12/12** |
+| | v1 dev | v1 holdout | v2 dev | v2 holdout | v3 dev | v3 holdout |
+|---|---|---|---|---|---|---|
+| Gọi hoặc không gọi skill đúng | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 | 30/30 |
+| Đọc đúng tài liệu | 14/15 | 14/15 | 15/15 | 14/15 | 15/15 | 15/15 |
+| Tìm ra lỗi, đúng số dòng | 36/36 | 36/36 | 36/36 | 36/36 | 36/36 | 36/36 |
+| Kết luận đúng, không rõ file nào thì hỏi lại | 15/15 | 15/15 | 15/15 | 14/15 | 15/15 | 15/15 |
+| Báo cáo đúng mẫu | 3/15 | 0/12 | 6/15 | 3/12 | **15/15** | **12/12** |
 
-Mỗi bản được chấm theo mẫu báo cáo của chính nó, vì mẫu của v1 và v2 chưa có mục "Cần xác nhận". G10 chỉ hỏi lại, không có báo cáo, nên holdout có 12 báo cáo.
+Mỗi bản được chấm theo mẫu báo cáo của chính nó, vì mẫu của v1 và v2 chưa có mục "Cần xác nhận". G10 chỉ hỏi lại, không có báo cáo, nên chỉ có 12 báo cáo trên holdout được chấm mẫu.
 
-## Báo cáo v1, v2 lệch mẫu ở đâu
+## v1, v2 chưa đạt ở đâu
 
-| Lỗi | v3 sửa thế nào |
-|---|---|
-| Thêm ghi chú trong mục Lỗi hoặc ở cuối báo cáo, thường là điều chưa chắc | Thêm mục "Cần xác nhận" cho điều diff không cho thấy |
-| Mất dòng tiêu đề, hoặc dòng Tài liệu đã đọc kèm lời giải thích | Ghi rõ báo cáo mở đầu và kết thúc ở dòng nào, dòng cuối chỉ ghi tên file |
-| v2 có 2 lần không đưa "thiếu test" vào mục Lỗi | Ghi rõ đổi logic mà không có test là lỗi mức Thấp |
+| Lỗi | v1 | v2 | v3 sửa thế nào |
+|---|---|---|---|
+| Mục Lỗi có thêm ghi chú ngoài danh sách lỗi | 16 | 9 | Thêm mục "Cần xác nhận" cho điều diff không cho thấy |
+| Mở đầu không phải dòng `## Kết quả review` | 4 | 4 | Ghi rõ báo cáo mở đầu bằng dòng nào |
+| Có chữ thừa sau dòng Tài liệu đã đọc | 1 | 3 | Ghi rõ báo cáo kết thúc ở dòng nào |
+| Dòng Tài liệu đã đọc kèm lời giải thích | 3 | 2 | Dòng cuối chỉ ghi tên file |
+| Đọc thừa tài liệu | 2 | 1 | Đọc xong diff mới chọn tài liệu |
+| G10: tự review cả 4 file thay vì hỏi lại | 0 | 1 | Ghi rõ phải hỏi lại, kể cả khi thư mục có sẵn vài file diff |
+
+Số trong bảng là số phiên mắc lỗi. Lượt đọc thừa tài liệu của v2 cũng chính là lượt G10 đó. `validate.py` chỉ báo lỗi mẫu đầu tiên của mỗi báo cáo.
 
 ## Gọi skill, bản v3
 
