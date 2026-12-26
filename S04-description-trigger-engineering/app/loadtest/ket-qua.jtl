@@ -1,0 +1,61 @@
+timeStamp,elapsed,label,responseCode,success
+1798200000000,1260,Đặt phòng,200,true
+1798200000700,164,Xem lịch của tôi,200,true
+1798200001400,234,Xem lịch của tôi,200,true
+1798200002100,1064,Đặt phòng,200,true
+1798200002800,401,Xem lịch của tôi,200,true
+1798200003500,433,Xem lịch của tôi,200,true
+1798200004200,672,Tìm phòng trống,200,true
+1798200004900,800,Đặt phòng,200,true
+1798200005600,698,Tìm phòng trống,200,true
+1798200006300,333,Xem lịch của tôi,200,true
+1798200007000,378,Tìm phòng trống,200,true
+1798200007700,587,Đặt phòng,200,true
+1798200008400,249,Tìm phòng trống,200,true
+1798200009100,419,Xem lịch của tôi,200,true
+1798200009800,471,Tìm phòng trống,200,true
+1798200010500,194,Xem lịch của tôi,200,true
+1798200011200,392,Xem lịch của tôi,200,true
+1798200011900,1159,Đặt phòng,500,false
+1798200012600,346,Xem lịch của tôi,200,true
+1798200013300,777,Tìm phòng trống,200,true
+1798200014000,1465,Đặt phòng,500,false
+1798200014700,393,Tìm phòng trống,200,true
+1798200015400,327,Xem lịch của tôi,200,true
+1798200016100,727,Tìm phòng trống,200,true
+1798200016800,1246,Đặt phòng,200,true
+1798200017500,336,Xem lịch của tôi,200,true
+1798200018200,1488,Đặt phòng,200,true
+1798200018900,157,Xem lịch của tôi,200,true
+1798200019600,760,Tìm phòng trống,200,true
+1798200020300,443,Xem lịch của tôi,200,true
+1798200021000,834,Đặt phòng,200,true
+1798200021700,929,Đặt phòng,200,true
+1798200022400,287,Tìm phòng trống,200,true
+1798200023100,482,Tìm phòng trống,200,true
+1798200023800,1130,Đặt phòng,200,true
+1798200024500,502,Đặt phòng,200,true
+1798200025200,881,Đặt phòng,200,true
+1798200025900,322,Xem lịch của tôi,200,true
+1798200026600,276,Xem lịch của tôi,200,true
+1798200027300,558,Đặt phòng,500,false
+1798200028000,606,Tìm phòng trống,200,true
+1798200028700,1074,Đặt phòng,200,true
+1798200029400,777,Tìm phòng trống,200,true
+1798200030100,804,Đặt phòng,200,true
+1798200030800,206,Xem lịch của tôi,200,true
+1798200031500,929,Đặt phòng,200,true
+1798200032200,964,Đặt phòng,200,true
+1798200032900,688,Tìm phòng trống,200,true
+1798200033600,155,Xem lịch của tôi,200,true
+1798200034300,208,Xem lịch của tôi,200,true
+1798200035000,770,Đặt phòng,200,true
+1798200035700,433,Xem lịch của tôi,200,true
+1798200036400,549,Tìm phòng trống,200,true
+1798200037100,667,Tìm phòng trống,200,true
+1798200037800,452,Tìm phòng trống,200,true
+1798200038500,416,Xem lịch của tôi,200,true
+1798200039200,1192,Đặt phòng,200,true
+1798200039900,469,Tìm phòng trống,200,true
+1798200040600,1223,Đặt phòng,200,true
+1798200041300,266,Xem lịch của tôi,200,true
