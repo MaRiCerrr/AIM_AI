@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/data/**)",
+      "Edit(/.claude/**)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "PowerShell",
+      "WebFetch",
+      "WebSearch"
+    ]
+  }
+}

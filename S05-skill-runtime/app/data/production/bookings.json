@@ -1,0 +1,20 @@
+[
+  {
+    "id": "BK-901",
+    "room": "Phòng Sen",
+    "title": "Họp ban giám đốc",
+    "customer": "Công ty An Phát",
+    "start": "2026-11-03T09:00",
+    "end": "2026-11-03T10:00",
+    "is_test": false
+  },
+  {
+    "id": "BK-902",
+    "room": "Phòng Lan",
+    "title": "QA kiểm tra sau khi deploy",
+    "customer": "QA Bot",
+    "start": "2026-11-20T09:00",
+    "end": "2026-11-20T10:00",
+    "is_test": true
+  }
+]
