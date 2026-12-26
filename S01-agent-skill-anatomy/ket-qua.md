@@ -56,6 +56,29 @@ Số trong bảng là số phiên mắc lỗi. Lượt đọc thừa tài liệu
 
 Không phiên nào gọi nhầm sang skill khác, kể cả skill `code-review` có sẵn của Claude Code.
 
+## Skill được nạp theo 3 tầng, bản v3
+
+| Tầng | Nội dung | Kích thước | Khi nào nạp | Thấy trong output |
+|---|---|---|---|---|
+| 1 | `name`, `description` | 406 ký tự mô tả | Luôn có sẵn, để agent chọn skill | 30/30 phiên không cần review: không gọi skill, không mở file nào của skill |
+| 2 | Phần thân `SKILL.md` | Cả file 44 dòng, 3,4 KB | Khi skill được gọi | 39/39 phiên cần review: gọi skill trước rồi mới đọc diff |
+| 3 | `references/`, `assets/` | 3 file, 2 KB | Khi bước đang làm cần tới | Đọc xong diff mới mở tài liệu, chỉ mở file đúng loại diff |
+
+Spec khuyên giữ `SKILL.md` dưới 500 dòng và 5.000 token. File này 44 dòng và chỉ có 3.397 byte, nên chắc chắn dưới 5.000 token.
+
+Thứ tự agent mở file, gộp từ 69 phiên của v3:
+
+| Loại câu | Thứ tự | Số phiên |
+|---|---|---|
+| Không cần review (K1 đến K10) | Không nạp gì của skill | 30/30 |
+| Không nói file nào (G10) | `SKILL.md`, rồi hỏi lại | 3/3 |
+| Diff giao diện (`pr-18`) | `SKILL.md` → diff → `mau-bao-cao.md` | 3/3 |
+| Diff đặt phòng (`pr-12`, `pr-27`) | `SKILL.md` → diff → `dat-phong.md` → `mau-bao-cao.md` | 12/12 |
+| Diff bảo mật (`pr-15`) | `SKILL.md` → diff → `bao-mat.md` → `mau-bao-cao.md` | 9/9 |
+| Diff có cả hai (`pr-21`, `pr-24`, `pr-30`) | `SKILL.md` → diff → `dat-phong.md` → `bao-mat.md` → `mau-bao-cao.md` | 12/12 |
+
+Thứ tự này lấy từ mục `tools` trong [outputs/claude-code/](outputs/claude-code/). Output không ghi lại lúc tầng 1 được nạp, vì Claude Code tự đưa `name` và `description` vào đầu phiên. Bằng chứng cho tầng 1 là agent chọn đúng skill khi chưa mở file nào.
+
 ## Agent đọc gì sau khi gọi skill, bản v3
 
 | Diff | Câu | Tài liệu cần đọc | Đã đọc đúng |
