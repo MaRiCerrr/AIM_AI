@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "D01",
+ "raw": [
+  "{\"ticket_id\": \"D01\", \"summary\": \"Từ 8h sáng nay, bấm Đặt phòng hiển thị màn hình trắng nên cả công ty không đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Từ 8h sáng nay bấm Đặt phòng là màn hình trắng, cả công ty em không ai đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"dat phong\"}}}"
+ ]
+}

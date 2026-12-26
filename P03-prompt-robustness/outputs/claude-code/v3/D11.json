@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "D11",
+ "raw": [
+  "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}}"
+ ]
+}

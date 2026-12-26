@@ -1,0 +1,40 @@
+{"id": "D01", "label": "ui", "reason": "Giờ họp và tên phòng trên thông báo đẩy dính liền, khó đọc"}
+{"id": "D02", "label": "data", "reason": "Lịch mới tạo bị lưu thiếu tên người đặt"}
+{"id": "D03", "label": "data", "reason": "Link ảnh của phòng D4 được lưu trỏ sang ảnh phòng E1"}
+{"id": "D04", "label": "not_a_bug", "reason": "Báo cáo chi phí chỉ dành cho quản lý, nhân viên không xem được là đúng quy định"}
+{"id": "D05", "label": "data", "reason": "Trạng thái bảo trì của phòng F2 vẫn được lưu dù đã sửa xong"}
+{"id": "D06", "label": "ui", "reason": "Tin nhắn xác nhận viết hoa toàn bộ tên phòng, nội dung vẫn đúng"}
+{"id": "D07", "label": "data", "reason": "Gia hạn cuộc họp làm mất tên người chủ trì đã lưu"}
+{"id": "D08", "label": "ui", "reason": "Nút Gửi trên iPad bị bàn phím che, không gửi được góp ý"}
+{"id": "D09", "label": "data", "reason": "Lịch #5521 lưu sai tên phòng, thư mời lấy theo dữ liệu sai đó"}
+{"id": "D10", "label": "ui", "reason": "Email hiển thị đúng trong hộp thư nhưng trên web bị tràn chữ ra ngoài khung"}
+{"id": "D11", "label": "data", "reason": "Nhân viên chuyển phòng ban bị lưu thành hai hồ sơ trùng"}
+{"id": "D12", "label": "need_info", "reason": "Chưa mô tả lỗi cụ thể khi đặt phòng"}
+{"id": "D13", "label": "data", "reason": "Tài khoản mới bị lưu phòng ban là 'Chưa rõ' dù đã chọn lúc đăng ký"}
+{"id": "D14", "label": "data", "reason": "Dữ liệu chuyển từ hệ thống cũ làm 14 phòng Huế mất số tầng"}
+{"id": "D15", "label": "need_info", "reason": "Chưa nói rõ lỗi đặt phòng xảy ra thế nào"}
+{"id": "D16", "label": "ui", "reason": "Giao diện báo 'Đã lưu' dù API trả 400 và lịch không được tạo"}
+{"id": "D17", "label": "not_a_bug", "reason": "Lịch cũ chỉ giữ 30 ngày đúng như chính sách đã công bố"}
+{"id": "D18", "label": "data", "reason": "Ghi chú của lịch đặt qua điện thoại bị lưu thành ký tự lạ"}
+{"id": "D19", "label": "ui", "reason": "Cột Giờ bắt đầu hiện 'Invalid Date' trên Firefox nhưng Chrome hiển thị đúng"}
+{"id": "D20", "label": "data", "reason": "Sửa giờ họp làm hệ thống lưu thêm lịch trùng"}
+{"id": "D21", "label": "data", "reason": "Phòng C3 được lưu sức chứa 0 nên không đặt được"}
+{"id": "D22", "label": "backend", "reason": "Phòng vẫn báo bận sau khi cuộc họp kết thúc sớm, trạng thái không được giải phóng"}
+{"id": "D23", "label": "need_info", "reason": "Chưa nói rõ hiện tượng bất thường là gì"}
+{"id": "D24", "label": "backend", "reason": "Phòng M3 vẫn báo bận sau khi cuộc họp kết thúc sớm"}
+{"id": "D25", "label": "ui", "reason": "API trả 09:00 nhưng màn hình hiển thị 10:00, lỗi quy đổi múi giờ khi hiển thị"}
+{"id": "D26", "label": "ui", "reason": "Bấm vào ô ngày không mở lịch chọn ngày, gõ tay thì được"}
+{"id": "D27", "label": "data", "reason": "Tài khoản của Minh và Thảo bị lưu sai múi giờ"}
+{"id": "D28", "label": "ui", "reason": "Nút Đặt phòng trên điện thoại bị thanh menu che, không bấm được"}
+{"id": "D29", "label": "need_info", "reason": "Chỉ suy đoán lỗi email, chưa mô tả hiện tượng cụ thể"}
+{"id": "D30", "label": "data", "reason": "Lịch #8812 có giờ kết thúc trước giờ bắt đầu"}
+{"id": "D31", "label": "backend", "reason": "Đổi phòng xong nhưng phòng cũ vẫn bị giữ, không được giải phóng"}
+{"id": "D32", "label": "not_a_bug", "reason": "Đặt 20 người vào phòng 12 chỗ bị chặn đúng quy tắc sức chứa"}
+{"id": "D33", "label": "need_info", "reason": "Chưa mô tả lỗi cụ thể là gì"}
+{"id": "D34", "label": "data", "reason": "Lịch #9120 được lưu thiếu tên người đặt"}
+{"id": "D35", "label": "need_info", "reason": "Chưa mô tả lỗi cụ thể trên lịch"}
+{"id": "D36", "label": "backend", "reason": "Phòng báo kín từ 9h dù không còn ai dùng, trạng thái đặt chỗ không được cập nhật"}
+{"id": "D37", "label": "data", "reason": "Cùng một email nhưng có hai bản ghi nhân viên khác phòng ban"}
+{"id": "D38", "label": "backend", "reason": "Đăng nhập thường trả lỗi 503 phải thử lại nhiều lần mới vào được"}
+{"id": "D39", "label": "ui", "reason": "Vé mời PDF in nhầm logo công ty cũ"}
+{"id": "D40", "label": "ui", "reason": "Lọc theo Tuần không hiện lịch dù API trả về, lọc theo Tháng thì hiện"}

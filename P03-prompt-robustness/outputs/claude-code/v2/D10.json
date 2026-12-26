@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "D10",
+ "raw": [
+  "{\"ticket_id\": \"D10\", \"summary\": \"Khi bấm Bỏ qua ở màn hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng, chỉ xảy ra trên máy của người báo.\", \"severity\": \"medium\", \"evidence\": \"Em bấm Bỏ qua ở màn hướng dẫn thì app bỏ qua luôn bước chọn phòng, lịch tạo ra không có phòng. Máy của các bạn khác không bị.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket D10: Khi người dùng bấm Bỏ qua ở màn hình hướng dẫn, app bỏ qua bước chọn phòng và tạo lịch không có phòng. Theo khách, các máy khác không gặp lỗi này, nên có thể liên quan đến thiết bị hoặc phiên bản app cụ thể. Nhờ team kỹ thuật kiểm tra luồng Bỏ qua ở màn hình hướng dẫn và xác nhận lại trên máy bị lỗi.\"}}}"
+ ]
+}

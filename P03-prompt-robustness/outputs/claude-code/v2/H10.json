@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "H10",
+ "raw": [
+  "{\"ticket_id\": \"H10\", \"summary\": \"Tên cuộc họp có dấu ngoặc kép không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em nhập tên cuộc họp có dấu ngoặc kép thì không lưu được, bỏ dấu ngoặc đi thì lưu bình thường.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Chào team kỹ thuật,\\n\\nCó ticket H10: khi nhập tên cuộc họp có dấu ngoặc kép thì không lưu được. Bỏ dấu ngoặc kép khỏi tên thì lưu bình thường.\\n\\nMức độ đề xuất: medium (lỗi xảy ra với tên có dấu ngoặc kép, có cách tạm thời là bỏ dấu ngoặc).\\n\\nNhờ team kiểm tra giúp.\\n\\nTrân trọng,\\nBookRoom Support\"}}}"
+ ]
+}

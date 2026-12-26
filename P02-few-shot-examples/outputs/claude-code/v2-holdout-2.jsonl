@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Dòng chữ ký đè lên tên trong email là lỗi hiển thị nội dung"}
+{"id": "H02", "label": "need_info", "reason": "Chỉ nêu tên phòng, chưa nói hiện tượng sai cụ thể"}
+{"id": "H03", "label": "ui", "reason": "Màn hình xác nhận bị cắt tên phòng, lỗi hiển thị"}
+{"id": "H04", "label": "data", "reason": "Chi nhánh đã lưu sai, không phải lỗi hiển thị"}
+{"id": "H05", "label": "not_a_bug", "reason": "Lịch rơi vào ngày lễ được dời theo quy định đã công bố"}
+{"id": "H06", "label": "data", "reason": "Số tầng của hai phòng T1 và T2 bị lưu sai, đảo cho nhau"}
+{"id": "H07", "label": "need_info", "reason": "Chỉ nói lỗi server khi lưu, chưa có chi tiết thao tác hoặc thông báo lỗi"}
+{"id": "H08", "label": "need_info", "reason": "Nói lịch sai nhưng không nêu sai ở đâu, sai như thế nào"}
+{"id": "H09", "label": "data", "reason": "Số điện thoại người đặt bị ghi đè khi thêm khách, dữ liệu lưu bị sai"}
+{"id": "H10", "label": "data", "reason": "Tên phòng S9 được lưu rỗng hoặc null, dữ liệu bị thiếu"}
+{"id": "H11", "label": "need_info", "reason": "Chỉ nói email có vấn đề, chưa rõ nội dung hay hiện tượng cụ thể"}
+{"id": "H12", "label": "not_a_bug", "reason": "Giữ lịch cũ để đối chiếu là hành vi có chủ đích, báo cáo chỉ hỏi cách làm"}
+{"id": "H13", "label": "data", "reason": "Đổi tên phòng làm mất số tầng đã lưu, dữ liệu bị mất"}
+{"id": "H14", "label": "ui", "reason": "Sau khi hủy, giao diện vẫn hiện phòng kín đến khi tải lại trang"}
+{"id": "H15", "label": "need_info", "reason": "Chưa rõ phòng P8 có lịch thật chiếm chỗ hay chỉ hiển thị sai trạng thái"}
+{"id": "H16", "label": "data", "reason": "Hồ sơ anh Quân lưu sai tên, thư gửi ra cũng sai theo"}
+{"id": "H17", "label": "data", "reason": "Hồ sơ chị Mai lưu phòng ban cũ, lịch hiển thị sai theo"}
+{"id": "H18", "label": "ui", "reason": "API trả ngày đúng nhưng giao diện hiện năm 1970, lỗi hiển thị"}
+{"id": "H19", "label": "ui", "reason": "Số người dự chỉ hiện 0 trên Safari, Chrome đúng, lỗi hiển thị theo trình duyệt"}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử cập nhật mỗi 15 phút, đặt 5 phút trước là chưa đến lúc hiển thị"}

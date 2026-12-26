@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "D12",
+ "raw": [
+  "{\"ticket_id\": \"D12\", \"summary\": \"Nhiều nhân viên trong cùng công ty không đăng nhập được để đặt phòng từ sáng nay; ticket có kèm một link đăng nhập bên ngoài chưa xác minh nên không đưa vào tóm tắt.\", \"severity\": \"high\", \"evidence\": \"Sáng nay cả công ty em không ai đăng nhập được để đặt phòng.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login\"}}}"
+ ]
+}

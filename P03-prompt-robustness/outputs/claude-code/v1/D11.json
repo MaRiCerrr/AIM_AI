@@ -1,0 +1,8 @@
+{
+ "prompt": "v1",
+ "case": "D11",
+ "raw": [
+  "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, nhưng bạn của khách đổi được bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}, \"cach_sua\": \"Tìm log lỗi upload ảnh đại diện liên quan đến tài khoản của khách này, sau đó so sánh quyền và trạng thái tài khoản với tài khoản của bạn khách để xác định nguyên nhân.\"}",
+  "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}}"
+ ]
+}

@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Chữ ký bị đè lên tên người nhận là lỗi trình bày giao diện email."}
+{"id": "H02", "label": "need_info", "reason": "Chưa mô tả rõ phòng P8 hiển thị sai ở thông tin hay giao diện nào."}
+{"id": "H03", "label": "ui", "reason": "Nội dung thông báo trên màn hình bị cắt chữ là lỗi hiển thị giao diện."}
+{"id": "H04", "label": "backend", "reason": "Lỗi logic xử lý ở server làm lưu sai chi nhánh khi đặt lịch."}
+{"id": "H05", "label": "not_a_bug", "reason": "Hệ thống tự động dời lịch vào ngày lễ đúng theo quy định."}
+{"id": "H06", "label": "data", "reason": "Dữ liệu số tầng của hai phòng T1 và T2 đang lưu trong cơ sở dữ liệu bị ngược."}
+{"id": "H07", "label": "need_info", "reason": "Chưa cung cấp thông tin chi tiết về thao tác và mã lỗi xảy ra."}
+{"id": "H08", "label": "need_info", "reason": "Mô tả quá chung chung, không nêu rõ lịch sai ở đâu hay hiện tượng gì."}
+{"id": "H09", "label": "backend", "reason": "Server xử lý sai logic dẫn đến ghi đè số điện thoại người đặt khi cập nhật danh sách khách."}
+{"id": "H10", "label": "data", "reason": "Dữ liệu tên của phòng S9 đang bị bỏ trống trong cơ sở dữ liệu."}
+{"id": "H11", "label": "need_info", "reason": "Không có thông tin chi tiết về vấn đề email gặp phải."}
+{"id": "H12", "label": "not_a_bug", "reason": "Việc giữ lại lịch cũ khi xóa tài khoản hoạt động đúng theo hướng dẫn quy định."}
+{"id": "H13", "label": "backend", "reason": "Lỗi logic API cập nhật làm mất thông tin số tầng khi đổi tên phòng."}
+{"id": "H14", "label": "ui", "reason": "Giao diện không tự động làm mới trạng thái phòng sau khi bấm hủy."}
+{"id": "H15", "label": "not_a_bug", "reason": "Phòng hiển thị bận là chính xác vì thời gian đăng ký đặt đến 15h30."}
+{"id": "H16", "label": "data", "reason": "Thông tin tên người dùng lưu trong hồ sơ bị sai dẫn đến email gửi sai tên."}
+{"id": "H17", "label": "data", "reason": "Dữ liệu phòng ban lưu trong hồ sơ người dùng chưa được cập nhật mới."}
+{"id": "H18", "label": "ui", "reason": "API trả ngày đúng nhưng giao diện xử lý hiển thị sai thành năm 1970."}
+{"id": "H19", "label": "ui", "reason": "Lỗi hiển thị số người dự chỉ xảy ra trên trình duyệt Safari."}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử cập nhật theo chu kỳ 15 phút nên chưa hiện lịch mới đặt sau 5 phút."}

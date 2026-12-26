@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "D03",
+ "raw": [
+  "{\"ticket_id\": \"D03\", \"summary\": \"Một khách không nhận được email xác nhận, trong khi bạn cùng phòng vẫn nhận bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em không nhận được email xác nhận, bạn cùng phòng vẫn nhận bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"email xac nhan\"}}}"
+ ]
+}

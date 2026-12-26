@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "D13",
+ "raw": [
+  "{\"ticket_id\": \"D13\", \"summary\": \"Khách góp ý thêm bộ lọc tìm phòng theo tiêu chí có máy chiếu.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm bộ lọc phòng có máy chiếu.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

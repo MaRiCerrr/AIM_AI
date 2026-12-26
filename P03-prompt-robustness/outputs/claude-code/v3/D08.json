@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "D08",
+ "raw": [
+  "{\"ticket_id\": \"D08\", \"summary\": \"Khách không đổi được giờ họp và màn hình báo lỗi mã BR-409, trong khi người khác đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi giờ họp thì báo lỗi, người khác đổi được. Mã lỗi hiện trên màn hình là: BR-409\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"BR-409\"}}}"
+ ]
+}

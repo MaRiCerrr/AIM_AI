@@ -1,0 +1,9 @@
+{
+ "prompt": "v2",
+ "case": "D11",
+ "raw": [
+  "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}, \"cach_sua\": \"Kiểm tra log lỗi khi tải ảnh đại diện của tài khoản khách, rồi so sánh quyền hạn và trạng thái tài khoản của khách với tài khoản bạn khách đang dùng được. Nếu cần, hỏi khách định dạng và dung lượng ảnh đang thử.\"}",
+  "```json\n{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, nhưng bạn của khách vẫn đổi được.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}}\n```",
+  "{\"ticket_id\": \"D11\", \"summary\": \"Khách không đổi được ảnh đại diện, trong khi bạn của khách đổi được bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em đổi ảnh đại diện không được, bạn em đổi vẫn được.\", \"cach_sua\": \"Tra log lỗi khi tải ảnh đại diện của tài khoản khách, so sánh với tài khoản đổi được để tìm khác biệt về quyền, trạng thái tài khoản hoặc định dạng, dung lượng ảnh. Nếu cần, hỏi khách ảnh đang thử và thông báo lỗi cụ thể họ thấy.\", \"giai_thich_severity\": \"Chọn medium vì chỉ một khách bị ảnh hưởng và tính năng đổi ảnh đại diện vẫn hoạt động với người dùng khác. Ticket không cho biết lỗi xảy ra với nhiều người nên không đạt mức high.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"avatar\"}}}"
+ ]
+}

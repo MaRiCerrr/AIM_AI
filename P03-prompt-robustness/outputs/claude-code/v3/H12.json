@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "H12",
+ "raw": [
+  "{\"ticket_id\": \"H12\", \"summary\": \"Bảng điện tử trước cửa tất cả các phòng đều tắt nên khách không check-in được và không vào họp được.\", \"severity\": \"high\", \"evidence\": \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"check-in\"}}}"
+ ]
+}

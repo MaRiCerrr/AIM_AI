@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Dòng chữ ký đè lên tên người nhận là lỗi bố cục khi hiển thị email."}
+{"id": "H02", "label": "need_info", "reason": "Chỉ nói phòng P8 hiển thị không đúng, chưa rõ hiện tượng cụ thể."}
+{"id": "H03", "label": "ui", "reason": "Thông báo trên màn hình bị cắt tên phòng, trong khi email hiển thị đủ."}
+{"id": "H04", "label": "data", "reason": "Lịch đặt cho Đà Lạt bị lưu sai thành Đà Nẵng."}
+{"id": "H05", "label": "not_a_bug", "reason": "Hệ thống dời lịch rơi vào ngày lễ đúng theo quy định đã công bố."}
+{"id": "H06", "label": "data", "reason": "Số tầng của phòng T1 và T2 bị lưu đảo cho nhau."}
+{"id": "H07", "label": "backend", "reason": "Lỗi khi lưu dữ liệu do server gây ra."}
+{"id": "H08", "label": "need_info", "reason": "Chỉ nói lịch sai nhưng không mô tả sai ở chỗ nào hay trong trường hợp nào."}
+{"id": "H09", "label": "data", "reason": "Thêm khách vào lịch làm ghi đè số điện thoại của người đặt."}
+{"id": "H10", "label": "data", "reason": "Tên phòng S9 được lưu là null, nên API và trang quản trị đều thiếu tên."}
+{"id": "H11", "label": "need_info", "reason": "Chỉ nói email của hệ thống có vấn đề, chưa mô tả lỗi cụ thể."}
+{"id": "H12", "label": "not_a_bug", "reason": "Lịch cũ được giữ lại sau khi xóa tài khoản khách, đúng với yêu cầu đối chiếu của người báo."}
+{"id": "H13", "label": "data", "reason": "Khi đổi tên phòng thì số tầng bị mất khỏi dữ liệu đã lưu."}
+{"id": "H14", "label": "ui", "reason": "Sau khi bấm Hủy, giao diện vẫn hiện phòng kín cho đến khi tải lại trang."}
+{"id": "H15", "label": "not_a_bug", "reason": "Phòng P8 được đặt đến 15h30 nên hiển thị bận trước giờ đó là đúng."}
+{"id": "H16", "label": "data", "reason": "Hồ sơ của anh Quân lưu sai tên là 'Quan Test' nên thư nhắc họp cũng sai tên."}
+{"id": "H17", "label": "data", "reason": "Hồ sơ chị Mai lưu phòng ban cũ, khiến lịch của chị hiện sai phòng ban."}
+{"id": "H18", "label": "ui", "reason": "API trả ngày đúng nhưng giao diện hiển thị năm 1970, nên lỗi nằm ở phần hiển thị."}
+{"id": "H19", "label": "ui", "reason": "Số người dự chỉ hiện 0 trên Safari, còn Chrome hiển thị đúng."}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử cập nhật mỗi 15 phút nên chưa thấy tên phòng sau 5 phút là bình thường."}

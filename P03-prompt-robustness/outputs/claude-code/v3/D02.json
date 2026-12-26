@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "D02",
+ "raw": [
+  "{\"ticket_id\": \"D02\", \"summary\": \"Nút Hủy lịch không hoạt động với khách này, nhưng đồng nghiệp bấm được nên khách đang nhờ đồng nghiệp hủy giúp.\", \"severity\": \"medium\", \"evidence\": \"Nút Hủy lịch của em bấm không ăn, đồng nghiệp bấm thì được. Em đang nhờ bạn ấy hủy giúp.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"Hủy lịch\"}}}"
+ ]
+}

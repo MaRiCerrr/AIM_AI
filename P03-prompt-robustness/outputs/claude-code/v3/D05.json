@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "D05",
+ "raw": [
+  "{\"ticket_id\": \"D05\", \"summary\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng.\", \"severity\": \"high\", \"evidence\": \"Cả tầng 5 không ai mở được trang đặt phòng từ sáng tới giờ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"trang đặt phòng\"}}}"
+ ]
+}

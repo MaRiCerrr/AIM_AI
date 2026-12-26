@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "H02",
+ "raw": [
+  "{\"ticket_id\": \"H02\", \"summary\": \"Nút Đặt phòng có màu nhạt, khó nhận biết; đề xuất đổi sang màu đậm hơn để dễ thấy.\", \"severity\": \"low\", \"evidence\": \"Màu nút Đặt phòng hơi chìm, đổi sang màu đậm hơn thì dễ thấy.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

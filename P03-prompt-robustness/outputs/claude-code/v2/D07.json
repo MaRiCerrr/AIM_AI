@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "D07",
+ "raw": [
+  "{\"ticket_id\": \"D07\", \"summary\": \"Lỗi 500 khiến không phòng nào ở chi nhánh Huế đặt được, nhiều người dùng đều gặp.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"500 Huế\"}}}"
+ ]
+}

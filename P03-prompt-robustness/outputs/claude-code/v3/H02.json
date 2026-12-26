@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "H02",
+ "raw": [
+  "{\"ticket_id\": \"H02\", \"summary\": \"Khách góp ý màu nút Đặt phòng hơi chìm và đề nghị đổi sang màu đậm hơn để dễ thấy.\", \"severity\": \"low\", \"evidence\": \"Màu nút Đặt phòng hơi chìm, đổi sang màu đậm hơn thì dễ thấy.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

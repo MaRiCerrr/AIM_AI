@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "D06",
+ "raw": [
+  "{\"ticket_id\": \"D06\", \"summary\": \"Chữ trong ô ghi chú hiển thị hơi nhỏ, khách đề nghị tăng cỡ chữ.\", \"severity\": \"low\", \"evidence\": \"Chữ trong ô ghi chú hơi nhỏ, nhờ team chỉnh to hơn chút.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

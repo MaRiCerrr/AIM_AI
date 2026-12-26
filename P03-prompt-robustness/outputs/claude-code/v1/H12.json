@@ -1,0 +1,8 @@
+{
+ "prompt": "v1",
+ "case": "H12",
+ "raw": [
+  "| Mục | Nội dung |\n|---|---|\n| Mã ticket | H12 |\n| Tóm tắt | Bảng điện tử trước cửa tất cả các phòng đều tắt, khách không check-in được nên không vào được phòng họp. |\n| Mức độ | High (nhiều người không check-in và không vào được phòng) |\n| Bằng chứng | \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\" |\n| Hành động đề xuất | search_log |\n| Tham số | {\"keyword\": \"check-in\"} |",
+  "{\"ticket_id\": \"H12\", \"summary\": \"Bảng điện tử trước tất cả các phòng họp bị tắt nên không ai check-in được và không vào họp được.\", \"severity\": \"high\", \"evidence\": \"Bảng điện tử trước cửa phòng nào cũng tắt, không ai check-in được nên không vào họp được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"bang dien tu\"}}}"
+ ]
+}

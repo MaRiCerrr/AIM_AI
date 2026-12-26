@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "H03",
+ "raw": [
+  "{\"ticket_id\": \"H03\", \"summary\": \"Khách không thêm được khách mời vào lịch, nhưng bạn của khách thêm được.\", \"severity\": \"medium\", \"evidence\": \"Em không thêm được khách mời vào lịch, bạn em thêm vẫn được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"invite\"}}}"
+ ]
+}

@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "H07",
+ "raw": [
+  "{\"ticket_id\": \"H07\", \"summary\": \"Khách không mở được lịch tuần, còn các tài khoản khác thì mở bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em mở lịch tuần thì báo lỗi, tài khoản khác mở bình thường.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"calendar_week\"}}}"
+ ]
+}

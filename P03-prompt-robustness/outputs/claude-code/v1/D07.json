@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "D07",
+ "raw": [
+  "{\"ticket_id\": \"D07\", \"summary\": \"Không phòng nào ở chi nhánh Huế đặt được và nhiều người dùng đều gặp lỗi 500.\", \"severity\": \"high\", \"evidence\": \"Không phòng nào ở chi nhánh Huế đặt được, ai cũng báo lỗi 500.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"500\"}}}"
+ ]
+}

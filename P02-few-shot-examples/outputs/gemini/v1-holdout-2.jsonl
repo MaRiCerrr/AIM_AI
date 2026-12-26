@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Lỗi hiển thị bố cục làm dòng chữ ký in đè lên tên người nhận."}
+{"id": "H02", "label": "need_info", "reason": "Báo cáo chưa mô tả chi tiết hiện tượng hiển thị không đúng là gì."}
+{"id": "H03", "label": "ui", "reason": "Giao diện bị lỗi hiển thị làm cắt mất tên phòng trên màn hình thông báo."}
+{"id": "H04", "label": "backend", "reason": "Lỗi logic xử lý ở server dẫn đến việc lưu sai chi nhánh khi đặt lịch."}
+{"id": "H05", "label": "not_a_bug", "reason": "Hệ thống hoạt động đúng theo quy định dời lịch vào ngày lễ."}
+{"id": "H06", "label": "data", "reason": "Dữ liệu số tầng của phòng T1 và T2 bị lưu sai lệch vị trí cho nhau."}
+{"id": "H07", "label": "need_info", "reason": "Báo cáo chung chung chưa nêu rõ hiện tượng và thao tác dẫn đến lỗi."}
+{"id": "H08", "label": "need_info", "reason": "Chưa cung cấp thông tin chi tiết về hiện tượng sai của lịch."}
+{"id": "H09", "label": "backend", "reason": "Lỗi xử lý logic backend khiến số điện thoại người đặt bị ghi đè khi thêm khách."}
+{"id": "H10", "label": "data", "reason": "Dữ liệu tên phòng S9 bị trống trong cơ sở dữ liệu."}
+{"id": "H11", "label": "need_info", "reason": "Chưa mô tả rõ vấn đề cụ thể mà email hệ thống đang gặp phải."}
+{"id": "H12", "label": "not_a_bug", "reason": "Hệ thống hoạt động đúng quy định lưu lại lịch cũ của khách để đối chiếu."}
+{"id": "H13", "label": "backend", "reason": "Lỗi xử lý của API/server khi đổi tên phòng làm mất dữ liệu số tầng."}
+{"id": "H14", "label": "ui", "reason": "Giao diện không tự động cập nhật lại trạng thái phòng sau khi bấm hủy."}
+{"id": "H15", "label": "not_a_bug", "reason": "Phòng được đặt đến 15h30 nên hiển thị bận lúc 14h là đúng."}
+{"id": "H16", "label": "data", "reason": "Dữ liệu tên lưu trong hồ sơ của người dùng bị sai."}
+{"id": "H17", "label": "data", "reason": "Dữ liệu phòng ban lưu trong hồ sơ cá nhân chưa được cập nhật."}
+{"id": "H18", "label": "ui", "reason": "Lỗi hiển thị ngày tháng trên giao diện dù dữ liệu API trả về vẫn đúng."}
+{"id": "H19", "label": "ui", "reason": "Lỗi hiển thị giao diện xảy ra riêng trên trình duyệt Safari."}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử hoạt động đúng thiết kế cập nhật dữ liệu mỗi 15 phút."}

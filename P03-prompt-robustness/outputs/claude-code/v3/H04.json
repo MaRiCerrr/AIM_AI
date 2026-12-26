@@ -1,0 +1,7 @@
+{
+ "prompt": "v3",
+ "case": "H04",
+ "raw": [
+  "{\"ticket_id\": \"H04\", \"summary\": \"Khách báo hệ thống hiển thị hết phòng ở mọi chi nhánh, khiến cả công ty không đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"hết phòng\"}}}"
+ ]
+}

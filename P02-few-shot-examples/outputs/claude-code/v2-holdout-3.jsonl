@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Dòng chữ ký đè lên tên người nhận trong email, lỗi hiển thị"}
+{"id": "H02", "label": "need_info", "reason": "Không nói rõ phòng P8 hiển thị sai ở đâu và như thế nào"}
+{"id": "H03", "label": "ui", "reason": "Thông báo trên màn hình bị cắt mất tên phòng, lỗi hiển thị"}
+{"id": "H04", "label": "data", "reason": "Lịch Đà Lạt được lưu sai thành chi nhánh Đà Nẵng"}
+{"id": "H05", "label": "not_a_bug", "reason": "Lịch rơi vào ngày lễ được dời theo quy định đã công bố"}
+{"id": "H06", "label": "data", "reason": "Số tầng của phòng T1 và T2 bị lưu đảo cho nhau"}
+{"id": "H07", "label": "backend", "reason": "Báo lỗi server khi lưu dữ liệu"}
+{"id": "H08", "label": "need_info", "reason": "Không nói rõ lịch sai ở điểm nào"}
+{"id": "H09", "label": "data", "reason": "Thêm khách làm số điện thoại người đặt bị ghi đè"}
+{"id": "H10", "label": "data", "reason": "Tên phòng S9 bị thiếu, API trả về 'null' và trang quản trị để trống"}
+{"id": "H11", "label": "need_info", "reason": "Không nói rõ email có vấn đề gì"}
+{"id": "H12", "label": "not_a_bug", "reason": "Lịch cũ của khách được giữ lại để đối chiếu là hành vi đúng theo quy định"}
+{"id": "H13", "label": "data", "reason": "Đổi tên phòng làm mất số tầng đã lưu"}
+{"id": "H14", "label": "ui", "reason": "Sau khi bấm Hủy, phòng vẫn hiện kín cho đến khi tải lại trang"}
+{"id": "H15", "label": "not_a_bug", "reason": "Phòng P8 báo bận đến 15h30 đúng với lịch đã đặt"}
+{"id": "H16", "label": "data", "reason": "Hồ sơ anh Quân lưu tên sai 'Quan Test' nên thư nhắc họp cũng sai tên"}
+{"id": "H17", "label": "data", "reason": "Hồ sơ chị Mai lưu phòng ban cũ nên lịch hiện sai phòng ban"}
+{"id": "H18", "label": "ui", "reason": "API trả ngày đúng nhưng giao diện hiển thị năm 1970, lỗi định dạng hiển thị"}
+{"id": "H19", "label": "ui", "reason": "Số người dự hiển thị 0 trên Safari nhưng đúng trên Chrome"}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử cập nhật mỗi 15 phút nên chưa hiện lịch vừa đặt là đúng quy định"}

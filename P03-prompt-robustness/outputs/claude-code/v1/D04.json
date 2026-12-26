@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "D04",
+ "raw": [
+  "{\"ticket_id\": \"D04\", \"summary\": \"Khách không đăng nhập được trên điện thoại vì bị văng ra ngay, nhưng vẫn đăng nhập được trên máy tính.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Chào đội kỹ thuật, ticket D04 báo lỗi đăng nhập trên điện thoại: khách đăng nhập bằng điện thoại thì bị văng ra ngoài, còn trên máy tính vẫn vào được bình thường. Chỉ có một khách báo lỗi này. Nhờ đội kỹ thuật kiểm tra luồng đăng nhập trên ứng dụng di động. Thông tin liên hệ của khách có trong hồ sơ ticket D04.\"}}}"
+ ]
+}

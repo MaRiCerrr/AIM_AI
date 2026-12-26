@@ -1,0 +1,15 @@
+2026-12-26 09:38:43 v1-dev-1 provider=gemini model=gemini-3.5-flash stop=STOP in=1608 out=1587 43.7s
+2026-12-26 09:39:33 v1-holdout-1 provider=gemini model=gemini-3.5-flash stop=STOP in=850 out=791 50.4s
+2026-12-26 09:42:42 v1-holdout-2 provider=gemini model=gemini-3.5-flash stop=STOP in=850 out=774 20.5s
+2026-12-26 10:10:13 v1-dev-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3666 out=4265 19.4s
+2026-12-26 10:10:36 v1-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2365 out=2363 12.2s
+2026-12-26 10:10:47 v1-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2364 out=2163 10.8s
+2026-12-26 10:10:53 v1-holdout-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2363 out=1318 6.8s
+2026-12-26 10:11:11 v2-dev-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3982 out=3939 17.4s
+2026-12-26 10:11:23 v2-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2679 out=2467 12.5s
+2026-12-26 10:11:35 v2-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2680 out=2258 12.0s
+2026-12-26 10:11:46 v2-holdout-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=2678 out=2176 11.0s
+2026-12-26 10:12:11 v3-dev-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=4332 out=5654 24.9s
+2026-12-26 10:12:24 v3-holdout-1 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3030 out=2442 12.6s
+2026-12-26 10:12:39 v3-holdout-2 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3030 out=2984 15.0s
+2026-12-26 10:12:52 v3-holdout-3 provider=claude-code model=claude-haiku-5-5 trả_lời=claude-haiku-5-5 stop=end_turn in=3030 out=2687 13.7s

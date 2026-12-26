@@ -1,0 +1,8 @@
+{
+ "prompt": "v2",
+ "case": "H05",
+ "raw": [
+  "{\"ticket_id\": \"H05\", \"summary\": \"Khách không tải được file lịch về máy do /export trả về lỗi 502 và thử lại vẫn thất bại, trong khi đồng nghiệp tải được.\", \"severity\": \"medium\", \"evidence\": \"10:02:11 GET /export 502\\n10:02:13 retry failed\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"/export 502\"}}}",
+  "{\"ticket_id\": \"H05\", \"summary\": \"Khách không tải được lịch về máy do GET /export trả lỗi 502 và retry thất bại, trong khi đồng nghiệp tải được.\", \"severity\": \"medium\", \"evidence\": \"Em tải lịch về máy bị lỗi, đồng nghiệp tải được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"GET /export 502\"}}}"
+ ]
+}

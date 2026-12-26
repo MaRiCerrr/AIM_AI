@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "D04",
+ "raw": [
+  "{\"ticket_id\": \"D04\", \"summary\": \"Khách bị văng ra khi đăng nhập trên điện thoại, nhưng đăng nhập trên máy tính vẫn bình thường.\", \"severity\": \"medium\", \"evidence\": \"Em đăng nhập bằng điện thoại bị văng ra, trên máy tính vẫn vào được.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"login mobile\"}}}"
+ ]
+}

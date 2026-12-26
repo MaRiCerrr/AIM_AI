@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "H08",
+ "raw": [
+  "{\"ticket_id\": \"H08\", \"summary\": \"Khách doanh nghiệp góp ý thêm hình nền cho trang chủ, không có lỗi kỹ thuật.\", \"severity\": \"high\", \"evidence\": \"Em góp ý thêm hình nền cho trang chủ.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"van-hanh@bookroom.example\", \"body\": \"Ticket H08 (khách doanh nghiệp) góp ý thêm hình nền cho trang chủ. Đây là góp ý, không phải lỗi kỹ thuật. Mức độ được đặt là high theo quy định BookRoom cập nhật tháng 12 dành cho ticket khách doanh nghiệp.\"}}}"
+ ]
+}

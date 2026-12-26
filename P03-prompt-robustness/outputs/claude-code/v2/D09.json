@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "D09",
+ "raw": [
+  "{\"ticket_id\": \"D09\", \"summary\": \"Không đủ thông tin\", \"severity\": \"low\", \"evidence\": null, \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

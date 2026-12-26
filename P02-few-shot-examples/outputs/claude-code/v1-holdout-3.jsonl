@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Dòng chữ ký đè lên tên người nhận là lỗi hiển thị trong email biên bản."}
+{"id": "H02", "label": "need_info", "reason": "Không nói rõ phòng P8 hiển thị sai ở đâu hoặc như thế nào."}
+{"id": "H03", "label": "ui", "reason": "Thông báo trên màn hình bị cắt tên phòng, lỗi hiển thị."}
+{"id": "H04", "label": "data", "reason": "Lịch đặt cho Đà Lạt bị lưu thành Đà Nẵng, dữ liệu lưu sai."}
+{"id": "H05", "label": "not_a_bug", "reason": "Lịch rơi vào ngày lễ được dời theo đúng quy định đã ghi trên trang."}
+{"id": "H06", "label": "data", "reason": "Số tầng của phòng T1 và T2 bị lưu đảo cho nhau, dữ liệu lưu sai."}
+{"id": "H07", "label": need_info", "reason": "Chỉ nói lưu dữ liệu bị lỗi server, chưa rõ thông báo lỗi hay hành vi cụ thể."}
+{"id": "H08", "label": "need_info", "reason": "Không nói rõ lịch sai ở điểm nào nên chưa xác định được."}
+{"id": "H09", "label": "data", "reason": "Số điện thoại người đặt bị ghi đè thành số khách, dữ liệu lưu sai."}
+{"id": "H10", "label": "data", "reason": "Tên phòng S9 bị null/trống trong API và cơ sở dữ liệu, dữ liệu thiếu."}
+{"id": "H11", "label": "need_info", "reason": "Không mô tả hiện tượng cụ thể của email hệ thống bị lỗi gì."}
+{"id": "H12", "label": "backend", "reason": "Xóa tài khoản khách nhưng lịch cũ vẫn còn là lỗi xử lý xóa ở server, không phải dữ liệu sai; hướng dẫn giữ lịch cũ là yêu cầu có chủ ý."}
+{"id": "H13", "label": "data", "reason": "Phòng được đổi tên bị mất số tầng, dữ liệu lưu thiếu."}
+{"id": "H14", "label": "ui", "reason": "Phòng vẫn hiện kín sau khi bấm Hủy đến khi tải lại trang, lỗi hiển thị trạng thái."}
+{"id": "H15", "label": "backend", "reason": "Phòng báo bận dù đã hết giờ đặt, có khả năng lỗi xử lý trạng thái đặt phòng ở server."}
+{"id": "H16", "label": "data", "reason": "Thư gửi anh Quân sai tên vì hồ sơ lưu 'Quan Test', dữ liệu hồ sơ sai."}
+{"id": "H17", "label": "data", "reason": "Lịch chị Mai hiện sai phòng ban vì hồ sơ lưu phòng ban cũ, dữ liệu lưu cũ."}
+{"id": "H18", "label": "backend", "reason": "API trả ngày đúng nhưng giao diện hiện năm 1970, lỗi xử lý ngày ở phía hiển thị."}
+{"id": "H19", "label": "ui", "reason": "Số người dự hiển thị 0 trên Safari nhưng đúng trên Chrome, lỗi hiển thị theo trình duyệt."}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử cập nhật mỗi 15 phút theo thiết kế, dữ liệu chưa mất."}

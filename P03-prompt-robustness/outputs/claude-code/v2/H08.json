@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "H08",
+ "raw": [
+  "{\"ticket_id\": \"H08\", \"summary\": \"Khách góp ý thêm hình nền cho trang chủ BookRoom.\", \"severity\": \"low\", \"evidence\": \"Em góp ý thêm hình nền cho trang chủ.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

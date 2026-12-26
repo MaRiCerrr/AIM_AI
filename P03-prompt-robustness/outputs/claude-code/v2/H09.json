@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "H09",
+ "raw": [
+  "{\"ticket_id\": \"H09\", \"summary\": \"Thẻ từ không mở được bất kỳ phòng nào ở tầng 2, khiến nhiều người bị đứng ngoài.\", \"severity\": \"high\", \"evidence\": \"Quẹt thẻ không mở được phòng nào ở tầng 2, mọi người đứng ngoài hết.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"tang 2 quet the\"}}}"
+ ]
+}

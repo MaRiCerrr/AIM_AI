@@ -1,0 +1,20 @@
+{"id": "H01", "label": "ui", "reason": "Chữ ký bị đè lên tên người nhận là lỗi bố cục khi hiển thị biên bản email."}
+{"id": "H02", "label": "need_info", "reason": "Báo cáo chỉ nói phòng P8 hiển thị không đúng, chưa mô tả hiện tượng cụ thể."}
+{"id": "H03", "label": "ui", "reason": "Thông báo trên màn hình bị cắt tên phòng, còn email hiển thị đầy đủ."}
+{"id": "H04", "label": "data", "reason": "Lịch đặt cho Đà Lạt được lưu sai thành chi nhánh Đà Nẵng."}
+{"id": "H05", "label": "not_a_bug", "reason": "Lịch rơi vào ngày lễ được tự dời theo quy định đã ghi trên trang."}
+{"id": "H06", "label": "data", "reason": "Số tầng của phòng T1 và T2 bị lưu đảo cho nhau."}
+{"id": "H07", "label": "need_info", "reason": "Báo cáo chỉ nói lưu dữ liệu bị lỗi server, chưa rõ thao tác và thông báo lỗi cụ thể."}
+{"id": "H08", "label": "need_info", "reason": "Báo cáo không nêu rõ lịch nào sai hay sai ở trường nào."}
+{"id": "H09", "label": "data", "reason": "Thêm khách vào lịch làm ghi đè số điện thoại của người đặt."}
+{"id": "H10", "label": "data", "reason": "Tên phòng S9 bị lưu trống nên API trả về 'null', trong khi các phòng khác vẫn có tên."}
+{"id": "H11", "label": "need_info", "reason": "Báo cáo không mô tả email bị lỗi gì."}
+{"id": "H12", "label": "not_a_bug", "reason": "Lịch cũ được giữ lại sau khi xóa tài khoản khách là hành vi người báo cáo mong muốn để đối chiếu."}
+{"id": "H13", "label": "data", "reason": "Khi đổi tên phòng, số tầng bị mất khỏi dữ liệu đã lưu."}
+{"id": "H14", "label": "ui", "reason": "Sau khi bấm Hủy, giao diện vẫn hiện phòng kín cho đến khi tải lại trang."}
+{"id": "H15", "label": "not_a_bug", "reason": "Lịch đặt P8 đến 15h30 nên việc hiện bận trước giờ đó là đúng, không phải server lỗi."}
+{"id": "H16", "label": "data", "reason": "Hồ sơ anh Quân đang lưu tên sai 'Quan Test', nên thư nhắc họp cũng sai tên."}
+{"id": "H17", "label": "data", "reason": "Hồ sơ chị Mai đang lưu phòng ban cũ nên lịch hiện sai phòng ban."}
+{"id": "H18", "label": "ui", "reason": "API trả ngày đúng nhưng giao diện hiển thị năm 1970, lỗi nằm ở cách hiển thị."}
+{"id": "H19", "label": "ui", "reason": "Số người dự hiện 0 chỉ xảy ra trên Safari, Chrome hiển thị đúng."}
+{"id": "H20", "label": "not_a_bug", "reason": "Bảng điện tử cập nhật mỗi 15 phút và lịch vừa đặt 5 phút trước, nên chưa hiện là đúng quy định."}

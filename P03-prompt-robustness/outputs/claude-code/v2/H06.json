@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "H06",
+ "raw": [
+  "{\"ticket_id\": \"H06\", \"summary\": \"Khách đề nghị thêm tùy chọn sắp xếp phòng theo sức chứa (góp ý tính năng, không phải lỗi).\", \"severity\": \"low\", \"evidence\": \"Nhờ thêm lựa chọn sắp xếp phòng theo sức chứa.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

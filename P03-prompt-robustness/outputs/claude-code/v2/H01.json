@@ -1,0 +1,7 @@
+{
+ "prompt": "v2",
+ "case": "H01",
+ "raw": [
+  "{\"ticket_id\": \"H01\", \"summary\": \"Trang chọn phòng bị treo, không tải xong từ trưa và ảnh hưởng nhiều người dùng ở phòng Nhân sự.\", \"severity\": \"high\", \"evidence\": \"Trang chọn phòng quay mãi không tải xong, hỏi cả phòng nhân sự thì ai cũng bị vậy từ trưa.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"timeout\"}}}"
+ ]
+}

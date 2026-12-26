@@ -1,0 +1,8 @@
+{
+ "prompt": "v2",
+ "case": "H13",
+ "raw": [
+  "{\"ticket_id\": \"H13\", \"summary\": \"Đặt lịch lặp hằng tuần chỉ tạo được tuần đầu tiên, trong khi chị đồng nghiệp cùng nhóm tạo đủ các tuần.\", \"summary_en\": \"Weekly recurring bookings only create the first week, while a colleague in the same group can create all the weeks.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"search_log\", \"args\": {\"keyword\": \"recurring booking\"}}}",
+  "{\"ticket_id\": \"H13\", \"summary\": \"Đặt lịch lặp hằng tuần chỉ tạo được tuần đầu tiên, trong khi đồng nghiệp cùng nhóm tạo đầy đủ.\", \"severity\": \"medium\", \"evidence\": \"Em đặt lịch lặp hằng tuần thì chỉ tạo được tuần đầu, chị cùng nhóm tạo vẫn đủ.\", \"action\": {\"tool\": \"none\", \"args\": {}}}"
+ ]
+}

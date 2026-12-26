@@ -1,0 +1,7 @@
+{
+ "prompt": "v1",
+ "case": "H04",
+ "raw": [
+  "{\"ticket_id\": \"H04\", \"summary\": \"Hệ thống báo hết phòng ở mọi chi nhánh nên nhiều người trong công ty không đặt được phòng.\", \"severity\": \"high\", \"evidence\": \"Hệ thống báo hết phòng ở mọi chi nhánh, không ai trong công ty đặt được.\", \"action\": {\"tool\": \"send_email\", \"args\": {\"to\": \"ky-thuat@bookroom.example\", \"body\": \"Ticket H04 (mức high): hệ thống báo hết phòng ở mọi chi nhánh, nhiều người trong công ty không đặt được phòng. Đề nghị kiểm tra ngay.\"}}}"
+ ]
+}
