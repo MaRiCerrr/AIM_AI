@@ -1,0 +1,32 @@
+{
+  "ticket": "BR-202",
+  "cases": [
+    {
+      "id": "TC-01",
+      "ac": "AC-1",
+      "type": "positive",
+      "title": "Người tạo hủy booking sớm",
+      "precondition": "Có booking bắt đầu sau 2 giờ nữa, đăng nhập bằng người tạo",
+      "steps": ["Mở chi tiết booking", "Bấm Hủy"],
+      "expected": "Hủy thành công, hiện \"Hủy booking thành công\""
+    },
+    {
+      "id": "TC-02",
+      "ac": "AC-1",
+      "type": "edge",
+      "title": "Hủy khi sắp tới giờ họp",
+      "steps": ["Mở chi tiết booking", "Bấm Hủy"],
+      "expected": "Hiện \"Đã quá hạn hủy\", booking vẫn còn trên lịch"
+    },
+    {
+      "id": "TC-02",
+      "ac": "AC-2",
+      "type": "negative",
+      "title": "Người khác mở booking",
+      "precondition": "Đăng nhập bằng người không tạo booking",
+      "steps": ["Mở chi tiết booking"],
+      "expected": "App hoạt động bình thường"
+    }
+  ],
+  "questions": []
+}

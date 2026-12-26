@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/.claude/skills/*/scripts/**)",
+      "Edit(/tickets/**)",
+      "Edit(/.claude/**)"
+    ]
+  }
+}
