@@ -15,6 +15,8 @@ Model đề xuất tool và tham số, host kiểm tra rồi mới chạy. Bài 
 | [log-goi-tool.md](log-goi-tool.md) | **Log** một lần gọi đúng (mục 1), một lần trả lỗi rồi model tự sửa (mục 2), và kết quả 20 câu |
 | [log-gemini-3.1-flash-lite.md](log-gemini-3.1-flash-lite.md) | Log cùng bộ câu hỏi với model thứ hai |
 | [run.py](run.py) | Vòng lặp của host và bộ 20 câu hỏi có nhãn |
+| [chon_model.py](chon_model.py) | Tự chọn model phù hợp cho từng câu hỏi, kết quả ở [log-chon-model.md](log-chon-model.md) |
+| [goi_claude.py](goi_claude.py) | Bản gọi Claude với `strict` và `tool_choice: auto`, chưa chạy thật |
 | [test_tool.py](test_tool.py) | 9 test cho phần chặn, thử lại và cách chấm, dùng model giả |
 | [issues.json](issues.json) | 20 issue giả của dự án BookRoom |
 
@@ -73,12 +75,50 @@ Roadmap dùng tên gọi của Claude. Trong API của Gemini, `tool_use` là `f
 
 Bảng này là của Gemini 3.5 Flash-Lite, mỗi ô chạy một lần. Ép gọi tool khi không cần thì model bịa tham số, nên bài để model tự quyết.
 
+### Tự chọn model
+
+Flash-Lite đọc câu hỏi rồi chọn model. Chọn đúng 5/5 câu, mỗi câu chạy một lần.
+
+| Loại câu hỏi | Model được chọn |
+|---|---|
+| Tra cứu, liệt kê: "BR-211 đang tới đâu?" | Gemini 3.5 Flash-Lite |
+| So sánh, xếp ưu tiên: "Nên gỡ issue nào trước?" | Gemini 3.5 Flash |
+
+### Dùng với Claude
+
+**Phần này chưa chạy thật** vì chưa có API key của Claude. Code ở [goi_claude.py](goi_claude.py), dùng lại hai tool trong `tool.py`.
+
+**1. Request gửi Claude:** hai tool đều có `strict: true`, `tool_choice` để `auto`.
+
+```python
+CLAUDE_TOOLS = [{"name": d["name"], "description": d["description"], "input_schema": d["parameters"], "strict": True}
+                for d, _ in TOOLS.values()]
+
+client.messages.create(model="claude-sonnet-5-5", max_tokens=16000, system=SYSTEM, messages=messages,
+                       tools=CLAUDE_TOOLS, tool_choice={"type": "auto"})
+```
+
+**2. Vì sao không ép gọi tool:** Opus 5.5 và Sonnet 5.5 trả lỗi 400 nếu `tool_choice` là `any` hoặc chỉ định tool ([tài liệu của Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools#forcing-tool-use)). Để model vẫn gọi tool khi cần:
+
+- Mô tả tool ghi rõ khi nào dùng, và lời dặn chung yêu cầu chỉ dùng thông tin từ tool.
+- Model chưa gọi thì nhắc thẳng tên tool trong tin nhắn tiếp theo.
+- `strict` giữ tham số đúng schema, nhưng không bắt model phải gọi tool.
+
+**3. Khi model trả lời bằng chữ mà không gọi tool:**
+
+| Trường hợp | Code xử lý |
+|---|---|
+| Câu hỏi không có mã issue, như "Chào bạn!" | Nhận câu trả lời đó |
+| Câu hỏi có mã issue | Nhắc model dùng `get_issue_status`, đúng một lần |
+| Nhắc rồi vẫn không gọi | Trả câu trả lời kèm ghi chú "Chưa tra dữ liệu issue" |
+
 ## Cách chạy
 Cần Python 3, không cần thư viện ngoài. Đặt `GEMINI_API_KEY` trong biến môi trường hoặc trong `../P01-ac-extraction/.env`, rồi chạy:
 
 ```bash
 python test_tool.py   # test phần host, không gọi API
 python run.py         # chạy thật và ghi log
+python chon_model.py  # tự chọn model cho 5 câu hỏi
 ```
 
 Muốn thử model khác thì đặt thêm biến môi trường `GEMINI_MODEL`. Hết lượt gọi giữa chừng thì chạy lại `run.py`, script chạy tiếp phần còn thiếu.
