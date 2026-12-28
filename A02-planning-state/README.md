@@ -2,7 +2,7 @@
 
 - **Module:** [Agent](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m4)
 - **Model:** Gemini 3.5 Flash-Lite
-- **Trạng thái:** Chưa nộp
+- **Trạng thái:** Chờ mentor duyệt
 
 ## Ghi chú nộp bài
 Agent tự lập kế hoạch, làm từng bước và lưu tiến độ ra file. Khi chạy thật, agent bị tắt ngang ở 4 thời điểm khác nhau và có một bước bị cố ý làm hỏng. Agent vẫn làm tiếp từ điểm lưu, lập lại kế hoạch cho bước hỏng và hoàn thành việc refactor. Code mới đạt toàn bộ test và cho kết quả giống hệt code gốc trên 500 bộ lịch ngẫu nhiên.
