@@ -2,7 +2,7 @@
 
 - **Module:** [Agent](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m4)
 - **Model:** Gemini 3.5 Flash-Lite
-- **Trạng thái:** Đã xin mở module Agent trên AIM, đang chờ duyệt nên chưa nộp
+- **Trạng thái:** Đã duyệt
 
 ## Ghi chú nộp bài
 Em làm agent gỡ lỗi CI: agent đọc log, sửa code rồi chạy lại test, test đạt mới tính là xong. Agent có giới hạn số lượt, token và thời gian, và mỗi stop reason đều có cách xử lý riêng.
