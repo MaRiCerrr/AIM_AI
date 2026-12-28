@@ -1,0 +1,103 @@
+{
+  "run_id": "d89eae73",
+  "status": "running",
+  "reason": "",
+  "model_calls": 10,
+  "tokens": 9858,
+  "replans": 0,
+  "replan_why": "",
+  "checkpoint": 1,
+  "steps": [
+    {
+      "id": 1,
+      "status": "done",
+      "note": "",
+      "detail": "Tạo file times.py chứa hàm to_minutes đổi chuỗi HH:MM sang tổng số phút.",
+      "done_when": [
+        {
+          "check": "defines",
+          "file": "times.py",
+          "text": "to_minutes"
+        }
+      ],
+      "title": "Tạo times.py",
+      "notified": true
+    },
+    {
+      "id": 2,
+      "status": "doing",
+      "note": "",
+      "detail": "Cập nhật booking.py dùng hàm to_minutes từ times.py.",
+      "done_when": [
+        {
+          "check": "uses",
+          "file": "booking.py",
+          "text": "to_minutes"
+        },
+        {
+          "check": "not_contains",
+          "file": "booking.py",
+          "text": "split("
+        }
+      ],
+      "title": "Sửa booking.py"
+    },
+    {
+      "id": 3,
+      "status": "todo",
+      "note": "",
+      "detail": "Cập nhật report.py dùng hàm to_minutes từ times.py.",
+      "done_when": [
+        {
+          "check": "uses",
+          "file": "report.py",
+          "text": "to_minutes"
+        },
+        {
+          "check": "not_contains",
+          "file": "report.py",
+          "text": "split("
+        }
+      ],
+      "title": "Sửa report.py"
+    },
+    {
+      "id": 4,
+      "status": "todo",
+      "note": "",
+      "detail": "Cập nhật reminder.py dùng hàm to_minutes từ times.py.",
+      "done_when": [
+        {
+          "check": "uses",
+          "file": "reminder.py",
+          "text": "to_minutes"
+        },
+        {
+          "check": "not_contains",
+          "file": "reminder.py",
+          "text": "split("
+        }
+      ],
+      "title": "Sửa reminder.py"
+    },
+    {
+      "id": 5,
+      "status": "todo",
+      "note": "",
+      "detail": "Cập nhật schedule.py dùng hàm to_minutes từ times.py.",
+      "done_when": [
+        {
+          "check": "uses",
+          "file": "schedule.py",
+          "text": "to_minutes"
+        },
+        {
+          "check": "not_contains",
+          "file": "schedule.py",
+          "text": "split("
+        }
+      ],
+      "title": "Sửa schedule.py"
+    }
+  ]
+}
