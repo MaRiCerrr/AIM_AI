@@ -1,0 +1,32 @@
+FF.F..
+======================================================================
+FAIL: test_dat_dung_bon_tieng (test_booking.BookingTest.test_dat_dung_bon_tieng)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_booking.py", line 23, in test_dat_dung_bon_tieng
+    self.assertTrue(can_book([], {"room": "Sao Mai", "start": "08:30", "end": "12:30"}))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_hop_noi_tiep_thi_dat_duoc (test_booking.BookingTest.test_hop_noi_tiep_thi_dat_duoc)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_booking.py", line 14, in test_hop_noi_tiep_thi_dat_duoc
+    self.assertTrue(can_book(BOOKED, {"room": "Sao Mai", "start": "10:00", "end": "11:00"}))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_thoi_luong_qua_gio (test_booking.BookingTest.test_thoi_luong_qua_gio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "test_booking.py", line 20, in test_thoi_luong_qua_gio
+    self.assertEqual(duration("09:50", "10:10"), 20)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 60 != 20
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=3)
