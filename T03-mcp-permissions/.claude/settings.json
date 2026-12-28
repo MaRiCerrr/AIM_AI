@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__bookroom-issues__search_issues",
+      "mcp__bookroom-issues__get_issue_status"
+    ],
+    "ask": [
+      "mcp__bookroom-issues__add_comment"
+    ],
+    "deny": [
+      "mcp__bookroom-issues__delete_issue",
+      "Bash",
+      "PowerShell",
+      "Edit",
+      "Write"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  }
+}

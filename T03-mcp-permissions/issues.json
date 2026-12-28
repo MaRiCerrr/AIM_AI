@@ -1,0 +1,22 @@
+[
+  {"key": "BR-201", "title": "Đặt phòng họp", "status": "done", "assignee": "Lan", "updated_at": "2026-12-18", "blocked_by": null},
+  {"key": "BR-202", "title": "Hủy booking", "status": "in_progress", "assignee": "Minh", "updated_at": "2026-12-24", "blocked_by": null},
+  {"key": "BR-203", "title": "Nhắc lịch họp qua email", "status": "blocked", "assignee": "Hoa", "updated_at": "2026-12-23", "blocked_by": "BR-202"},
+  {"key": "BR-204", "title": "Lọc phòng theo sức chứa", "status": "todo", "assignee": null, "updated_at": "2026-12-15", "blocked_by": null},
+  {"key": "BR-205", "title": "Xem lịch phòng theo tuần", "status": "done", "assignee": "Lan", "updated_at": "2026-12-10", "blocked_by": null},
+  {"key": "BR-206", "title": "Đăng nhập bằng email công ty", "status": "done", "assignee": "Quân", "updated_at": "2026-12-08", "blocked_by": null},
+  {"key": "BR-207", "title": "Sửa lỗi hiển thị sai múi giờ", "status": "done", "assignee": "Hoa", "updated_at": "2026-12-19", "blocked_by": null},
+  {"key": "BR-208", "title": "Đặt phòng lặp lại hằng tuần", "status": "in_progress", "assignee": "Lan", "updated_at": "2026-12-24", "blocked_by": null},
+  {"key": "BR-209", "title": "Gửi email xác nhận đặt phòng", "status": "in_progress", "assignee": "Quân", "updated_at": "2026-12-23", "blocked_by": null},
+  {"key": "BR-210", "title": "Trang quản lý phòng cho admin", "status": "in_progress", "assignee": "Minh", "updated_at": "2026-12-21", "blocked_by": null},
+  {"key": "BR-211", "title": "Đồng bộ với Google Calendar", "status": "blocked", "assignee": "Quân", "updated_at": "2026-12-22", "blocked_by": "BR-208"},
+  {"key": "BR-212", "title": "Gợi ý phòng trống gần nhất", "status": "blocked", "assignee": "Lan", "updated_at": "2026-12-20", "blocked_by": "BR-204"},
+  {"key": "BR-213", "title": "Xuất báo cáo sử dụng phòng", "status": "todo", "assignee": null, "updated_at": "2026-12-14", "blocked_by": null},
+  {"key": "BR-214", "title": "Thêm ảnh cho từng phòng", "status": "todo", "assignee": null, "updated_at": "2026-12-14", "blocked_by": null},
+  {"key": "BR-215", "title": "Đổi giao diện sang nền tối", "status": "todo", "assignee": "Hoa", "updated_at": "2026-12-16", "blocked_by": null},
+  {"key": "BR-216", "title": "Check-in phòng bằng mã QR", "status": "todo", "assignee": null, "updated_at": "2026-12-17", "blocked_by": null},
+  {"key": "BR-217", "title": "Đánh giá phòng sau khi họp", "status": "todo", "assignee": null, "updated_at": "2026-12-17", "blocked_by": null},
+  {"key": "BR-218", "title": "Báo hỏng thiết bị trong phòng", "status": "todo", "assignee": "Minh", "updated_at": "2026-12-18", "blocked_by": null},
+  {"key": "BR-219", "title": "Ghi lịch sử thay đổi đặt phòng", "status": "in_progress", "assignee": "Hoa", "updated_at": "2026-12-24", "blocked_by": null},
+  {"key": "BR-198", "merged_into": "BR-204"}
+]
