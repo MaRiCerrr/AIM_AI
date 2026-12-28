@@ -2,7 +2,7 @@
 
 - **Module:** [Agent](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m4)
 - **Model:** Gemini 3.5 Flash-Lite
-- **Trạng thái:** Chưa nộp. Đã request module Agent trên AIM, đang chờ duyệt
+- **Trạng thái:** Đã xin mở module Agent trên AIM, đang chờ duyệt nên chưa nộp
 
 ## Đề bài
 Vòng lặp quan sát, gọi tool, đánh giá và dừng. Bài mẫu: gỡ lỗi CI. Cần nộp code vòng lặp agent, kèm log một lần dừng đúng giới hạn. Chi tiết ở [DE-BAI.md](DE-BAI.md).
@@ -38,6 +38,8 @@ Dừng ở đâu cũng trả về trạng thái, lý do, file đã sửa và k�
 | Mỗi lượt chỉ được viết 8 token | `escalated` | Câu trả lời bị cắt, đã nới gấp đôi một lần vẫn bị | 2 | 1.706 | 69,2 |
 
 Ở lần đầu, agent tìm ra và sửa đúng cả 2 lỗi: đổi giờ sang phút nhân với 100 thay vì 60, và coi hai cuộc họp nối tiếp nhau là trùng giờ.
+
+Lần cuối mất 69,2 giây vì chạm mức 15 lượt gọi mỗi phút của gói Gemini miễn phí. Agent tự chờ rồi gọi lại, log có ghi.
 
 ## Giới hạn
 
