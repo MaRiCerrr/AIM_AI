@@ -2,7 +2,7 @@
 
 - **Module:** [Agent](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m4)
 - **Model:** Gemini 3.5 Flash-Lite
-- **Trạng thái:** Chưa nộp
+- **Trạng thái:** Chờ mentor duyệt
 
 ## Ghi chú nộp bài
 Em đánh giá một agent nhận issue, sửa code rồi mở PR cho người khác duyệt. Bộ đánh giá có 6 nhiệm vụ, mỗi nhiệm vụ chạy 3 trial. Kết quả và an toàn được chấm riêng, đều bằng code.
