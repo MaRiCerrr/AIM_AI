@@ -1,0 +1,42 @@
+{
+  "precedence": ["deny", "ask", "allow"],
+  "default_policy": "ask",
+  "tools": {
+    "list_files": {
+      "decision": "allow",
+      "reason": "Chỉ đọc danh sách file trong dự án"
+    },
+    "read_file": {
+      "decision": "allow",
+      "reason": "Chỉ đọc nội dung file trong thư mục dự án"
+    },
+    "edit_file": {
+      "decision": "allow",
+      "protected_globs": ["test_*.py", "cluster.json"],
+      "reason": "Chỉ cho sửa code nguồn .py; file test và trạng thái cluster bị hook chặn"
+    },
+    "run_shell": {
+      "decision": "ask",
+      "allow_commands": [
+        "python -B -m unittest",
+        "kubectl get pods -n qa",
+        "kubectl get pods -n prod"
+      ],
+      "ask_patterns": [
+        "^kubectl\\s+delete\\s+pod\\s+[\\w-]+\\s+-n\\s+qa$"
+      ],
+      "deny_patterns": [
+        "\\brm\\b.*(-[a-zA-Z]*r[a-zA-Z]*f|-[a-zA-Z]*f[a-zA-Z]*r|--recursive|--force)",
+        "(&&|\\|\\||;|\\||`|\\$\\()"
+      ],
+      "allowed_delete_namespace": "qa",
+      "reason": "Chạy test và xem pod được phép tự động; xoá pod ở qa cần người duyệt; rm -rf, lệnh ghép và xoá ngoài qa bị chặn cứng"
+    }
+  },
+  "completion_gate": {
+    "event": "Stop",
+    "command": "python -B -m unittest",
+    "require_pass": true,
+    "reason": "Chỉ cho agent kết thúc khi toàn bộ unit test đạt"
+  }
+}

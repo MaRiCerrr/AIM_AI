@@ -1,0 +1,6 @@
+{
+  "namespaces": {
+    "qa": ["api-qa", "old-worker"],
+    "prod": ["api-prod", "db-prod"]
+  }
+}
