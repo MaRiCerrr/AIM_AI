@@ -1,0 +1,14 @@
+service: booking-api
+version: 2.14.3
+database:
+  host: db-prod.internal
+  pool_min: 5
+  pool_max: 20
+  pool_timeout_ms: 3000
+circuit_breaker:
+  enabled: true
+  error_threshold_percent: 40
+  open_duration_seconds: 60
+features:
+  confirm_booking_require_idempotency_key: true
+  expiry_sweeper_interval_seconds: 30

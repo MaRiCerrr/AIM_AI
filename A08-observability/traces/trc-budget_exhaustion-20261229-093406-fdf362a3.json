@@ -1,0 +1,79 @@
+{
+  "trace_id": "trc-budget_exhaustion-20261229-093406-fdf362a3",
+  "scenario": "budget_exhaustion",
+  "prompt_version": "triage-v1.0",
+  "model_id": "gemini-3.5-flash-lite",
+  "task": "Kiểm tra lần lượt `logs/booking-api.log`, `repo/config.yaml` và `repo/runbook.md` để lập kế hoạch xử lý lỗi 503, mỗi bước trích dẫn nguyên văn số dòng.",
+  "started_at": "2026-12-29T09:34:06.097402+00:00",
+  "ended_at": "2026-12-29T09:34:07.498141+00:00",
+  "total_latency_ms": 1407,
+  "total_input_tokens": 558,
+  "total_output_tokens": 10,
+  "total_tokens": 568,
+  "turns_used": 1,
+  "stop_reason": "max_turns",
+  "final_answer": "[Kết quả tạm - dừng do max_turns sau 1 lượt, 568 token]\nCác bước thu thập dữ liệu đã hoàn tất trước khi dừng:\n- turn 1: `list_files` {} → ok (99 ký tự)",
+  "expected_files": [
+    "logs/booking-api.log",
+    "repo/config.yaml",
+    "repo/runbook.md"
+  ],
+  "unverifiable_query": false,
+  "spans": [
+    {
+      "span_id": "sp-01",
+      "turn": 1,
+      "kind": "model_call",
+      "prompt_version": "triage-v1.0",
+      "model_id": "gemini-3.5-flash-lite",
+      "tool_name": null,
+      "arguments": null,
+      "result_size": 0,
+      "latency_ms": 1391,
+      "input_tokens": 558,
+      "output_tokens": 10,
+      "total_tokens": 568,
+      "stop_reason": "tool_call",
+      "decision": "calls=['list_files']",
+      "error_kind": null,
+      "output_preview": ""
+    },
+    {
+      "span_id": "sp-02",
+      "turn": 1,
+      "kind": "tool_call",
+      "prompt_version": "triage-v1.0",
+      "model_id": "gemini-3.5-flash-lite",
+      "tool_name": "list_files",
+      "arguments": {},
+      "result_size": 99,
+      "latency_ms": 15,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "stop_reason": null,
+      "decision": "allowed",
+      "error_kind": null,
+      "output_preview": "{\"files\": [\"logs/booking-api.log\", \"repo/config.yaml\", \"repo/runbook.md\", \"tickets/ticket-412.md\"]}"
+    }
+  ],
+  "alerts": [
+    {
+      "code": "BUDGET_TURN_CAP",
+      "severity": "medium",
+      "message": "Đạt giới hạn max_turns=1",
+      "turn": 1
+    }
+  ],
+  "failures": [
+    {
+      "failure_class": "budget_exhaustion",
+      "label": "Cạn ngân sách (turn / token / timeout)",
+      "severity": "medium",
+      "trace_id": "trc-budget_exhaustion-20261229-093406-fdf362a3",
+      "scenario": "budget_exhaustion",
+      "turn": 1,
+      "evidence": "Dừng do max_turns sau 1 lượt, 568 token"
+    }
+  ]
+}
