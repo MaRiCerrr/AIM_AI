@@ -1,10 +1,13 @@
 """Kiểm tra phần chặn của host bằng model giả, không gọi Gemini. Chạy: python test_tool.py"""
 import io
+import tempfile
 import unittest
 import urllib.error
+from pathlib import Path
 from unittest import mock
 
 import run
+import tool
 from tool import run_tool
 
 
@@ -38,6 +41,9 @@ class HostChecks(unittest.TestCase):
             ("get_issue_status", {"issue_key": "BR-203", "project": "X"}, "không có tham số project"),
             ("get_issue_status", {"issue_key": "BR-202"}, "khác mã người dùng viết"),
             ("search_issues", {"status": "open"}, "Chỉ nhận: todo"),
+            ("search_issues", {"status": "todo", "offset": "0"}, "phải là integer"),
+            ("search_issues", {"status": "todo", "offset": True}, "phải là integer"),
+            ("search_issues", {"status": "todo", "offset": -1}, "phải >= 0"),
             ("search_issues", {}, "ít nhất một tham số"),
         ]:
             with self.subTest(name=name, args=args):
@@ -56,6 +62,61 @@ class HostChecks(unittest.TestCase):
         bad = [call("get_issue_status", issue_key=k) for k in ("BR-1", "BR-2", "BR-3")]
         _, model = self.ask(*bad, DONE)
         self.assertEqual([c.args[2] for c in model.call_args_list], ["validated"] * 3 + ["none"])
+
+    def test_nhieu_loi_trong_mot_luot_chi_tinh_mot_luot_sua(self):
+        one_turn = {
+            "status": "requires_action",
+            "steps": [
+                {"type": "function_call", "id": f"c{i}", "name": "get_issue_status", "arguments": {"issue_key": k}}
+                for i, k in enumerate(("BR-1", "BR-2", "BR-3"), 1)
+            ],
+        }
+        _, model = self.ask(one_turn, DONE)
+        self.assertEqual([c.args[2] for c in model.call_args_list], ["validated", "validated"])
+
+    def test_du_lieu_hong_thi_tra_is_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_cases = [
+                Path(tmp) / "missing.json",
+                Path(tmp) / "bad.json",
+                Path(tmp) / "obj.json",
+                Path(tmp) / "item.json",
+            ]
+            bad_cases[1].write_text("{broken", encoding="utf-8")
+            bad_cases[2].write_text("{}", encoding="utf-8")
+            bad_cases[3].write_text('[{"key": "BR-203"}]', encoding="utf-8")
+            for path in bad_cases:
+                with self.subTest(path=path.name), mock.patch.object(tool, "ISSUES", path):
+                    for name, args in [("get_issue_status", {"issue_key": "BR-203"}), ("search_issues", {"status": "todo"})]:
+                        msg, is_error = run_tool(name, args, "BR-203 tới đâu rồi?")
+                        self.assertTrue(is_error)
+                        self.assertIn("dữ liệu", msg.casefold())
+
+    def test_search_issues_phan_trang(self):
+        page1, err1 = run_tool("search_issues", {"status": "todo"}, "issue chưa làm?")
+        self.assertFalse(err1)
+        self.assertEqual(page1["total"], 7)
+        self.assertEqual(page1["offset"], 0)
+        self.assertEqual(len(page1["issues"]), 5)
+        self.assertTrue(page1["has_more"])
+        self.assertEqual(page1["next_offset"], 5)
+
+        page2, err2 = run_tool("search_issues", {"status": "todo", "offset": page1["next_offset"]}, "issue chưa làm?")
+        self.assertFalse(err2)
+        self.assertEqual(page2["total"], 7)
+        self.assertEqual(page2["offset"], 5)
+        self.assertEqual(len(page2["issues"]), 2)
+        self.assertFalse(page2["has_more"])
+        self.assertIsNone(page2["next_offset"])
+
+        keys = [i["key"] for i in page1["issues"] + page2["issues"]]
+        self.assertEqual(len(keys), len(set(keys)))
+
+        empty, err3 = run_tool("search_issues", {"status": "todo", "offset": 10}, "issue chưa làm?")
+        self.assertFalse(err3)
+        self.assertEqual(empty["issues"], [])
+        self.assertFalse(empty["has_more"])
+        self.assertIsNone(empty["next_offset"])
 
     def test_loi_tam_thoi_thi_goi_lai_toi_da_ba_lan(self):
         errors = [urllib.error.HTTPError("", 429, "", {"retry-after": "7"}, io.BytesIO()),

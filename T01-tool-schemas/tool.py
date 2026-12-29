@@ -42,10 +42,13 @@ SEARCH_ISSUES = {
     "description": (
         "Tìm issue trong dự án BookRoom theo tên hoặc trạng thái. "
         "Dùng khi người dùng chưa đưa mã issue, hoặc muốn xem danh sách. Đã có mã thì dùng get_issue_status. "
-        "Cần ít nhất một trong hai tham số. "
-        f"Trả về JSON gồm total (số issue tìm thấy) và issues (tối đa {MAX_FOUND}, mỗi issue có key, title, status). "
+        "Cần ít nhất một trong hai tham số keyword hoặc status. "
+        f"Trả về JSON gồm total (số issue tìm thấy), offset (vị trí bắt đầu), "
+        f"issues (tối đa {MAX_FOUND}, mỗi issue có key, title, status), "
+        "has_more (còn issue chưa xem hay không) và next_offset (số truyền vào offset để xem tiếp, hoặc null nếu đã hết). "
         "total bằng 0 là không có issue nào khớp. "
-        "total lớn hơn số issue trả về thì báo người dùng tổng số và nói danh sách chưa đủ."
+        "Khi has_more là true, gọi lại với offset bằng next_offset nếu người dùng cần xem đủ, "
+        "hoặc báo tổng số và nói danh sách chưa đủ."
     ),
     "parameters": {
         "type": "object",
@@ -59,6 +62,11 @@ SEARCH_ISSUES = {
                 "enum": ["todo", "in_progress", "blocked", "done"],
                 "description": "Trạng thái cần lọc.",
             },
+            "offset": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Vị trí bắt đầu (mặc định 0) để xem tiếp phần còn lại. Lấy từ next_offset của lần gọi trước.",
+            },
         },
         "required": [],
         "additionalProperties": False,
@@ -66,8 +74,37 @@ SEARCH_ISSUES = {
 }
 
 
+class DataError(Exception):
+    """Lỗi đọc hoặc kiểm tra dữ liệu issue."""
+
+
 def load_issues():
-    return json.loads(ISSUES.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(ISSUES.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as e:
+        raise DataError(
+            f"Không đọc được dữ liệu issue ({e.__class__.__name__}). "
+            "Hãy báo người dùng dữ liệu đang lỗi, không tự đoán trạng thái và không gọi lại tool."
+        ) from None
+    if not isinstance(data, list):
+        raise DataError(
+            "Dữ liệu issue bị hỏng (không phải danh sách). "
+            "Hãy báo người dùng dữ liệu đang lỗi, không tự đoán trạng thái và không gọi lại tool."
+        )
+    for item in data:
+        valid_merged = isinstance(item, dict) and isinstance(item.get("key"), str) and isinstance(item.get("merged_into"), str)
+        valid_issue = (
+            isinstance(item, dict)
+            and isinstance(item.get("key"), str)
+            and isinstance(item.get("title"), str)
+            and isinstance(item.get("status"), str)
+        )
+        if not (valid_merged or valid_issue):
+            raise DataError(
+                "Dữ liệu issue bị hỏng (thiếu hoặc sai kiểu trường bắt buộc). "
+                "Hãy báo người dùng dữ liệu đang lỗi, không tự đoán trạng thái và không gọi lại tool."
+            )
+    return data
 
 
 def get_issue_status(issue_key):
@@ -83,13 +120,21 @@ def get_issue_status(issue_key):
     return issue
 
 
-def search_issues(keyword="", status=None):
+def search_issues(keyword="", status=None, offset=0):
     words = keyword.casefold().split()
     if not words and not status:
         raise LookupError("Cần keyword hoặc status. Hãy gọi lại với ít nhất một tham số.")
     found = [{k: i[k] for k in ("key", "title", "status")} for i in load_issues() if "merged_into" not in i
              and all(w in i["title"].casefold() for w in words) and status in (None, i["status"])]
-    return {"total": len(found), "issues": found[:MAX_FOUND]}
+    page = found[offset:offset + MAX_FOUND]
+    next_offset = offset + len(page) if offset + len(page) < len(found) else None
+    return {
+        "total": len(found),
+        "offset": offset,
+        "issues": page,
+        "has_more": next_offset is not None,
+        "next_offset": next_offset,
+    }
 
 
 TOOLS = {"get_issue_status": (GET_ISSUE_STATUS, get_issue_status),
@@ -108,13 +153,20 @@ def check_arguments(schema, args):
         if name not in fields:
             return f"Tool không có tham số {name}. Chỉ nhận: {', '.join(fields)}."
         field = fields[name]
-        if not isinstance(value, str):  # hai tool này chỉ có tham số kiểu string
-            return f"{name} phải là string, đang nhận {json.dumps(value)}. {field['description']}"
-        if "pattern" in field and not re.fullmatch(field["pattern"], value):
-            return (f"{name} \"{value}\" sai định dạng, phải khớp {field['pattern']}. {field['description']} "
-                    "Nếu người dùng viết sai mã thì hỏi lại họ, không tự sửa.")
-        if "enum" in field and value not in field["enum"]:
-            return f"{name} \"{value}\" không hợp lệ. Chỉ nhận: {', '.join(field['enum'])}."
+        expected_type = field.get("type", "string")
+        if expected_type == "integer":
+            if not isinstance(value, int) or isinstance(value, bool):
+                return f"{name} phải là integer, đang nhận {json.dumps(value)}. {field['description']}"
+            if "minimum" in field and value < field["minimum"]:
+                return f"{name} phải >= {field['minimum']}, đang nhận {value}. {field['description']}"
+        else:
+            if not isinstance(value, str):
+                return f"{name} phải là string, đang nhận {json.dumps(value)}. {field['description']}"
+            if "pattern" in field and not re.fullmatch(field["pattern"], value):
+                return (f"{name} \"{value}\" sai định dạng, phải khớp {field['pattern']}. {field['description']} "
+                        "Nếu người dùng viết sai mã thì hỏi lại họ, không tự sửa.")
+            if "enum" in field and value not in field["enum"]:
+                return f"{name} \"{value}\" không hợp lệ. Chỉ nhận: {', '.join(field['enum'])}."
     return None
 
 
@@ -137,5 +189,5 @@ def run_tool(name, args, question, results=""):
                 "hãy hỏi lại người dùng mã đúng rồi mới tra."), True
     try:
         return handler(**args), False
-    except LookupError as e:
+    except (LookupError, DataError) as e:
         return str(e), True

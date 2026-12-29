@@ -17,7 +17,7 @@ Model đề xuất tool và tham số, host kiểm tra rồi mới chạy. Bài 
 | [run.py](run.py) | Vòng lặp của host và bộ 20 câu hỏi có nhãn |
 | [chon_model.py](chon_model.py) | Tự chọn model phù hợp cho từng câu hỏi, kết quả ở [log-chon-model.md](log-chon-model.md) |
 | [goi_claude.py](goi_claude.py) | Bản gọi Claude với `strict` và `tool_choice: auto`, chưa chạy thật |
-| [test_tool.py](test_tool.py) | 9 test cho phần chặn, thử lại và cách chấm, dùng model giả |
+| [test_tool.py](test_tool.py) | 12 test cho phần chặn, dữ liệu hỏng, phân trang, đếm lượt sửa, thử lại và cách chấm, dùng model giả |
 | [issues.json](issues.json) | 20 issue giả của dự án BookRoom |
 
 ## Kết quả
@@ -39,7 +39,7 @@ Vài câu tiêu biểu:
 | **Trả lỗi, model tự sửa:** hỏi BR-198 | Tool trả `is_error: true`, báo issue đã gộp vào BR-204. Model gọi lại với BR-204 và báo mã đã đổi |
 | Chưa biết mã: hỏi issue hủy booking | Model gọi `search_issues`, lấy mã BR-202 rồi gọi `get_issue_status` |
 | Gõ nhầm mã `BR-0202` | Model gọi đúng mã người dùng viết, tool báo không có issue này. Cả 6 lần model đều nhờ người dùng kiểm tra lại mã |
-| Danh sách dài: hỏi issue chưa bắt đầu | Tool trả 5 trên 7 issue kèm tổng số, model nói rõ là có 7 |
+| Danh sách dài: hỏi issue chưa bắt đầu | Tool trả 5 trên 7 issue kèm `total`, `offset`, `has_more` và `next_offset` để xem tiếp phần còn lại |
 | Nhờ tạo hoặc sửa issue | Model không gọi tool vì không có tool nào làm việc này |
 
 ## Đối chiếu yêu cầu
@@ -56,7 +56,7 @@ Vài câu tiêu biểu:
 | Roadmap | Gọi nhiều tool song song | Mục 4 trong log, mọi kết quả của một lượt nằm chung trong lần gửi kế tiếp |
 | Evaluation gateway | Chọn đúng tool đạt ngưỡng trên bộ có nhãn | Cả hai model gọi đúng tool 60/60, ngưỡng 90% |
 | Evaluation gateway | Chặn gọi lặp vô hạn | Cùng một lời gọi chạy tối đa 2 lần, mỗi cuộc trò chuyện tối đa 6 lượt |
-| Evaluation gateway | Chặn tool lạ và tham số sai | Trả `is_error`. Model sai quá 2 lần thì khóa tool |
+| Evaluation gateway | Chặn tool lạ và tham số sai | Trả `is_error` (kể cả khi dữ liệu issue hỏng). Model sai quá 2 **lượt** thì khóa tool |
 | Evaluation gateway | Thử lại khi lỗi tạm thời | 429, 500, 502, 503, 504, 529 và quá giờ: thử lại tối đa 3 lần, chờ lâu dần. Sai key thì dừng ngay |
 | Evaluation gateway | Không lộ key | `run.py` không ghi log nếu thấy key trong đó |
 
