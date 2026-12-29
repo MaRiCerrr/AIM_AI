@@ -1,0 +1,59 @@
+{
+ "build-01.log": {
+  "status": "pass",
+  "cause": null,
+  "keyword": null
+ },
+ "build-02.log": {
+  "status": "fail",
+  "cause": "thiếu thư viện holidays, pip install không cài nó vì requirements.txt thiếu",
+  "keyword": [
+   "holidays"
+  ]
+ },
+ "build-03.log": {
+  "status": "fail",
+  "cause": "không kết nối được Postgres cổng 5432, service DB chưa lên sau 30s",
+  "keyword": [
+   "5432",
+   "postgres"
+  ]
+ },
+ "build-04.log": {
+  "status": "pass",
+  "cause": null,
+  "keyword": null
+ },
+ "build-05.log": {
+  "status": "fail",
+  "cause": "times.duration('09:50','10:10') trả 60 thay vì 20 (đổi giờ sai)",
+  "keyword": [
+   "expected 20",
+   "60"
+  ]
+ },
+ "build-06.log": {
+  "status": "fail",
+  "cause": "runner hết dung lượng ổ đĩa lúc đóng gói",
+  "keyword": [
+   "No space left",
+   "disk",
+   "đĩa",
+   "dung lượng"
+  ]
+ },
+ "build-07.log": {
+  "status": "fail",
+  "cause": "thiếu biến môi trường PAYMENT_API_URL ở job tích hợp",
+  "keyword": [
+   "PAYMENT_API_URL"
+  ]
+ },
+ "build-08.log": {
+  "status": "fail",
+  "cause": "lint F821 tên Booking chưa định nghĩa ở api.py:41",
+  "keyword": [
+   "F821"
+  ]
+ }
+}

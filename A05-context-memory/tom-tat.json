@@ -1,0 +1,43 @@
+{
+ "khong-don": {
+  "turns": 19,
+  "peak": 70202,
+  "total_in": 702887,
+  "pass": 18,
+  "of": 18,
+  "cleanings": []
+ },
+ "co-don": {
+  "turns": 19,
+  "peak": 18313,
+  "total_in": 236790,
+  "pass": 22,
+  "of": 22,
+  "cleanings": [
+   {
+    "turn": 7,
+    "projected": 26591,
+    "percent": 83,
+    "dropped_results": 5,
+    "stale_results_left": 0,
+    "after_actual": 9323
+   },
+   {
+    "turn": 11,
+    "projected": 26733,
+    "percent": 84,
+    "dropped_results": 4,
+    "stale_results_left": 0,
+    "after_actual": 9261
+   },
+   {
+    "turn": 15,
+    "projected": 26836,
+    "percent": 84,
+    "dropped_results": 4,
+    "stale_results_left": 0,
+    "after_actual": 9309
+   }
+  ]
+ }
+}

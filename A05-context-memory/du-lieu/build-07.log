@@ -1,0 +1,263 @@
+2026-12-29T07:00:00Z INFO test tests/booking/test_booking.py::test_case_62 PASSED
+2026-12-29T07:00:01Z INFO collected 14 items from tests/billing
+2026-12-29T07:00:02Z INFO linting billing/models.py
+2026-12-29T07:00:03Z INFO uploading artifact search-84.tar (42 KB)
+2026-12-29T07:00:04Z INFO resolved 46 packages from cache
+2026-12-29T07:00:05Z WARN slow test test_case_87 took 87s
+2026-12-29T07:00:06Z INFO docker layer 8953caf0 pulled in 52s
+2026-12-29T07:00:07Z INFO checking out commit 00665456
+2026-12-29T07:00:08Z INFO collected 2 items from tests/booking
+2026-12-29T07:00:09Z INFO docker layer 543259d4 pulled in 24s
+2026-12-29T07:00:10Z INFO checking out commit db8ba628
+2026-12-29T07:00:11Z INFO linting calendar/handlers.py
+2026-12-29T07:00:12Z INFO env var CI loaded
+2026-12-29T07:00:13Z INFO collected 86 items from tests/search
+2026-12-29T07:00:14Z INFO uploading artifact booking-41.tar (18 KB)
+2026-12-29T07:00:15Z INFO collected 35 items from tests/rooms
+2026-12-29T07:00:16Z INFO linting calendar/handlers.py
+2026-12-29T07:00:17Z INFO resolved 40 packages from cache
+2026-12-29T07:00:18Z WARN retrying download of wheel (75/3)
+2026-12-29T07:00:19Z INFO env var TZ loaded
+2026-12-29T07:00:20Z INFO step 'unit' finished in 50s
+2026-12-29T07:00:21Z WARN retrying download of wheel (8/3)
+2026-12-29T07:00:22Z INFO step 'unit' finished in 43s
+2026-12-29T07:00:23Z INFO linting rooms/models.py
+2026-12-29T07:00:24Z INFO resolved 45 packages from cache
+2026-12-29T07:00:25Z INFO cache hit for layer 261de599
+2026-12-29T07:00:26Z INFO step 'package' finished in 26s
+2026-12-29T07:00:27Z INFO uploading artifact search-22.tar (77 KB)
+2026-12-29T07:00:28Z INFO linting booking/models.py
+2026-12-29T07:00:29Z WARN DeprecationWarning: datetime.utcnow() is deprecated (calendar/clock.py:46)
+2026-12-29T07:00:30Z INFO cache hit for layer 9670b23e
+2026-12-29T07:00:31Z INFO checking out commit eaf1ae0b
+2026-12-29T07:00:32Z INFO linting rooms/models.py
+2026-12-29T07:00:33Z INFO linting search/handlers.py
+2026-12-29T07:00:34Z INFO docker layer e6e63eed pulled in 52s
+2026-12-29T07:00:35Z WARN DeprecationWarning: datetime.utcnow() is deprecated (export/clock.py:88)
+2026-12-29T07:00:36Z INFO collected 17 items from tests/rooms
+2026-12-29T07:00:37Z INFO resolved 92 packages from cache
+2026-12-29T07:00:38Z INFO test tests/billing/test_billing.py::test_case_70 PASSED
+2026-12-29T07:00:39Z INFO resolved 27 packages from cache
+2026-12-29T07:00:40Z INFO step 'setup' finished in 71s
+2026-12-29T07:00:41Z INFO test tests/calendar/test_calendar.py::test_case_71 PASSED
+2026-12-29T07:00:42Z INFO collected 20 items from tests/booking
+2026-12-29T07:00:43Z INFO linting booking/handlers.py
+2026-12-29T07:00:44Z WARN retrying download of wheel (41/3)
+2026-12-29T07:00:45Z INFO docker layer af8b19c1 pulled in 22s
+2026-12-29T07:00:46Z INFO step 'unit' finished in 69s
+2026-12-29T07:00:47Z INFO collected 38 items from tests/search
+2026-12-29T07:00:48Z INFO linting calendar/models.py
+2026-12-29T07:00:49Z INFO checking out commit 9ee1dc63
+2026-12-29T07:00:50Z INFO uploading artifact export-58.tar (68 KB)
+2026-12-29T07:00:51Z INFO collected 78 items from tests/export
+2026-12-29T07:00:52Z INFO resolved 27 packages from cache
+2026-12-29T07:00:53Z INFO collected 36 items from tests/notify
+2026-12-29T07:00:54Z INFO linting calendar/models.py
+2026-12-29T07:00:55Z INFO collected 13 items from tests/search
+2026-12-29T07:00:56Z INFO checking out commit 855216c1
+2026-12-29T07:00:57Z INFO collected 13 items from tests/calendar
+2026-12-29T07:00:58Z INFO checking out commit f0010c02
+2026-12-29T07:00:59Z INFO test tests/search/test_search.py::test_case_39 PASSED
+2026-12-29T07:01:00Z INFO resolved 28 packages from cache
+2026-12-29T07:01:01Z INFO collected 8 items from tests/billing
+2026-12-29T07:01:02Z INFO resolved 11 packages from cache
+2026-12-29T07:01:03Z INFO checking out commit 2e27547e
+2026-12-29T07:01:04Z INFO test tests/notify/test_notify.py::test_case_26 PASSED
+2026-12-29T07:01:05Z INFO linting search/models.py
+2026-12-29T07:01:06Z INFO checking out commit c399352f
+2026-12-29T07:01:07Z INFO step 'unit' finished in 47s
+2026-12-29T07:01:08Z INFO linting search/handlers.py
+2026-12-29T07:01:09Z INFO test tests/rooms/test_rooms.py::test_case_60 PASSED
+2026-12-29T07:01:10Z INFO resolved 7 packages from cache
+2026-12-29T07:01:11Z INFO step 'unit' finished in 21s
+2026-12-29T07:01:12Z INFO linting search/models.py
+2026-12-29T07:01:13Z INFO test tests/search/test_search.py::test_case_11 PASSED
+2026-12-29T07:01:14Z INFO linting auth/handlers.py
+2026-12-29T07:01:15Z INFO step 'setup' finished in 52s
+2026-12-29T07:01:16Z INFO uploading artifact search-99.tar (81 KB)
+2026-12-29T07:01:17Z INFO collected 14 items from tests/auth
+2026-12-29T07:01:18Z INFO uploading artifact auth-84.tar (46 KB)
+2026-12-29T07:01:19Z INFO env var CI loaded
+2026-12-29T07:01:20Z WARN slow test test_case_48 took 12s
+2026-12-29T07:01:21Z INFO step 'setup' finished in 10s
+2026-12-29T07:01:22Z INFO uploading artifact rooms-44.tar (79 KB)
+2026-12-29T07:01:23Z WARN DeprecationWarning: datetime.utcnow() is deprecated (calendar/clock.py:12)
+2026-12-29T07:01:24Z INFO linting notify/models.py
+2026-12-29T07:01:25Z INFO linting booking/models.py
+2026-12-29T07:01:26Z INFO linting auth/handlers.py
+2026-12-29T07:01:27Z INFO cache hit for layer 8d1305ba
+2026-12-29T07:01:28Z INFO docker layer 2744aea3 pulled in 9s
+2026-12-29T07:01:29Z INFO uploading artifact rooms-59.tar (69 KB)
+2026-12-29T07:01:30Z INFO resolved 71 packages from cache
+2026-12-29T07:01:31Z INFO checking out commit d71a0f62
+2026-12-29T07:01:32Z INFO linting notify/handlers.py
+2026-12-29T07:01:33Z INFO docker layer 0e181adf pulled in 46s
+2026-12-29T07:01:34Z INFO collected 52 items from tests/billing
+2026-12-29T07:01:35Z INFO resolved 77 packages from cache
+2026-12-29T07:01:36Z INFO cache hit for layer 68250e3f
+2026-12-29T07:01:37Z INFO linting export/models.py
+2026-12-29T07:01:38Z INFO resolved 67 packages from cache
+2026-12-29T07:01:39Z INFO step 'integration' finished in 76s
+2026-12-29T07:01:40Z INFO resolved 82 packages from cache
+2026-12-29T07:01:41Z INFO uploading artifact booking-90.tar (22 KB)
+2026-12-29T07:01:42Z WARN pip: new release available
+2026-12-29T07:01:43Z INFO env var TZ loaded
+2026-12-29T07:01:44Z INFO resolved 75 packages from cache
+2026-12-29T07:01:45Z WARN retrying download of wheel (76/3)
+2026-12-29T07:01:46Z INFO docker layer befd5f49 pulled in 24s
+2026-12-29T07:01:47Z INFO test tests/auth/test_auth.py::test_case_86 PASSED
+2026-12-29T07:01:48Z INFO docker layer 4f9d6256 pulled in 88s
+2026-12-29T07:01:49Z INFO uploading artifact notify-48.tar (87 KB)
+2026-12-29T07:01:50Z INFO env var PYTHONHASHSEED loaded
+2026-12-29T07:01:51Z INFO step 'setup' finished in 90s
+2026-12-29T07:01:52Z INFO linting notify/models.py
+2026-12-29T07:01:53Z INFO step 'package' finished in 90s
+2026-12-29T07:01:54Z INFO test tests/billing/test_billing.py::test_case_42 PASSED
+2026-12-29T07:01:55Z INFO env var TZ loaded
+2026-12-29T07:01:56Z INFO uploading artifact rooms-50.tar (83 KB)
+2026-12-29T07:01:57Z INFO linting billing/handlers.py
+2026-12-29T07:01:58Z INFO docker layer e4aaa991 pulled in 5s
+2026-12-29T07:01:59Z INFO env var PYTHONHASHSEED loaded
+2026-12-29T07:02:00Z INFO cache hit for layer e0e247ec
+2026-12-29T07:02:01Z INFO docker layer 0a4cc1de pulled in 4s
+2026-12-29T07:02:02Z INFO checking out commit 29ee5495
+2026-12-29T07:02:03Z INFO linting rooms/handlers.py
+2026-12-29T07:02:04Z INFO collected 99 items from tests/notify
+2026-12-29T07:02:05Z WARN DeprecationWarning: datetime.utcnow() is deprecated (billing/clock.py:14)
+2026-12-29T07:02:06Z INFO linting booking/models.py
+2026-12-29T07:02:07Z WARN slow test test_case_20 took 15s
+2026-12-29T07:02:08Z WARN slow test test_case_65 took 18s
+2026-12-29T07:02:09Z INFO checking out commit b2fc5f34
+2026-12-29T07:02:10Z INFO env var CI loaded
+2026-12-29T07:02:11Z WARN slow test test_case_65 took 8s
+2026-12-29T07:02:12Z INFO cache hit for layer 88433e49
+2026-12-29T07:02:13Z INFO linting rooms/models.py
+2026-12-29T07:02:14Z INFO collected 76 items from tests/export
+2026-12-29T07:02:15Z INFO uploading artifact search-71.tar (3 KB)
+2026-12-29T07:02:16Z INFO env var PYTHONHASHSEED loaded
+2026-12-29T07:02:17Z INFO env var PYTHONHASHSEED loaded
+2026-12-29T07:02:18Z INFO cache hit for layer 721bd514
+2026-12-29T07:02:19Z INFO test tests/search/test_search.py::test_case_42 PASSED
+2026-12-29T07:02:20Z INFO cache hit for layer 6c1a9ec5
+2026-12-29T07:02:21Z INFO resolved 59 packages from cache
+2026-12-29T07:02:22Z INFO test tests/export/test_export.py::test_case_13 PASSED
+2026-12-29T07:02:23Z INFO resolved 3 packages from cache
+2026-12-29T07:02:24Z INFO test tests/calendar/test_calendar.py::test_case_6 PASSED
+2026-12-29T07:02:25Z INFO cache hit for layer d36d45d2
+2026-12-29T07:02:26Z INFO cache hit for layer be7b8fd0
+2026-12-29T07:02:27Z INFO collected 96 items from tests/search
+2026-12-29T07:02:28Z INFO uploading artifact calendar-75.tar (37 KB)
+2026-12-29T07:02:29Z INFO cache hit for layer 09122b2b
+2026-12-29T07:02:30Z INFO step 'integration' finished in 43s
+2026-12-29T07:02:31Z INFO linting notify/handlers.py
+2026-12-29T07:02:32Z INFO collected 27 items from tests/booking
+2026-12-29T07:02:33Z INFO cache hit for layer ef1f6628
+2026-12-29T07:59:00Z ERROR billing/config.py:12 KeyError: 'PAYMENT_API_URL'
+2026-12-29T07:59:01Z FAILED tests/billing/test_charge.py::test_charge_ok - missing env var PAYMENT_API_URL
+2026-12-29T07:02:34Z INFO docker layer b27fd4c2 pulled in 83s
+2026-12-29T07:02:35Z INFO uploading artifact search-89.tar (6 KB)
+2026-12-29T07:02:36Z INFO cache hit for layer 94ea0777
+2026-12-29T07:02:37Z INFO env var LANG loaded
+2026-12-29T07:02:38Z WARN DeprecationWarning: datetime.utcnow() is deprecated (notify/clock.py:57)
+2026-12-29T07:02:39Z INFO test tests/export/test_export.py::test_case_14 PASSED
+2026-12-29T07:02:40Z INFO resolved 42 packages from cache
+2026-12-29T07:02:41Z INFO checking out commit 29ba44d4
+2026-12-29T07:02:42Z INFO cache hit for layer 54cf99c9
+2026-12-29T07:02:43Z WARN pip: new release available
+2026-12-29T07:02:44Z INFO checking out commit 692346d3
+2026-12-29T07:02:45Z INFO uploading artifact booking-15.tar (60 KB)
+2026-12-29T07:02:46Z INFO cache hit for layer c74f0017
+2026-12-29T07:02:47Z INFO linting booking/models.py
+2026-12-29T07:02:48Z WARN retrying download of wheel (39/3)
+2026-12-29T07:02:49Z INFO cache hit for layer f5853c18
+2026-12-29T07:02:50Z INFO linting auth/models.py
+2026-12-29T07:02:51Z INFO cache hit for layer 94901e74
+2026-12-29T07:02:52Z INFO docker layer 2a11a488 pulled in 49s
+2026-12-29T07:02:53Z INFO linting notify/models.py
+2026-12-29T07:02:54Z WARN pip: new release available
+2026-12-29T07:02:55Z INFO linting export/models.py
+2026-12-29T07:02:56Z INFO uploading artifact search-38.tar (8 KB)
+2026-12-29T07:02:57Z INFO step 'unit' finished in 50s
+2026-12-29T07:02:58Z INFO linting notify/models.py
+2026-12-29T07:02:59Z INFO resolved 40 packages from cache
+2026-12-29T07:03:00Z INFO linting booking/handlers.py
+2026-12-29T07:03:01Z INFO linting notify/models.py
+2026-12-29T07:03:02Z WARN slow test test_case_40 took 83s
+2026-12-29T07:03:03Z INFO linting rooms/handlers.py
+2026-12-29T07:03:04Z INFO env var CI loaded
+2026-12-29T07:03:05Z INFO step 'integration' finished in 17s
+2026-12-29T07:03:06Z INFO cache hit for layer 265d9d7f
+2026-12-29T07:03:07Z INFO env var CI loaded
+2026-12-29T07:03:08Z INFO test tests/rooms/test_rooms.py::test_case_22 PASSED
+2026-12-29T07:03:09Z INFO resolved 81 packages from cache
+2026-12-29T07:03:10Z INFO resolved 23 packages from cache
+2026-12-29T07:03:11Z INFO checking out commit aae56b4c
+2026-12-29T07:03:12Z WARN slow test test_case_38 took 90s
+2026-12-29T07:03:13Z INFO linting rooms/models.py
+2026-12-29T07:03:14Z INFO collected 54 items from tests/rooms
+2026-12-29T07:03:15Z INFO cache hit for layer 630206cb
+2026-12-29T07:03:16Z INFO env var TZ loaded
+2026-12-29T07:03:17Z INFO test tests/rooms/test_rooms.py::test_case_16 PASSED
+2026-12-29T07:03:18Z INFO linting search/handlers.py
+2026-12-29T07:03:19Z INFO cache hit for layer 7f447b10
+2026-12-29T07:03:20Z INFO collected 3 items from tests/export
+2026-12-29T07:03:21Z INFO test tests/search/test_search.py::test_case_79 PASSED
+2026-12-29T07:03:22Z WARN pip: new release available
+2026-12-29T07:03:23Z INFO cache hit for layer c54159ee
+2026-12-29T07:03:24Z WARN retrying download of wheel (22/3)
+2026-12-29T07:03:25Z INFO step 'lint' finished in 8s
+2026-12-29T07:03:26Z INFO docker layer 8f6b108e pulled in 65s
+2026-12-29T07:03:27Z INFO step 'unit' finished in 60s
+2026-12-29T07:03:28Z INFO collected 72 items from tests/search
+2026-12-29T07:03:29Z INFO docker layer c69af858 pulled in 27s
+2026-12-29T07:03:30Z INFO linting billing/models.py
+2026-12-29T07:03:31Z INFO test tests/export/test_export.py::test_case_96 PASSED
+2026-12-29T07:03:32Z INFO cache hit for layer 8307d55c
+2026-12-29T07:03:33Z INFO env var CI loaded
+2026-12-29T07:03:34Z INFO collected 22 items from tests/billing
+2026-12-29T07:03:35Z INFO env var TZ loaded
+2026-12-29T07:03:36Z INFO linting rooms/models.py
+2026-12-29T07:03:37Z INFO env var TZ loaded
+2026-12-29T07:03:38Z INFO docker layer 7a9e54f3 pulled in 60s
+2026-12-29T07:03:39Z INFO cache hit for layer 038b8cb3
+2026-12-29T07:03:40Z INFO test tests/calendar/test_calendar.py::test_case_11 PASSED
+2026-12-29T07:03:41Z INFO docker layer fd17163f pulled in 52s
+2026-12-29T07:03:42Z WARN DeprecationWarning: datetime.utcnow() is deprecated (rooms/clock.py:23)
+2026-12-29T07:03:43Z INFO cache hit for layer 28c672cc
+2026-12-29T07:03:44Z INFO linting export/handlers.py
+2026-12-29T07:03:45Z INFO linting billing/models.py
+2026-12-29T07:03:46Z INFO env var TZ loaded
+2026-12-29T07:03:47Z INFO checking out commit dc301b2c
+2026-12-29T07:03:48Z INFO checking out commit 6263c022
+2026-12-29T07:03:49Z WARN DeprecationWarning: datetime.utcnow() is deprecated (notify/clock.py:75)
+2026-12-29T07:03:50Z INFO collected 67 items from tests/rooms
+2026-12-29T07:03:51Z INFO collected 68 items from tests/export
+2026-12-29T07:03:52Z INFO uploading artifact export-95.tar (61 KB)
+2026-12-29T07:03:53Z INFO linting notify/handlers.py
+2026-12-29T07:03:54Z INFO test tests/booking/test_booking.py::test_case_99 PASSED
+2026-12-29T07:03:55Z INFO step 'setup' finished in 87s
+2026-12-29T07:03:56Z INFO linting billing/models.py
+2026-12-29T07:03:57Z INFO uploading artifact export-21.tar (48 KB)
+2026-12-29T07:03:58Z INFO linting export/models.py
+2026-12-29T07:03:59Z INFO linting booking/models.py
+2026-12-29T07:04:00Z INFO test tests/notify/test_notify.py::test_case_91 PASSED
+2026-12-29T07:04:01Z INFO env var LANG loaded
+2026-12-29T07:04:02Z INFO cache hit for layer 847176c0
+2026-12-29T07:04:03Z INFO cache hit for layer a30614c9
+2026-12-29T07:04:04Z INFO docker layer 98393547 pulled in 75s
+2026-12-29T07:04:05Z INFO collected 51 items from tests/rooms
+2026-12-29T07:04:06Z WARN retrying download of wheel (18/3)
+2026-12-29T07:04:07Z INFO cache hit for layer 128741bb
+2026-12-29T07:04:08Z INFO step 'unit' finished in 83s
+2026-12-29T07:04:09Z INFO collected 84 items from tests/export
+2026-12-29T07:04:10Z INFO env var LANG loaded
+2026-12-29T07:04:11Z INFO checking out commit 75a71baa
+2026-12-29T07:04:12Z INFO uploading artifact notify-35.tar (81 KB)
+2026-12-29T07:04:13Z WARN DeprecationWarning: datetime.utcnow() is deprecated (rooms/clock.py:41)
+2026-12-29T07:04:14Z INFO env var PYTHONHASHSEED loaded
+2026-12-29T07:04:15Z INFO docker layer 31839ee6 pulled in 72s
+2026-12-29T07:04:16Z INFO resolved 92 packages from cache
+2026-12-29T07:04:17Z INFO uploading artifact booking-83.tar (34 KB)
+2026-12-29T07:04:18Z INFO docker layer eec818c6 pulled in 71s
+2026-12-29T07:04:19Z INFO linting booking/models.py
+2026-12-29T07:59:59Z INFO job finished: FAILURE

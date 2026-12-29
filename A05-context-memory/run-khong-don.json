@@ -1,0 +1,224 @@
+{
+ "mode": "khong-don",
+ "turns": [
+  {
+   "turn": 1,
+   "input": 444,
+   "output": 10,
+   "cached": 0,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "list_files()"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 2,
+   "input": 522,
+   "output": 21,
+   "cached": 0,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-01.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 3,
+   "input": 8998,
+   "output": 26,
+   "cached": 0,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-01.log | pass | Thành công)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 4,
+   "input": 9049,
+   "output": 21,
+   "cached": 6956,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-02.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 5,
+   "input": 17683,
+   "output": 34,
+   "cached": 9083,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-02.log | fail | ModuleNotFoundError: No module named 'holidays')"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 6,
+   "input": 17742,
+   "output": 21,
+   "cached": 15635,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-03.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 7,
+   "input": 26494,
+   "output": 42,
+   "cached": 17768,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-03.log | fail | TimeoutError: could not connect to postgres:5432 after 30s)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 8,
+   "input": 26561,
+   "output": 21,
+   "cached": 24520,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-04.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 9,
+   "input": 35052,
+   "output": 26,
+   "cached": 26582,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-04.log | pass | Thành công)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 10,
+   "input": 35103,
+   "output": 21,
+   "cached": 33000,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-05.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 11,
+   "input": 43752,
+   "output": 34,
+   "cached": 35122,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-05.log | fail | AssertionError: expected 20 got 60)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 12,
+   "input": 43811,
+   "output": 21,
+   "cached": 41699,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-06.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 13,
+   "input": 52484,
+   "output": 46,
+   "cached": 43829,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-06.log | fail | OSError: [Errno 28] No space left on device: '/tmp/build/d)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 14,
+   "input": 52555,
+   "output": 21,
+   "cached": 50431,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-07.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 15,
+   "input": 61200,
+   "output": 34,
+   "cached": 59156,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-07.log | fail | KeyError: 'PAYMENT_API_URL')"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 16,
+   "input": 61259,
+   "output": 21,
+   "cached": 59146,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_file(build-08.log)"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 17,
+   "input": 69959,
+   "output": 33,
+   "cached": 61275,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "write_note(build-08.log | fail | F821 undefined name 'Booking')"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 18,
+   "input": 70017,
+   "output": 10,
+   "cached": 67905,
+   "prefix": "e86b1ce200ed",
+   "calls": [
+    "read_notes()"
+   ],
+   "cleaned": null
+  },
+  {
+   "turn": 19,
+   "input": 70202,
+   "output": 194,
+   "cached": 67964,
+   "prefix": "e86b1ce200ed",
+   "calls": [],
+   "cleaned": null
+  }
+ ],
+ "cleanings": [],
+ "notes": [
+  "build-01.log | pass | Thành công",
+  "build-02.log | fail | ModuleNotFoundError: No module named 'holidays'",
+  "build-03.log | fail | TimeoutError: could not connect to postgres:5432 after 30s",
+  "build-04.log | pass | Thành công",
+  "build-05.log | fail | AssertionError: expected 20 got 60",
+  "build-06.log | fail | OSError: [Errno 28] No space left on device: '/tmp/build/dist'",
+  "build-07.log | fail | KeyError: 'PAYMENT_API_URL'",
+  "build-08.log | fail | F821 undefined name 'Booking'"
+ ],
+ "final": "| Log | Trạng thái | Nguyên nhân |\n|---|---|---|\n| build-01.log | pass | Thành công |\n| build-02.log | fail | ModuleNotFoundError: No module named 'holidays' |\n| build-03.log | fail | TimeoutError: could not connect to postgres:5432 after 30s |\n| build-04.log | pass | Thành công |\n| build-05.log | fail | AssertionError: expected 20 got 60 |\n| build-06.log | fail | OSError: [Errno 28] No space left on device: '/tmp/build/dist' |\n| build-07.log | fail | KeyError: 'PAYMENT_API_URL' |\n| build-08.log | fail | F821 undefined name 'Booking' |"
+}
