@@ -1,0 +1,11 @@
+service: bookroom
+deploy_version: "2.4.1"
+database:
+  db_pool_max: 20
+  acquire_timeout_ms: 5000
+workers:
+  expiry_sweeper_enabled: true
+  expiry_sweeper_interval_seconds: 10
+  expiry_sweeper_uses_shared_pool: true
+  confirm_booking_retry_max: 3
+  confirm_booking_require_idempotency_key: false

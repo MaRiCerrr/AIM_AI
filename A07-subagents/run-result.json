@@ -1,0 +1,323 @@
+{
+  "status": "done",
+  "turns": 4,
+  "main_input_tokens": 7177,
+  "main_output_tokens": 917,
+  "delegations": [
+    {
+      "mode": "parallel",
+      "wall_ms": 11921,
+      "results": [
+        {
+          "subagent": "log-investigator",
+          "depth": 1,
+          "brief": "Điều tra lỗi 503 trong logs/api-gateway.log",
+          "allowed_tools": [
+            "search_log",
+            "read_log_range"
+          ],
+          "context_isolated": true,
+          "turns": 3,
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "search_log",
+              "arguments": {
+                "file": "api-gateway.log",
+                "max_hits": 40,
+                "pattern": "503|ERROR|WARN"
+              },
+              "is_error": false,
+              "result_chars": 834
+            },
+            {
+              "turn": 2,
+              "tool": "read_log_range",
+              "arguments": {
+                "end_line": 640,
+                "file": "api-gateway.log",
+                "start_line": 615
+              },
+              "is_error": false,
+              "result_chars": 2732
+            }
+          ],
+          "duration_ms": 11905,
+          "input_tokens": 4736,
+          "output_tokens": 426,
+          "summary": {
+            "log_file": "api-gateway.log",
+            "severity": "high",
+            "error_signature": "status=503 reason=db_pool_exhausted pool=20/20",
+            "first_seen": "2026-12-29T08:31:24.369Z",
+            "root_cause": "Lỗi 503 xảy ra do cạn kiệt kết nối cơ sở dữ liệu (db_pool_exhausted) khi background job expiry-sweeper chiếm giữ các connection quá lâu (held_ms cao).",
+            "evidence": [
+              {
+                "line": 625,
+                "excerpt": "2026-12-29T08:31:15.015Z WARN  db-pool active=20/20 waiting=11 job=expiry-sweeper held_ms=9400"
+              },
+              {
+                "line": 628,
+                "excerpt": "2026-12-29T08:31:24.369Z ERROR req=req-10628 route=POST /api/bookings status=503 reason=db_pool_exhausted wait_ms=5002 pool=20/20"
+              }
+            ],
+            "confidence": "high",
+            "recommended_check": "Kiểm tra cấu hình kích thước connection pool (db-pool) hoặc tối ưu hóa truy vấn của background job expiry-sweeper."
+          },
+          "raw_output": "{\n  \"log_file\": \"api-gateway.log\",\n  \"severity\": \"high\",\n  \"error_signature\": \"status=503 reason=db_pool_exhausted pool=20/20\",\n  \"first_seen\": \"2026-12-29T08:31:24.369Z\",\n  \"root_cause\": \"Lỗi 503 xảy ra do cạn kiệt kết nối cơ sở dữ liệu (db_pool_exhausted) khi background job expiry-sweeper chiếm giữ các connection quá lâu (held_ms cao).\",\n  \"evidence\": [\n    {\"line\": 625, \"excerpt\": \"2026-12-29T08:31:15.015Z WARN  db-pool active=20/20 waiting=11 job=expiry-sweeper held_ms=9400\"},\n    {\"line\": 628, \"excerpt\": \"2026-12-29T08:31:24.369Z ERROR req=req-10628 route=POST /api/bookings status=503 reason=db_pool_exhausted wait_ms=5002 pool=20/20\"}\n  ],\n  \"confidence\": \"high\",\n  \"recommended_check\": \"Kiểm tra cấu hình kích thước connection pool (db-pool) hoặc tối ưu hóa truy vấn của background job expiry-sweeper.\"\n}",
+          "schema_ok": true,
+          "schema_errors": [],
+          "evidence_ok": true,
+          "evidence_checks": [
+            {
+              "scope": "logs",
+              "file": "api-gateway.log",
+              "line": 625,
+              "excerpt": "2026-12-29T08:31:15.015Z WARN  db-pool active=20/20 waiting=11 job=expiry-sweeper held_ms=9400",
+              "ok": true,
+              "actual_line": "logs/api-gateway.log:625: 2026-12-29T08:31:15.015Z WARN  db-pool active=20/20 waiting=11 job=expiry-sweeper held_ms=9400",
+              "reason": "khớp nguyên văn"
+            },
+            {
+              "scope": "logs",
+              "file": "api-gateway.log",
+              "line": 628,
+              "excerpt": "2026-12-29T08:31:24.369Z ERROR req=req-10628 route=POST /api/bookings status=503 reason=db_pool_exhausted wait_ms=5002 pool=20/20",
+              "ok": true,
+              "actual_line": "logs/api-gateway.log:628: 2026-12-29T08:31:24.369Z ERROR req=req-10628 route=POST /api/bookings status=503 reason=db_pool_exhausted wait_ms=5002 pool=20/20",
+              "reason": "khớp nguyên văn"
+            }
+          ],
+          "raw_tool_chars": 3566,
+          "summary_chars": 788,
+          "task_id": "inv_api",
+          "depends_on": []
+        },
+        {
+          "subagent": "log-investigator",
+          "depth": 1,
+          "brief": "Điều tra lỗi job dead-letter trong logs/booking-worker.log",
+          "allowed_tools": [
+            "search_log",
+            "read_log_range"
+          ],
+          "context_isolated": true,
+          "turns": 3,
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "search_log",
+              "arguments": {
+                "file": "booking-worker.log",
+                "max_hits": 30,
+                "pattern": "ERROR|WARN|dead-letter|FAIL|Exception"
+              },
+              "is_error": false,
+              "result_chars": 791
+            },
+            {
+              "turn": 2,
+              "tool": "read_log_range",
+              "arguments": {
+                "end_line": 760,
+                "file": "booking-worker.log",
+                "start_line": 735
+              },
+              "is_error": false,
+              "result_chars": 3000
+            }
+          ],
+          "duration_ms": 11375,
+          "input_tokens": 4624,
+          "output_tokens": 550,
+          "summary": {
+            "log_file": "booking-worker.log",
+            "severity": "high",
+            "error_signature": "duplicate_booking_on_retry_without_idempotency_key",
+            "first_seen": "2026-12-29T08:37:06.159Z",
+            "root_cause": "Booking BK-8841 gặp lỗi timeout DB ở lần thử đầu tiên và tiến hành retry mà không có idempotency key, dẫn đến vi phạm unique constraint (uq_room_slot_active) do bản ghi đã được tạo hoặc đang xử lý, cuối cùng bị chuyển vào dead-letter queue.",
+            "evidence": [
+              {
+                "line": 742,
+                "excerpt": "2026-12-29T08:37:06.159Z WARN  job=job-20742 task=confirm_booking booking_id=BK-8841 attempt=1/3 error=timeout_waiting_db idempotency_key=NONE"
+              },
+              {
+                "line": 748,
+                "excerpt": "2026-12-29T08:37:24.192Z ERROR job=job-20748 task=confirm_booking booking_id=BK-8841 attempt=2/3 error=duplicate_key constraint=uq_room_slot_active room=R-204"
+              },
+              {
+                "line": 751,
+                "excerpt": "2026-12-29T08:37:33.769Z ERROR job=job-20751 task=confirm_booking booking_id=BK-8841 attempt=3/3 status=dead_letter reason=duplicate_booking_on_retry_without_idempotency_key"
+              }
+            ],
+            "confidence": "high",
+            "recommended_check": "Kiểm tra cơ chế sinh và truyền idempotency_key từ client hoặc worker trong các request retry khi gặp lỗi timeout DB."
+          },
+          "raw_output": "{\n  \"log_file\": \"booking-worker.log\",\n  \"severity\": \"high\",\n  \"error_signature\": \"duplicate_booking_on_retry_without_idempotency_key\",\n  \"first_seen\": \"2026-12-29T08:37:06.159Z\",\n  \"root_cause\": \"Booking BK-8841 gặp lỗi timeout DB ở lần thử đầu tiên và tiến hành retry mà không có idempotency key, dẫn đến vi phạm unique constraint (uq_room_slot_active) do bản ghi đã được tạo hoặc đang xử lý, cuối cùng bị chuyển vào dead-letter queue.\",\n  \"evidence\": [\n    {\"line\": 742, \"excerpt\": \"2026-12-29T08:37:06.159Z WARN  job=job-20742 task=confirm_booking booking_id=BK-8841 attempt=1/3 error=timeout_waiting_db idempotency_key=NONE\"},\n    {\"line\": 748, \"excerpt\": \"2026-12-29T08:37:24.192Z ERROR job=job-20748 task=confirm_booking booking_id=BK-8841 attempt=2/3 error=duplicate_key constraint=uq_room_slot_active room=R-204\"},\n    {\"line\": 751, \"excerpt\": \"2026-12-29T08:37:33.769Z ERROR job=job-20751 task=confirm_booking booking_id=BK-8841 attempt=3/3 status=dead_letter reason=duplicate_booking_on_retry_without_idempotency_key\"}\n  ],\n  \"confidence\": \"high\",\n  \"recommended_check\": \"Kiểm tra cơ chế sinh và truyền idempotency_key từ client hoặc worker trong các request retry khi gặp lỗi timeout DB.\"\n}",
+          "schema_ok": true,
+          "schema_errors": [],
+          "evidence_ok": true,
+          "evidence_checks": [
+            {
+              "scope": "logs",
+              "file": "booking-worker.log",
+              "line": 742,
+              "excerpt": "2026-12-29T08:37:06.159Z WARN  job=job-20742 task=confirm_booking booking_id=BK-8841 attempt=1/3 error=timeout_waiting_db idempotency_key=NONE",
+              "ok": true,
+              "actual_line": "logs/booking-worker.log:742: 2026-12-29T08:37:06.159Z WARN  job=job-20742 task=confirm_booking booking_id=BK-8841 attempt=1/3 error=timeout_waiting_db idempotency_key=NONE",
+              "reason": "khớp nguyên văn"
+            },
+            {
+              "scope": "logs",
+              "file": "booking-worker.log",
+              "line": 748,
+              "excerpt": "2026-12-29T08:37:24.192Z ERROR job=job-20748 task=confirm_booking booking_id=BK-8841 attempt=2/3 error=duplicate_key constraint=uq_room_slot_active room=R-204",
+              "ok": true,
+              "actual_line": "logs/booking-worker.log:748: 2026-12-29T08:37:24.192Z ERROR job=job-20748 task=confirm_booking booking_id=BK-8841 attempt=2/3 error=duplicate_key constraint=uq_room_slot_active room=R-204",
+              "reason": "khớp nguyên văn"
+            },
+            {
+              "scope": "logs",
+              "file": "booking-worker.log",
+              "line": 751,
+              "excerpt": "2026-12-29T08:37:33.769Z ERROR job=job-20751 task=confirm_booking booking_id=BK-8841 attempt=3/3 status=dead_letter reason=duplicate_booking_on_retry_without_idempotency_key",
+              "ok": true,
+              "actual_line": "logs/booking-worker.log:751: 2026-12-29T08:37:33.769Z ERROR job=job-20751 task=confirm_booking booking_id=BK-8841 attempt=3/3 status=dead_letter reason=duplicate_booking_on_retry_without_idempotency_key",
+              "reason": "khớp nguyên văn"
+            }
+          ],
+          "raw_tool_chars": 3791,
+          "summary_chars": 1167,
+          "task_id": "inv_worker",
+          "depends_on": []
+        }
+      ],
+      "turn": 1
+    },
+    {
+      "mode": "sequential",
+      "wall_ms": 42063,
+      "results": [
+        {
+          "subagent": "config-auditor",
+          "depth": 1,
+          "brief": "Đối chiếu cấu hình trong repo/config.yaml và thay đổi trong repo/CHANGELOG.md liên quan đến việc giảm max_connections của db pool hoặc cập nhật timeout/idempotency trong bản 2.4.1.",
+          "allowed_tools": [
+            "read_doc"
+          ],
+          "context_isolated": true,
+          "turns": 4,
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "read_doc",
+              "arguments": {
+                "file": "repo/config.yaml"
+              },
+              "is_error": true,
+              "result_chars": 73
+            },
+            {
+              "turn": 2,
+              "tool": "read_doc",
+              "arguments": {
+                "file": "config.yaml"
+              },
+              "is_error": false,
+              "result_chars": 352
+            },
+            {
+              "turn": 3,
+              "tool": "read_doc",
+              "arguments": {
+                "file": "CHANGELOG.md"
+              },
+              "is_error": false,
+              "result_chars": 393
+            }
+          ],
+          "duration_ms": 42063,
+          "input_tokens": 2319,
+          "output_tokens": 312,
+          "summary": {
+            "version": "2.4.1",
+            "matches_log_symptom": true,
+            "relevant_findings": [
+              {
+                "file": "config.yaml",
+                "line": 4,
+                "excerpt": "  db_pool_max: 20",
+                "note": "Cấu hình db_pool_max là 20 kết nối cho phiên bản 2.4.1."
+              },
+              {
+                "file": "CHANGELOG.md",
+                "line": 4,
+                "excerpt": "- Thêm job `expiry-sweeper` chạy mỗi 10 giây, dùng chung `db_pool_max` (20 kết nối) với API chính và giữ kết nối trong lúc quét.",
+                "note": "Changelog ghi nhận expiry-sweeper dùng chung 20 kết nối pool."
+              }
+            ],
+            "conclusion": "Cấu hình db pool và idempotency trong config.yaml khớp hoàn toàn với các ghi nhận tại phiên bản 2.4.1 trong CHANGELOG.md."
+          },
+          "raw_output": "```json\n{\n  \"version\": \"2.4.1\",\n  \"matches_log_symptom\": true,\n  \"relevant_findings\": [\n    {\n      \"file\": \"config.yaml\",\n      \"line\": 4,\n      \"excerpt\": \"  db_pool_max: 20\",\n      \"note\": \"Cấu hình db_pool_max là 20 kết nối cho phiên bản 2.4.1.\"\n    },\n    {\n      \"file\": \"CHANGELOG.md\",\n      \"line\": 4,\n      \"excerpt\": \"- Thêm job `expiry-sweeper` chạy mỗi 10 giây, dùng chung `db_pool_max` (20 kết nối) với API chính và giữ kết nối trong lúc quét.\",\n      \"note\": \"Changelog ghi nhận expiry-sweeper dùng chung 20 kết nối pool.\"\n    }\n  ],\n  \"conclusion\": \"Cấu hình db pool và idempotency trong config.yaml khớp hoàn toàn với các ghi nhận tại phiên bản 2.4.1 trong CHANGELOG.md.\"\n}\n```",
+          "schema_ok": true,
+          "schema_errors": [],
+          "evidence_ok": true,
+          "evidence_checks": [
+            {
+              "scope": "repo",
+              "file": "config.yaml",
+              "line": 4,
+              "excerpt": "db_pool_max: 20",
+              "ok": true,
+              "actual_line": "repo/config.yaml:4:   db_pool_max: 20",
+              "reason": "khớp nguyên văn"
+            },
+            {
+              "scope": "repo",
+              "file": "CHANGELOG.md",
+              "line": 4,
+              "excerpt": "- Thêm job `expiry-sweeper` chạy mỗi 10 giây, dùng chung `db_pool_max` (20 kết nối) với API chính và giữ kết nối trong lúc quét.",
+              "ok": true,
+              "actual_line": "repo/CHANGELOG.md:4: - Thêm job `expiry-sweeper` chạy mỗi 10 giây, dùng chung `db_pool_max` (20 kết nối) với API chính và giữ kết nối trong lúc quét.",
+              "reason": "khớp nguyên văn"
+            }
+          ],
+          "raw_tool_chars": 818,
+          "summary_chars": 599,
+          "task_id": "audit_config",
+          "depends_on": [
+            "inv_api"
+          ]
+        }
+      ],
+      "turn": 2
+    }
+  ],
+  "verifications": [
+    {
+      "turn": 3,
+      "scope": "logs",
+      "file": "api-gateway.log",
+      "line": 628,
+      "ok": true,
+      "line_text": "logs/api-gateway.log:628: 2026-12-29T08:31:24.369Z ERROR req=req-10628 route=POST /api/bookings status=503 reason=db_pool_exhausted wait_ms=5002 pool=20/20"
+    },
+    {
+      "turn": 3,
+      "scope": "logs",
+      "file": "booking-worker.log",
+      "line": 748,
+      "ok": true,
+      "line_text": "logs/booking-worker.log:748: 2026-12-29T08:37:24.192Z ERROR job=job-20748 task=confirm_booking booking_id=BK-8841 attempt=2/3 error=duplicate_key constraint=uq_room_slot_active room=R-204"
+    },
+    {
+      "turn": 3,
+      "scope": "repo",
+      "file": "config.yaml",
+      "line": 4,
+      "ok": true,
+      "line_text": "repo/config.yaml:4:   db_pool_max: 20"
+    }
+  ],
+  "final": "### Báo cáo điều tra sự cố BookRoom (Bản 2.4.1)\n\n#### 1. Nguyên nhân gốc của lỗi 503 ở API\n* **Mô tả:** API trả về mã lỗi `503 Service Unavailable` do cạn kiệt kết nối (`db_pool_exhausted`, pool đạt mức `20/20`).\n* **Nguyên nhân cốt lõi:** Theo `CHANGELOG.md` và `config.yaml`, bản 2.4.1 đã bổ sung background job `expiry-sweeper` dùng chung connection pool với API chính (`db_pool_max: 20`). Job này giữ kết nối quá lâu (`held_ms=9400`), làm toàn bộ connection trong pool bị chiếm dụng và gây nghẽn các request đến `POST /api/bookings`.\n* **Bằng chứng đã xác minh (`logs/api-gateway.log`, dòng 628):**\n  ```text\n  2026-12-29T08:31:24.369Z ERROR req=req-10628 route=POST /api/bookings status=503 reason=db_pool_exhausted wait_ms=5002 pool=20/20\n  ```\n\n#### 2. Nguyên nhân gốc của job đặt phòng bị đưa vào Dead-Letter Queue\n* **Mô tả:** Job `confirm_booking` (Booking `BK-8841`) thất bại sau các lần thử và bị đẩy vào dead-letter queue.\n* **Nguyên nhân cốt lõi:** Ở lần thử đầu tiên, job gặp lỗi `timeout_waiting_db` và thực hiện retry mà không có `idempotency_key`. Do bản ghi trước đó thực tế đã được ghi nhận hoặc đang xử lý ở dưới DB, lần retry tiếp theo vi phạm ràng buộc độc nhất (`uq_room_slot_active`), dẫn đến lỗi `duplicate_key` và chuyển sang dead-letter queue.\n* **Bằng chứng đã xác minh (`logs/booking-worker.log`, dòng 748):**\n  ```text\n  2026-12-29T08:37:24.192Z ERROR job=job-20748 task=confirm_booking booking_id=BK-8841 attempt=2/3 error=duplicate_key constraint=uq_room_slot_active room=R-204\n  ```\n\n#### 3. Đối chiếu Cấu hình & Changelog (`repo/config.yaml`, dòng 4)\n* Cấu hình giới hạn kết nối DB:\n  ```yaml\n  db_pool_max: 20\n  ```\n* Dung lượng pool `20` kết nối là quá nhỏ khi gộp chung hoạt động quét hết hạn của `expiry-sweeper` và lưu lượng API cao, dẫn đến tình trạng cạn kiệt tài nguyên."
+}
