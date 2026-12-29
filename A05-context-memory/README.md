@@ -26,7 +26,7 @@ Chọn phần thông tin ít nhất mà đủ cho mỗi bước, nộp bản ghi
 | Quyết định quan trọng nằm trong file | Mỗi log được ghi vào `NOTES.md` bằng `write_note` ngay khi xong. Sau mỗi lần dọn, harness đưa lại `NOTES.md` cho model. Câu trả lời cuối lấy từ đó |
 | DoD mục 2 | Tiến độ nằm trong `NOTES.md`, ngữ cảnh đã dọn vẫn tiếp tục được |
 | DoD mục 10 | Dọn khi ngữ cảnh dự kiến đạt 75% cửa sổ (thực tế 83 đến 84%), bỏ kết quả tool cũ, phần đầu ổn định (một mã băm ở cả 19 lượt), đo cache ở [so-token.md](so-token.md). Mỗi điều kiện có kiểm bằng code |
-| DoD mục 13 | **Chưa làm.** Bài chưa có bộ nhớ dài hạn theo người dùng, chưa có nguồn và ngày cho từng dòng ghi chú |
+| DoD mục 13 (`AG 08`) | Bộ nhớ dài hạn qua tool ở [long_term_memory.py](long_term_memory.py) (`memory_upsert`, `memory_get`, `memory_list`, `memory_delete`), cô lập theo `(tenant_id, user_id)`, cập nhật tại chỗ (`version` tăng, không nối đuôi), bắt buộc `source` + `date` (ISO `YYYY-MM-DD`), chặn cứng credential/secret trước khi lưu. Kiểm thử offline **6/6 đạt** ở [test_long_term_memory.py](test_long_term_memory.py) |
 
 ## Cách chạy
 Cần Python 3.11 trở lên và `GEMINI_API_KEY` (biến môi trường, hoặc `../P01-ac-extraction/.env`). Mỗi lần chạy tính vào hạn mức Gemini miễn phí, mất khoảng 5 phút.
