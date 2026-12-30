@@ -1,0 +1,219 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "timestamp": "2026-12-30T13:34:33",
+  "parallel": {
+    "mode": "parallel_multiplexing",
+    "session_count": 3,
+    "base_commit": "0e6600a6dd09",
+    "ownership_map": {
+      "outputs/test_booking_api.py": "tests",
+      "outputs/API_DOCS.md": "docs",
+      "outputs/API_REVIEW.md": "api-review"
+    },
+    "collisions": {},
+    "wall_s": 20.62,
+    "sum_model_latency_s": 24.65,
+    "usage": {
+      "input_tokens": 3535,
+      "output_tokens": 4195,
+      "total_tokens": 7730
+    },
+    "sessions": [
+      {
+        "id": "tests",
+        "title": "Viết unit test",
+        "branch": "m01/tests",
+        "commit_sha": "836b78a8b3ed",
+        "owned_file": "outputs/test_booking_api.py",
+        "changed_files": [
+          "outputs/test_booking_api.py"
+        ],
+        "usage": {
+          "input_tokens": 1259,
+          "output_tokens": 1405,
+          "total_tokens": 2664
+        },
+        "model_latency_s": 9.36,
+        "wall_s": 10.0,
+        "isolated_context": true,
+        "messages_in_context": 1
+      },
+      {
+        "id": "docs",
+        "title": "Viết tài liệu API",
+        "branch": "m01/docs",
+        "commit_sha": "7cb368f8f7d2",
+        "owned_file": "outputs/API_DOCS.md",
+        "changed_files": [
+          "outputs/API_DOCS.md"
+        ],
+        "usage": {
+          "input_tokens": 1175,
+          "output_tokens": 1409,
+          "total_tokens": 2584
+        },
+        "model_latency_s": 7.12,
+        "wall_s": 12.34,
+        "isolated_context": true,
+        "messages_in_context": 1
+      },
+      {
+        "id": "api-review",
+        "title": "Review API & rủi ro",
+        "branch": "m01/api-review",
+        "commit_sha": "bdaf4c3531ab",
+        "owned_file": "outputs/API_REVIEW.md",
+        "changed_files": [
+          "outputs/API_REVIEW.md"
+        ],
+        "usage": {
+          "input_tokens": 1101,
+          "output_tokens": 1381,
+          "total_tokens": 2482
+        },
+        "model_latency_s": 8.17,
+        "wall_s": 17.94,
+        "isolated_context": true,
+        "messages_in_context": 1
+      }
+    ],
+    "merges": [
+      {
+        "branch": "m01/tests",
+        "session_id": "tests",
+        "merge_commit": "449a34986d8e",
+        "files": [
+          "outputs/test_booking_api.py"
+        ],
+        "conflict": false
+      },
+      {
+        "branch": "m01/docs",
+        "session_id": "docs",
+        "merge_commit": "6d95ef15cd3d",
+        "files": [
+          "outputs/API_DOCS.md"
+        ],
+        "conflict": false
+      },
+      {
+        "branch": "m01/api-review",
+        "session_id": "api-review",
+        "merge_commit": "28842f37b66a",
+        "files": [
+          "outputs/API_REVIEW.md"
+        ],
+        "conflict": false
+      }
+    ],
+    "grades": {
+      "tests": {
+        "passed": true,
+        "tests_run": 9,
+        "returncode": 0,
+        "imports_api": true,
+        "tail": "test_create_booking_success (outputs.test_booking_api.TestBookingApi.test_create_booking_success) ... ok\ntest_get_booking_found_and_not_found (outputs.test_booking_api.TestBookingApi.test_get_booking_found_and_not_found) ... ok\ntest_list_bookings_filters (outputs.test_booking_api.TestBookingApi.test_list_bookings_filters) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK"
+      },
+      "docs": {
+        "passed": true,
+        "score": 8.0,
+        "max_score": 8,
+        "missing_functions": [],
+        "missing_status_codes": [],
+        "has_code_example": true,
+        "has_valid_rooms": true
+      },
+      "api_review": {
+        "passed": true,
+        "issues_found": 4,
+        "issues_total": 5,
+        "matched": {
+          "boundary_overlap": false,
+          "missing_validation": true,
+          "cancel_transition": true,
+          "mutable_reference": true,
+          "room_validation_inconsistency": true
+        },
+        "has_evidence": true,
+        "has_severity": true
+      }
+    }
+  },
+  "baseline": {
+    "mode": "single_agent_baseline",
+    "session_count": 1,
+    "wall_s": 18.52,
+    "usage": {
+      "input_tokens": 8907,
+      "output_tokens": 4652,
+      "total_tokens": 13559
+    },
+    "tasks": [
+      {
+        "id": "tests",
+        "owned_file": "outputs/test_booking_api.py",
+        "usage": {
+          "input_tokens": 1199,
+          "output_tokens": 1510,
+          "total_tokens": 2709
+        },
+        "model_latency_s": 8.8,
+        "messages_in_context": 1
+      },
+      {
+        "id": "docs",
+        "owned_file": "outputs/API_DOCS.md",
+        "usage": {
+          "input_tokens": 2895,
+          "output_tokens": 1822,
+          "total_tokens": 4717
+        },
+        "model_latency_s": 4.58,
+        "messages_in_context": 3
+      },
+      {
+        "id": "api-review",
+        "owned_file": "outputs/API_REVIEW.md",
+        "usage": {
+          "input_tokens": 4813,
+          "output_tokens": 1320,
+          "total_tokens": 6133
+        },
+        "model_latency_s": 4.8,
+        "messages_in_context": 5
+      }
+    ],
+    "grades": {
+      "tests": {
+        "passed": true,
+        "tests_run": 9,
+        "returncode": 0,
+        "imports_api": true,
+        "tail": "test_create_booking_success (outputs.test_booking_api.TestBookingAPI.test_create_booking_success) ... ok\ntest_get_booking_found_and_not_found (outputs.test_booking_api.TestBookingAPI.test_get_booking_found_and_not_found) ... ok\ntest_list_bookings_filters (outputs.test_booking_api.TestBookingAPI.test_list_bookings_filters) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.001s\n\nOK"
+      },
+      "docs": {
+        "passed": true,
+        "score": 8.0,
+        "max_score": 8,
+        "missing_functions": [],
+        "missing_status_codes": [],
+        "has_code_example": true,
+        "has_valid_rooms": true
+      },
+      "api_review": {
+        "passed": true,
+        "issues_found": 4,
+        "issues_total": 5,
+        "matched": {
+          "boundary_overlap": true,
+          "missing_validation": true,
+          "cancel_transition": true,
+          "mutable_reference": true,
+          "room_validation_inconsistency": false
+        },
+        "has_evidence": true,
+        "has_severity": true
+      }
+    }
+  }
+}
