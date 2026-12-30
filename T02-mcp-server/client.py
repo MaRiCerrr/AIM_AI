@@ -16,6 +16,10 @@ SERVER = str(ROOT / "server.py")
 PORT = 8000
 CALLS = [
     ("search_issues", {"status": "blocked"}),
+    ("search_issues", {"status": "todo"}),
+    ("search_issues", {"status": "todo", "offset": 5}),
+    ("search_issues", {"keywords": "hủy"}),
+    ("search_issues", {"status": "open"}),
     ("get_issue_status", {"issue_key": "BR-203"}),
     ("get_issue_status", {"issue_key": "BR-198"}),
     ("get_issue_status", {"issue_key": "203"}),

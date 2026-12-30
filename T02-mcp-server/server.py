@@ -6,7 +6,7 @@ import json
 import re
 import sys
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated
 
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ResourceNotFoundError, ToolError
@@ -16,10 +16,33 @@ from pydantic import Field
 ISSUES = Path(__file__).parent / "issues.json"
 MAX_FOUND = 5
 KEY_PATTERN = "^BR-[0-9]+$"
+VALID_STATUSES = ("todo", "in_progress", "blocked", "done")
 READ_ONLY = ToolAnnotations(read_only_hint=True, open_world_hint=False)
 
-server = MCPServer("bookroom-issues", version="1.0.0",
-                   instructions="Tra cứu issue của dự án BookRoom. Chỉ đọc, không tạo hay sửa issue.")
+
+class StrictMCPServer(MCPServer):
+    """MCPServer từ chối tham số lạ thay vì âm thầm bỏ qua như Pydantic mặc định."""
+
+    def add_tool(self, *args, **kwargs):
+        super().add_tool(*args, **kwargs)
+        for t in self._tool_manager.list_tools():
+            t.parameters["additionalProperties"] = False
+
+    async def call_tool(self, name, arguments, context=None):
+        tool = self._tool_manager.get_tool(name)
+        if tool is not None and isinstance(arguments, dict):
+            allowed = tool.parameters.get("properties", {})
+            extra = [k for k in arguments if k not in allowed]
+            if extra:
+                raise ToolError(
+                    f"Tool {name} không có tham số {', '.join(extra)}. "
+                    f"Chỉ nhận: {', '.join(allowed)}."
+                )
+        return await super().call_tool(name, arguments, context)
+
+
+server = StrictMCPServer("bookroom-issues", version="1.0.0",
+                         instructions="Tra cứu issue của dự án BookRoom. Chỉ đọc, không tạo hay sửa issue.")
 
 
 def load_issues():
@@ -31,20 +54,35 @@ def load_issues():
 @server.tool(annotations=READ_ONLY)
 def search_issues(
     keyword: Annotated[str, Field(description="Từ khóa tiếng Việt có trong tên issue, ví dụ: đặt phòng.")] = "",
-    status: Annotated[Literal["todo", "in_progress", "blocked", "done"] | None,
-                      Field(description="Trạng thái cần lọc.")] = None,
+    status: Annotated[str | None, Field(
+        json_schema_extra={"enum": list(VALID_STATUSES)},
+        description="Trạng thái cần lọc: todo, in_progress, blocked hoặc done.")] = None,
+    offset: Annotated[int, Field(
+        ge=0,
+        description="Vị trí bắt đầu (mặc định 0) để xem tiếp phần còn lại. Lấy từ next_offset của lần gọi trước.")] = 0,
 ) -> dict:
     """Tìm issue trong dự án BookRoom theo tên hoặc trạng thái.
 
     Dùng khi chưa có mã issue, hoặc muốn xem danh sách. Đã có mã thì dùng get_issue_status.
-    Cần ít nhất một trong hai tham số. Trả về total và tối đa 5 issue (key, title, status).
-    total lớn hơn số issue trả về thì báo người dùng tổng số và nói danh sách chưa đủ."""
+    Cần ít nhất một trong hai tham số keyword hoặc status.
+    Trả về total (tổng số tìm thấy), offset (vị trí bắt đầu), issues (tối đa 5 issue gồm key, title, status),
+    has_more (còn issue chưa xem hay không) và next_offset (truyền vào offset để xem tiếp, hoặc null nếu đã hết)."""
+    if status is not None and status not in VALID_STATUSES:
+        raise ToolError(f'status "{status}" không hợp lệ. Chỉ nhận: {", ".join(VALID_STATUSES)}.')
     words = keyword.casefold().split()
     if not words and not status:
         raise ToolError("Cần keyword hoặc status. Hãy gọi lại với ít nhất một tham số.")
     found = [{k: i[k] for k in ("key", "title", "status")} for i in load_issues().values() if "merged_into" not in i
              and all(w in i["title"].casefold() for w in words) and status in (None, i["status"])]
-    return {"total": len(found), "issues": found[:MAX_FOUND]}
+    page = found[offset:offset + MAX_FOUND]
+    next_offset = offset + len(page) if offset + len(page) < len(found) else None
+    return {
+        "total": len(found),
+        "offset": offset,
+        "issues": page,
+        "has_more": next_offset is not None,
+        "next_offset": next_offset,
+    }
 
 
 @server.tool(annotations=READ_ONLY)

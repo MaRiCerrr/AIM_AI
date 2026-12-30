@@ -1,6 +1,6 @@
 # Log client gọi server
 
-Chạy lúc 2026-12-28 11:49:03. File này do client.py ghi.
+Chạy lúc 2026-12-30 08:08:09. File này do client.py ghi.
 
 ## 1. Qua stdio
 
@@ -14,7 +14,11 @@ Server `bookroom-issues` 1.0.0, giao thức 2026-07-28.
 
 | Gọi | is_error | Kết quả |
 |---|---|---|
-| `search_issues {"status": "blocked"}` | false | {"total":3,"issues":[{"key":"BR-203","title":"Nhắc lịch họp qua email","status":"blocked"},{"key":"BR-211","title":"Đồng bộ với Google Calendar","status":"blocked"},{"key":"BR-212","title":"Gợi ý phòng trống gần nhất","status":"blocked"}]} |
+| `search_issues {"status": "blocked"}` | false | {"total":3,"offset":0,"issues":[{"key":"BR-203","title":"Nhắc lịch họp qua email","status":"blocked"},{"key":"BR-211","title":"Đồng bộ với Google Calendar","status":"blocked"},{"key":"BR-212","title":"Gợi ý phòng trống gần nhất","status":"blocked"}],"has_more":false,"next_offset":null} |
+| `search_issues {"status": "todo"}` | false | {"total":7,"offset":0,"issues":[{"key":"BR-204","title":"Lọc phòng theo sức chứa","status":"todo"},{"key":"BR-213","title":"Xuất báo cáo sử dụng phòng","status":"todo"},{"key":"BR-214","title":"Thêm ảnh cho từng phòng","status":"todo"},{"key":"BR-215","title":"Đổi giao diện sang nền tối","status":"todo"},{"key":"BR-216","title":"Check-in phòng bằng mã QR","status":"todo"}],"has_more":true,"next_offset":5} |
+| `search_issues {"status": "todo", "offset": 5}` | false | {"total":7,"offset":5,"issues":[{"key":"BR-217","title":"Đánh giá phòng sau khi họp","status":"todo"},{"key":"BR-218","title":"Báo hỏng thiết bị trong phòng","status":"todo"}],"has_more":false,"next_offset":null} |
+| `search_issues {"keywords": "h\u1ee7y"}` | true | Tool search_issues không có tham số keywords. Chỉ nhận: keyword, status, offset. |
+| `search_issues {"status": "open"}` | true | Error executing tool search_issues: status "open" không hợp lệ. Chỉ nhận: todo, in_progress, blocked, done. |
 | `get_issue_status {"issue_key": "BR-203"}` | false | {"key":"BR-203","title":"Nhắc lịch họp qua email","status":"blocked","assignee":"Hoa","updated_at":"2026-12-23","blocked_by":"BR-202"} |
 | `get_issue_status {"issue_key": "BR-198"}` | true | Error executing tool get_issue_status: BR-198 đã được gộp vào BR-204. Gọi tiếp get_issue_status với issue_key BR-204, rồi báo người dùng mã đã đổi. |
 | `get_issue_status {"issue_key": "203"}` | true | Error executing tool get_issue_status: issue_key "203" sai định dạng. Mã issue gồm BR- và số thứ tự, ví dụ BR-203. |
@@ -113,7 +117,7 @@ Cùng các lời gọi trên, kết quả giống hệt qua stdio.
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Tìm issue trong dự án BookRoom theo tên hoặc trạng thái.\n\n    Dùng khi chưa có mã issue, hoặc muốn xem danh sách. Đã có mã thì dùng get_issue_status.\n    Cần ít nhất một trong hai tham số. Trả về total và tối đa 5 issue (key, title, status).\n    total lớn hơn số issue trả về thì báo người dùng tổng số và nói danh sách chưa đủ.",
+        "description": "Tìm issue trong dự án BookRoom theo tên hoặc trạng thái.\n\n    Dùng khi chưa có mã issue, hoặc muốn xem danh sách. Đã có mã thì dùng get_issue_status.\n    Cần ít nhất một trong hai tham số keyword hoặc status.\n    Trả về total (tổng số tìm thấy), offset (vị trí bắt đầu), issues (tối đa 5 issue gồm key, title, status),\n    has_more (còn issue chưa xem hay không) và next_offset (truyền vào offset để xem tiếp, hoặc null nếu đã hết).",
         "inputSchema": {
           "properties": {
             "keyword": {
@@ -124,12 +128,6 @@ Cùng các lời gọi trên, kết quả giống hệt qua stdio.
             "status": {
               "anyOf": [
                 {
-                  "enum": [
-                    "todo",
-                    "in_progress",
-                    "blocked",
-                    "done"
-                  ],
                   "type": "string"
                 },
                 {
@@ -137,10 +135,23 @@ Cùng các lời gọi trên, kết quả giống hệt qua stdio.
                 }
               ],
               "default": null,
-              "description": "Trạng thái cần lọc."
+              "description": "Trạng thái cần lọc: todo, in_progress, blocked hoặc done.",
+              "enum": [
+                "todo",
+                "in_progress",
+                "blocked",
+                "done"
+              ]
+            },
+            "offset": {
+              "default": 0,
+              "description": "Vị trí bắt đầu (mặc định 0) để xem tiếp phần còn lại. Lấy từ next_offset của lần gọi trước.",
+              "minimum": 0,
+              "type": "integer"
             }
           },
-          "type": "object"
+          "type": "object",
+          "additionalProperties": false
         },
         "name": "search_issues"
       },
@@ -161,7 +172,8 @@ Cùng các lời gọi trên, kết quả giống hệt qua stdio.
           "required": [
             "issue_key"
           ],
-          "type": "object"
+          "type": "object",
+          "additionalProperties": false
         },
         "name": "get_issue_status"
       }
