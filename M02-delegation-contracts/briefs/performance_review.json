@@ -1,0 +1,95 @@
+{
+  "brief_id": "M02-PERF-01",
+  "version": "1.0",
+  "role": "performance-reviewer",
+  "delegated_by": "parent-supervisor",
+  "delegation_depth": 1,
+  "idempotency_key_template": "{run_id}:M02-PERF-01:attempt-{attempt}",
+  "objective": "Rà soát nút thắt hiệu năng trong search_service.py và trả về danh sách phát hiện rút gọn có bằng chứng trích dẫn đúng số dòng và đoạn code nguyên văn.",
+  "scope": [
+    "Truy vấn cơ sở dữ liệu N+1 trong vòng lặp",
+    "Đọc toàn bộ file dung lượng lớn vào bộ nhớ thay vì streaming",
+    "Biên dịch regex lặp lại trong vòng lặp nóng",
+    "Tìm kiếm phần tử trong list lặp đi lặp lại tạo độ phức tạp O(n^2)"
+  ],
+  "out_of_scope": [
+    "Lỗ hổng bảo mật như SQL injection, path traversal, command injection, hardcoded secret/auth",
+    "Phong cách code, docstring, đặt tên biến, formatting",
+    "Sửa code trực tiếp hoặc thay đổi hành vi nghiệp vụ"
+  ],
+  "inputs": [
+    {
+      "path": "target_service/search_service.py",
+      "line_count": 91,
+      "sha256": "871a508f5e026b18816a21413f48499a5d58c092ea2ce1809545c2718c154e6b"
+    }
+  ],
+  "allowed_tools": [
+    "read_file_lines",
+    "search_code"
+  ],
+  "output_format": {
+    "type": "json_object",
+    "condensed_only": true,
+    "required_fields": [
+      "brief_id",
+      "role",
+      "status",
+      "summary",
+      "scope_checked",
+      "out_of_scope_skipped",
+      "findings",
+      "stop_reason",
+      "provenance"
+    ],
+    "finding_required_fields": [
+      "id",
+      "category",
+      "severity",
+      "title",
+      "file",
+      "line_start",
+      "line_end",
+      "snippet",
+      "impact",
+      "recommendation",
+      "confidence"
+    ],
+    "allowed_statuses": [
+      "completed",
+      "partial",
+      "blocked"
+    ],
+    "allowed_categories": [
+      "n_plus_one_query",
+      "unbounded_memory_read",
+      "regex_compiled_in_loop",
+      "quadratic_lookup"
+    ],
+    "allowed_severities": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ]
+  },
+  "effort_budget": {
+    "max_turns": 6,
+    "max_tokens": 12000,
+    "max_wall_seconds": 90,
+    "max_retries": 1,
+    "max_delegation_depth": 1
+  },
+  "stop_condition": "Dừng ngay khi đã kiểm tra hết target_service/search_service.py trong phạm vi hiệu năng và tạo xong JSON đúng hợp đồng; hoặc khi chạm giới hạn max_turns / max_tokens / max_wall_seconds.",
+  "acceptance_criteria": [
+    "Chỉ báo cáo phát hiện thuộc phạm vi hiệu năng, không lấn sang bảo mật.",
+    "Mỗi finding phải kèm file, line_start, line_end và snippet trích nguyên văn từ code thật.",
+    "Không trả lại full transcript; chỉ trả về JSON kết quả rút gọn đúng schema.",
+    "Có đủ provenance gồm brief_id và input_sha256."
+  ],
+  "provenance_requirements": {
+    "must_include_brief_id": true,
+    "must_include_input_sha256": true,
+    "must_include_snippet_evidence": true
+  }
+}

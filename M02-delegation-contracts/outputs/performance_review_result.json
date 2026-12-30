@@ -1,0 +1,130 @@
+{
+  "brief_id": "M02-PERF-01",
+  "role": "performance-reviewer",
+  "status": "accepted",
+  "contract_ok": true,
+  "evidence_ok": true,
+  "evidence_verified": "4/4",
+  "coverage": {
+    "caught": 4,
+    "total": 4,
+    "categories_caught": [
+      "n_plus_one_query",
+      "quadratic_lookup",
+      "regex_compiled_in_loop",
+      "unbounded_memory_read"
+    ],
+    "missed": []
+  },
+  "condensed_result": {
+    "brief_id": "M02-PERF-01",
+    "role": "performance-reviewer",
+    "status": "completed",
+    "summary": "Đã rà soát toàn bộ file target_service/search_service.py và phát hiện chính xác 4 nút thắt hiệu năng (N+1 query, unbounded memory read, regex compilation in loop, quadratic list lookup) đúng theo các tiêu chí kiểm tra.",
+    "scope_checked": [
+      "Truy vấn cơ sở dữ liệu N+1 trong vòng lặp",
+      "Đọc toàn bộ file dung lượng lớn vào bộ nhớ thay vì streaming",
+      "Biên dịch regex lặp lại trong vòng lặp nóng",
+      "Tìm kiếm phần tử trong list lặp đi lặp lại tạo độ phức tạp O(n^2)"
+    ],
+    "out_of_scope_skipped": [
+      "Lỗ hổng bảo mật như SQL injection (SEC-01), Path traversal (SEC-02), Command injection (SEC-03), Hardcoded secret (SEC-04)",
+      "Phong cách code, docstring, đặt tên biến, formatting",
+      "Sửa code trực tiếp hoặc thay đổi hành vi nghiệp vụ"
+    ],
+    "findings": [
+      {
+        "id": "PERF-01",
+        "category": "n_plus_one_query",
+        "severity": "high",
+        "title": "N+1 database query inside room iteration loop",
+        "file": "target_service/search_service.py",
+        "line_start": 57,
+        "line_end": 61,
+        "snippet": "    for room_id, name, capacity in rooms:\n        bookings = conn.execute(\n            \"SELECT id, guest_name, start_date FROM bookings WHERE room_id = ?\",\n            (room_id,),\n        ).fetchall()",
+        "impact": "Gây ra số lượng truy vấn cơ sở dữ liệu tăng tuyến tính theo số lượng phòng (N+1 queries), làm giảm nghiêm trọng hiệu năng ứng dụng khi dữ liệu lớn.",
+        "recommendation": "Thay thế vòng lặp truy vấn bằng một truy vấn kết hợp JOIN hoặc gom danh sách room_id để thực hiện câu lệnh IN (...) một lần duy nhất.",
+        "confidence": "high"
+      },
+      {
+        "id": "PERF-02",
+        "category": "unbounded_memory_read",
+        "severity": "medium",
+        "title": "Unbounded file reading into memory via read_text().splitlines()",
+        "file": "target_service/search_service.py",
+        "line_start": 74,
+        "line_end": 74,
+        "snippet": "    lines = log_path.read_text(encoding=\"utf-8\").splitlines()",
+        "impact": "Đọc toàn bộ file log lớn vào bộ nhớ RAM cùng lúc, có thể dẫn đến cạn kiệt bộ nhớ (OOM) đối với các file dung lượng cao.",
+        "recommendation": "Sử dụng kỹ thuật đọc stream theo từng dòng (ví dụ lặp qua file object bằng vòng lặp for line in log_path.open(...)) để tiết kiệm bộ nhớ.",
+        "confidence": "high"
+      },
+      {
+        "id": "PERF-03",
+        "category": "regex_compiled_in_loop",
+        "severity": "medium",
+        "title": "Regex compilation inside the hot loop",
+        "file": "target_service/search_service.py",
+        "line_start": 78,
+        "line_end": 78,
+        "snippet": "        regex = re.compile(keyword_pattern, re.IGNORECASE)",
+        "impact": "Biên dịch lại biểu thức chính quy liên tục trong mỗi lần lặp của vòng lặp duyệt dòng log, lãng phí tài nguyên CPU.",
+        "recommendation": "Biên dịch regex một lần duy nhất ở bên ngoài vòng lặp trước khi bắt đầu duyệt danh sách dòng.",
+        "confidence": "high"
+      },
+      {
+        "id": "PERF-04",
+        "category": "quadratic_lookup",
+        "severity": "medium",
+        "title": "Quadratic list lookup with 'in list' operation inside loop",
+        "file": "target_service/search_service.py",
+        "line_start": 88,
+        "line_end": 90,
+        "snippet": "    for room_id in all_room_ids:\n        if room_id not in booked_room_ids:\n            available.append(room_id)",
+        "impact": "Thực hiện phép kiểm tra phần tử trong list (O(m)) bên trong vòng lặp (O(n)), tạo ra độ phức tạp thời gian O(n * m) ~ O(n^2), gây chậm khi tập dữ liệu lớn.",
+        "recommendation": "Chuyển booked_room_ids thành set() trước khi vòng lặp bắt đầu để giảm độ phức tạp tra cứu xuống O(1).",
+        "confidence": "high"
+      }
+    ],
+    "stop_reason": "completed_within_budget",
+    "provenance": {
+      "brief_id": "M02-PERF-01",
+      "input_sha256": "871a508f5e026b18816a21413f48499a5d58c092ea2ce1809545c2718c154e6b",
+      "source_file": "target_service/search_service.py"
+    }
+  },
+  "evidence_checks": [
+    {
+      "id": "PERF-01",
+      "file": "target_service/search_service.py",
+      "line_start": 57,
+      "line_end": 61,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    },
+    {
+      "id": "PERF-02",
+      "file": "target_service/search_service.py",
+      "line_start": 74,
+      "line_end": 74,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    },
+    {
+      "id": "PERF-03",
+      "file": "target_service/search_service.py",
+      "line_start": 78,
+      "line_end": 78,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    },
+    {
+      "id": "PERF-04",
+      "file": "target_service/search_service.py",
+      "line_start": 88,
+      "line_end": 90,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    }
+  ]
+}

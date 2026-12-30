@@ -1,0 +1,132 @@
+{
+  "brief_id": "M02-SEC-01",
+  "role": "security-reviewer",
+  "status": "accepted",
+  "contract_ok": true,
+  "evidence_ok": true,
+  "evidence_verified": "4/4",
+  "coverage": {
+    "caught": 4,
+    "total": 4,
+    "categories_caught": [
+      "command_injection",
+      "hardcoded_secret_or_auth",
+      "path_traversal",
+      "sql_injection"
+    ],
+    "missed": []
+  },
+  "condensed_result": {
+    "brief_id": "M02-SEC-01",
+    "role": "security-reviewer",
+    "status": "completed",
+    "summary": "Đã kiểm tra toàn bộ file target_service/search_service.py theo đúng phạm vi bảo mật (SQL injection, path traversal, command injection, hardcoded secret/auth) và phát hiện 4 lỗ hổng bảo mật có bằng chứng xác thực.",
+    "scope_checked": [
+      "SQL injection khi ghép truy vấn động",
+      "Path traversal khi thao tác đường dẫn file từ input",
+      "Command injection hoặc dùng subprocess không an toàn (shell=True)",
+      "Quản lý secret/token viết cứng và so sánh xác thực không an toàn"
+    ],
+    "out_of_scope_skipped": [
+      "Vấn đề hiệu năng như N+1 query (PERF-01)",
+      "Đọc file vào RAM (PERF-02)",
+      "Biên dịch regex trong vòng lặp (PERF-03)",
+      "Độ phức tạp O(n^2) trong tìm kiếm phòng trống (PERF-04)",
+      "Phong cách code, docstring, đặt tên biến, formatting"
+    ],
+    "findings": [
+      {
+        "id": "SEC-01",
+        "category": "sql_injection",
+        "severity": "high",
+        "title": "SQL Injection trong truy vấn tìm kiếm phòng",
+        "file": "target_service/search_service.py",
+        "line_start": 25,
+        "line_end": 27,
+        "snippet": "    # SEC-01: SQL injection qua nội suy chuỗi f-string\n    sql = f\"SELECT id, name, capacity FROM rooms WHERE name LIKE '%{query}%'\"\n    return conn.execute(sql).fetchall()",
+        "impact": "Cho phép kẻ tấn công thao túng câu lệnh SQL để truy vấn trái phép hoặc phá hoại cơ sở dữ liệu qua tham số `query`.",
+        "recommendation": "Sử dụng truy vấn tham số hóa (Parameterized queries) thay vì nội suy chuỗi f-string.",
+        "confidence": "high"
+      },
+      {
+        "id": "SEC-02",
+        "category": "path_traversal",
+        "severity": "high",
+        "title": "Path Traversal khi xuất báo cáo file",
+        "file": "target_service/search_service.py",
+        "line_start": 30,
+        "line_end": 35,
+        "snippet": "def export_report(filename: str, content: str) -> Path:\n    \"\"\"Ghi nội dung báo cáo vào thư mục EXPORT_DIR.\"\"\"\n    # SEC-02: Path traversal khi ghép trực tiếp filename chưa làm sạch\n    target = EXPORT_DIR / filename\n    target.write_text(content, encoding=\"utf-8\")\n    return target",
+        "impact": "Cho phép ghi file tuỳ ý ra ngoài thư mục `EXPORT_DIR` nếu `filename` chứa ký tự điều hướng thư mục (ví dụ `../../`).",
+        "recommendation": "Kiểm tra và chuẩn hóa đường dẫn, đảm bảo `target.resolve()` nằm bên trong `EXPORT_DIR.resolve()`.",
+        "confidence": "high"
+      },
+      {
+        "id": "SEC-03",
+        "category": "command_injection",
+        "severity": "critical",
+        "title": "Command Injection do sử dụng subprocess với shell=True",
+        "file": "target_service/search_service.py",
+        "line_start": 38,
+        "line_end": 49,
+        "snippet": "def count_export_lines(filename: str) -> int:\n    \"\"\"Đếm số dòng của file báo cáo đã xuất.\"\"\"\n    target = EXPORT_DIR / filename\n    # SEC-03: Command injection do dùng shell=True với đường dẫn từ bên ngoài\n    result = subprocess.run(\n        f\"wc -l {target}\",\n        shell=True,\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    return int(result.stdout.strip().split()[0])",
+        "impact": "Cho phép thực thi mã lệnh hệ thống độc hại nếu tham số `filename` chứa các ký tự đặc biệt của shell.",
+        "recommendation": "Tránh dùng `shell=True` và truyền danh sách đối số vào `subprocess.run`, hoặc sử dụng API chuẩn của Python để đếm dòng file (ví dụ `len(target.read_text().splitlines())`).",
+        "confidence": "high"
+      },
+      {
+        "id": "SEC-04",
+        "category": "hardcoded_secret_or_auth",
+        "severity": "medium",
+        "title": "Hardcoded secret và so sánh xác thực không an toàn",
+        "file": "target_service/search_service.py",
+        "line_start": 14,
+        "line_end": 20,
+        "snippet": "ADMIN_TOKEN = \"adm_live_9f8a7c6b5d4e3f2a1b0c\"  # SEC-04: hardcoded secret\n\n\ndef verify_admin(provided_token: str) -> bool:\n    \"\"\"Xác thực token quản trị.\"\"\"\n    # SEC-04: so sánh chuỗi trực tiếp thay vì hmac.compare_digest và secret viết cứng\n    return provided_token == ADMIN_TOKEN",
+        "impact": "Token quản trị bị lộ trong mã nguồn và việc so sánh chuỗi trực tiếp dễ bị tấn công thời gian (timing attack).",
+        "recommendation": "Lưu trữ secret qua biến môi trường hoặc cấu hình bảo mật, đồng thời dùng `hmac.compare_digest()` để so sánh chuỗi an toàn.",
+        "confidence": "high"
+      }
+    ],
+    "stop_reason": "completed_within_budget",
+    "provenance": {
+      "brief_id": "M02-SEC-01",
+      "input_sha256": "871a508f5e026b18816a21413f48499a5d58c092ea2ce1809545c2718c154e6b",
+      "source_file": "target_service/search_service.py"
+    }
+  },
+  "evidence_checks": [
+    {
+      "id": "SEC-01",
+      "file": "target_service/search_service.py",
+      "line_start": 25,
+      "line_end": 27,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    },
+    {
+      "id": "SEC-02",
+      "file": "target_service/search_service.py",
+      "line_start": 30,
+      "line_end": 35,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    },
+    {
+      "id": "SEC-03",
+      "file": "target_service/search_service.py",
+      "line_start": 38,
+      "line_end": 49,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    },
+    {
+      "id": "SEC-04",
+      "file": "target_service/search_service.py",
+      "line_start": 14,
+      "line_end": 20,
+      "verified": true,
+      "reason": "khớp nguyên văn với file nguồn"
+    }
+  ]
+}

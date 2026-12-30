@@ -1,0 +1,176 @@
+{
+  "run_at": "2026-12-30T14:07:53",
+  "run_id": "m02-20261230-140719",
+  "model": "gemini-3.5-flash-lite",
+  "topology": "supervisor -> 2 isolated bounded workers (security-reviewer, performance-reviewer)",
+  "delegation_depth_cap": 1,
+  "total_tokens": 12679,
+  "total_input_tokens": 9768,
+  "total_output_tokens": 2911,
+  "workers": [
+    {
+      "brief_id": "M02-SEC-01",
+      "role": "security-reviewer",
+      "status": "accepted",
+      "brief_valid": true,
+      "brief_errors": [],
+      "attempts_count": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "idempotency_key": "m02-20261230-140719:M02-SEC-01:attempt-1",
+          "turns_used": 2,
+          "tool_calls": 1,
+          "tool_names_used": [
+            "read_file_lines"
+          ],
+          "input_tokens": 4872,
+          "output_tokens": 1558,
+          "total_tokens": 6430,
+          "latency_s": 17.59,
+          "stop_reason": "completed_within_budget",
+          "contract_ok": true,
+          "evidence_ok": true,
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "total_tokens": 6430,
+      "total_input_tokens": 4872,
+      "total_output_tokens": 1558,
+      "total_latency_s": 17.59,
+      "contract_ok": true,
+      "evidence_ok": true,
+      "evidence_verified": "4/4",
+      "final_errors": [],
+      "evidence_checks": [
+        {
+          "id": "SEC-01",
+          "file": "target_service/search_service.py",
+          "line_start": 25,
+          "line_end": 27,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        },
+        {
+          "id": "SEC-02",
+          "file": "target_service/search_service.py",
+          "line_start": 30,
+          "line_end": 35,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        },
+        {
+          "id": "SEC-03",
+          "file": "target_service/search_service.py",
+          "line_start": 38,
+          "line_end": 49,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        },
+        {
+          "id": "SEC-04",
+          "file": "target_service/search_service.py",
+          "line_start": 14,
+          "line_end": 20,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        }
+      ],
+      "coverage": {
+        "caught": 4,
+        "total": 4,
+        "categories_caught": [
+          "command_injection",
+          "hardcoded_secret_or_auth",
+          "path_traversal",
+          "sql_injection"
+        ],
+        "missed": []
+      },
+      "output_file": "security_review_result.json"
+    },
+    {
+      "brief_id": "M02-PERF-01",
+      "role": "performance-reviewer",
+      "status": "accepted",
+      "brief_valid": true,
+      "brief_errors": [],
+      "attempts_count": 1,
+      "attempts": [
+        {
+          "attempt": 1,
+          "idempotency_key": "m02-20261230-140719:M02-PERF-01:attempt-1",
+          "turns_used": 2,
+          "tool_calls": 1,
+          "tool_names_used": [
+            "read_file_lines"
+          ],
+          "input_tokens": 4896,
+          "output_tokens": 1353,
+          "total_tokens": 6249,
+          "latency_s": 16.56,
+          "stop_reason": "completed_within_budget",
+          "contract_ok": true,
+          "evidence_ok": true,
+          "errors": [],
+          "passed": true
+        }
+      ],
+      "total_tokens": 6249,
+      "total_input_tokens": 4896,
+      "total_output_tokens": 1353,
+      "total_latency_s": 16.56,
+      "contract_ok": true,
+      "evidence_ok": true,
+      "evidence_verified": "4/4",
+      "final_errors": [],
+      "evidence_checks": [
+        {
+          "id": "PERF-01",
+          "file": "target_service/search_service.py",
+          "line_start": 57,
+          "line_end": 61,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        },
+        {
+          "id": "PERF-02",
+          "file": "target_service/search_service.py",
+          "line_start": 74,
+          "line_end": 74,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        },
+        {
+          "id": "PERF-03",
+          "file": "target_service/search_service.py",
+          "line_start": 78,
+          "line_end": 78,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        },
+        {
+          "id": "PERF-04",
+          "file": "target_service/search_service.py",
+          "line_start": 88,
+          "line_end": 90,
+          "verified": true,
+          "reason": "khớp nguyên văn với file nguồn"
+        }
+      ],
+      "coverage": {
+        "caught": 4,
+        "total": 4,
+        "categories_caught": [
+          "n_plus_one_query",
+          "quadratic_lookup",
+          "regex_compiled_in_loop",
+          "unbounded_memory_read"
+        ],
+        "missed": []
+      },
+      "output_file": "performance_review_result.json"
+    }
+  ]
+}
