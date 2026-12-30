@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 import gemini
+from long_term_memory import DEFAULT_STORE_DIR, MEMORY_TOOL_SPECS, execute_memory_tool
 
 HERE = Path(__file__).resolve().parent
 LOGS = HERE / "du-lieu"
@@ -73,8 +74,24 @@ class Notes:
         return "\n".join(self.lines) or "(trống)"
 
 
-def run_tool(name, args, notes):
+MEMORY_TOOL_NAMES = {t["name"] for t in MEMORY_TOOL_SPECS}
+
+
+def run_tool(name, args, notes, *, tenant_id=None, user_id=None, memory_store_dir=None):
     """Trả về (kết quả, is_error)."""
+    if name in MEMORY_TOOL_NAMES:
+        if not tenant_id or not user_id:
+            return "Thiếu ngữ cảnh (tenant_id, user_id) từ harness cho bộ nhớ dài hạn.", True
+        outcome = execute_memory_tool(
+            name,
+            args,
+            tenant_id=tenant_id,
+            user_id=user_id,
+            store_dir=Path(memory_store_dir) if memory_store_dir is not None else DEFAULT_STORE_DIR,
+        )
+        if outcome["ok"]:
+            return json.dumps(outcome["result"], ensure_ascii=False), False
+        return json.dumps({"error": outcome["error"]}, ensure_ascii=False), True
     if name == "list_files":
         return "\n".join(p.name for p in sorted(LOGS.glob("*.log"))), False
     if name in ("read_file", "search_file"):
@@ -116,11 +133,28 @@ def compact(steps, exchange_start, notes):
     return [steps[0], reminder] + steps[exchange_start:]
 
 
-def run(mode, max_turns=40, notes_path=None, resume=False, stop_after_turns=None):
+def run(
+    mode,
+    max_turns=40,
+    notes_path=None,
+    resume=False,
+    stop_after_turns=None,
+    *,
+    tenant_id=None,
+    user_id=None,
+    enable_long_term_memory=False,
+    memory_store_dir=None,
+    model_fn=None,
+):
     """Chạy một lần. Trả về dict gồm từng lượt (input_tokens, tool đã gọi), các lần dọn, NOTES và câu trả lời cuối.
 
-    Nếu resume=True thì nạp lại NOTES.md có sẵn trên đĩa và nhắc model làm tiếp từ đó."""
+    Nếu resume=True thì nạp lại NOTES.md có sẵn trên đĩa và nhắc model làm tiếp từ đó.
+    Nếu enable_long_term_memory=True thì nối thêm 4 tool bộ nhớ dài hạn; harness tự gán (tenant_id, user_id)."""
     assert mode in ("khong-don", "co-don")
+    if enable_long_term_memory and (not tenant_id or not user_id):
+        raise ValueError("Phải truyền tenant_id và user_id từ harness khi bật bộ nhớ dài hạn.")
+    active_tools = TOOLS + (MEMORY_TOOL_SPECS if enable_long_term_memory else [])
+    call_fn = model_fn or gemini.call_model
     notes = Notes(notes_path)
     if not resume:
         notes.clear()
@@ -148,7 +182,7 @@ def run(mode, max_turns=40, notes_path=None, resume=False, stop_after_turns=None
                      "stale_results_left": stale_results_left}
             cleanings.append(event)
         prefix = prefix_hash(steps)
-        data = gemini.call_model(SYSTEM, steps, TOOLS, 2048)
+        data = call_fn(SYSTEM, steps, active_tools, 2048)
         usage = data.get("usage") or {}
         last_input = usage.get("total_input_tokens", 0)
         reply = data.get("steps") or []
@@ -165,7 +199,14 @@ def run(mode, max_turns=40, notes_path=None, resume=False, stop_after_turns=None
             final = "".join(c.get("text", "") for s in reply if s.get("type") == "model_output" for c in s.get("content", []))
             break
         for c in calls:
-            result, is_error = run_tool(c["name"], c.get("arguments") or {}, notes)
+            result, is_error = run_tool(
+                c["name"],
+                c.get("arguments") or {},
+                notes,
+                tenant_id=tenant_id,
+                user_id=user_id,
+                memory_store_dir=memory_store_dir,
+            )
             steps.append({"type": "function_result", "call_id": c["id"], "name": c["name"], "is_error": is_error, "result": result})
     return {"mode": mode, "turns": turns, "cleanings": cleanings, "notes": notes.lines,
             "notes_path": str(notes.path), "interrupted": interrupted, "final": final}

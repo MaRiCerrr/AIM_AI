@@ -2,10 +2,12 @@
 
 Nguyên tắc:
 - Chỉ truy cập qua tool (`memory_upsert`, `memory_get`, `memory_delete`, `memory_list`).
-- Cô lập dữ liệu theo cặp `(tenant_id, user_id)`.
+- `tenant_id` và `user_id` KHÔNG nằm trong tool schema; harness tự gán ở runtime
+  nên model không thể đọc hoặc ghi chéo dữ liệu của người/tenant khác.
 - Cập nhật tại chỗ theo `key` (upsert), KHÔNG nối đuôi (append) gây trùng lặp.
 - Mọi bản ghi bắt buộc có `source` (nguồn) và `date` (ISO `YYYY-MM-DD`).
-- Chặn cứng mọi khóa hoặc giá trị giống credential/secret trước khi lưu.
+- Chặn cứng mọi khóa hoặc giá trị giống credential/secret trên CẢ `key`, `value` và `source`.
+- `execute_memory_tool` luôn trả dict `{ok, result|error}`, không văng exception ra vòng lặp agent.
 """
 import json
 import re
@@ -16,44 +18,51 @@ DEFAULT_STORE_DIR = Path(__file__).parent / "memory-store"
 
 SAFE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+FORBIDDEN_MODEL_ARGS = frozenset({"tenant_id", "user_id"})
 
 SENSITIVE_KEY_PATTERNS = (
     r"password",
     r"passwd",
+    r"mat[_ -]?khau",
+    r"mật\s*khẩu",
     r"secret",
-    r"api[_-]?key",
-    r"access[_-]?token",
-    r"refresh[_-]?token",
-    r"auth[_-]?token",
-    r"private[_-]?key",
+    r"api[_ -]?key",
+    r"token",
+    r"private[_ -]?key",
     r"credential",
-    r"client[_-]?secret",
+    r"cookie",
+    r"\bjwt\b",
+    r"session[_ -]?id",
 )
 
 SENSITIVE_VALUE_PATTERNS = (
     r"AIza[0-9A-Za-z_-]{20,}",
-    r"sk-[0-9A-Za-z_-]{16,}",
-    r"ghp_[0-9A-Za-z]{20,}",
+    r"sk-[0-9A-Za-z_-]{8,}",
+    r"gh[pousr]_[0-9A-Za-z]{20,}",
+    r"github_pat_[0-9A-Za-z_]{20,}",
+    r"xox[baprs]-[0-9A-Za-z-]{10,}",
     r"AKIA[0-9A-Z]{16}",
+    r"eyJ[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}\.[0-9A-Za-z_-]{10,}",
     r"-----BEGIN [A-Z ]*PRIVATE KEY-----",
-    r"(?i)\bbearer\s+[0-9A-Za-z._-]{16,}",
-    r"(?i)(password|passwd|api_key|secret)\s*[:=]\s*\S+",
+    r"(?i)\bbearer\s+[0-9A-Za-z._-]{12,}",
+    r"(?i)(password|passwd|api[_ -]?key|secret|token)\s*[:=]\s*\S+",
+    r"(?i)(mật\s*khẩu|mat\s*khau|khóa\s*bí\s*mật|khoa\s*bi\s*mat|mã\s*bí\s*mật|token|api\s*key)\s*(là|la|:|=)\s*\S+",
 )
 
+# Lưu ý: KHÔNG khai báo tenant_id / user_id trong schema gửi cho model; harness tự gán ở runtime.
 MEMORY_TOOL_SPECS = [
     {
         "type": "function",
         "name": "memory_upsert",
-        "description": "Lưu hoặc cập nhật một ghi chú dài hạn theo key trong phạm vi (tenant_id, user_id). Không lưu credential.",
+        "description": "Lưu hoặc cập nhật một ghi chú dài hạn theo key cho người dùng hiện tại (phạm vi do hệ thống tự gán). Không lưu credential.",
         "parameters": {
             "type": "object",
-            "required": ["tenant_id", "user_id", "key", "value", "source", "date"],
+            "additionalProperties": False,
+            "required": ["key", "value", "source", "date"],
             "properties": {
-                "tenant_id": {"type": "string"},
-                "user_id": {"type": "string"},
                 "key": {"type": "string"},
                 "value": {"type": "string"},
-                "source": {"type": "string", "description": "Nguồn của thông tin, ví dụ log/ci-03.log hoặc user-note"},
+                "source": {"type": "string", "description": "Nguồn của thông tin, ví dụ build-03.log hoặc user-note"},
                 "date": {"type": "string", "description": "Ngày ghi nhận theo định dạng YYYY-MM-DD"},
             },
         },
@@ -61,13 +70,12 @@ MEMORY_TOOL_SPECS = [
     {
         "type": "function",
         "name": "memory_get",
-        "description": "Đọc một mục bộ nhớ dài hạn theo key trong phạm vi (tenant_id, user_id).",
+        "description": "Đọc một mục bộ nhớ dài hạn theo key cho người dùng hiện tại (phạm vi do hệ thống tự gán).",
         "parameters": {
             "type": "object",
-            "required": ["tenant_id", "user_id", "key"],
+            "additionalProperties": False,
+            "required": ["key"],
             "properties": {
-                "tenant_id": {"type": "string"},
-                "user_id": {"type": "string"},
                 "key": {"type": "string"},
             },
         },
@@ -75,26 +83,23 @@ MEMORY_TOOL_SPECS = [
     {
         "type": "function",
         "name": "memory_list",
-        "description": "Liệt kê tất cả mục bộ nhớ dài hạn thuộc phạm vi (tenant_id, user_id).",
+        "description": "Liệt kê tất cả mục bộ nhớ dài hạn của người dùng hiện tại (phạm vi do hệ thống tự gán).",
         "parameters": {
             "type": "object",
-            "required": ["tenant_id", "user_id"],
-            "properties": {
-                "tenant_id": {"type": "string"},
-                "user_id": {"type": "string"},
-            },
+            "additionalProperties": False,
+            "required": [],
+            "properties": {},
         },
     },
     {
         "type": "function",
         "name": "memory_delete",
-        "description": "Xóa một mục bộ nhớ dài hạn theo key trong phạm vi (tenant_id, user_id).",
+        "description": "Xóa một mục bộ nhớ dài hạn theo key của người dùng hiện tại (phạm vi do hệ thống tự gán).",
         "parameters": {
             "type": "object",
-            "required": ["tenant_id", "user_id", "key"],
+            "additionalProperties": False,
+            "required": ["key"],
             "properties": {
-                "tenant_id": {"type": "string"},
-                "user_id": {"type": "string"},
                 "key": {"type": "string"},
             },
         },
@@ -114,21 +119,25 @@ def _validate_scope(tenant_id: str, user_id: str) -> tuple[str, str]:
     return tenant_id, user_id
 
 
-def _contains_credential(key: str, value: str) -> str | None:
+def _contains_credential(key: str, value: str, source: str) -> str | None:
     low_key = key.lower()
     for pat in SENSITIVE_KEY_PATTERNS:
         if re.search(pat, low_key):
             return f"tên key '{key}' chứa từ khóa nhạy cảm ({pat})"
-    for pat in SENSITIVE_VALUE_PATTERNS:
-        if re.search(pat, value):
-            return f"giá trị chứa mẫu credential/secret ({pat})"
+    for field_name, field_val in (("key", key), ("value", value), ("source", source)):
+        for pat in SENSITIVE_VALUE_PATTERNS:
+            if re.search(pat, field_val):
+                return f"trường '{field_name}' chứa mẫu credential/secret ({pat})"
     return None
 
 
 def _validate_iso_date(value: str) -> str:
     if not isinstance(value, str) or not ISO_DATE_RE.match(value):
         raise MemoryError(f"date phải theo định dạng YYYY-MM-DD, nhận: {value!r}")
-    date.fromisoformat(value)
+    try:
+        date.fromisoformat(value)
+    except ValueError as e:
+        raise MemoryError(f"date không tồn tại trên lịch ISO: {value!r}") from e
     return value
 
 
@@ -171,7 +180,7 @@ def memory_upsert(
         raise MemoryError("source bắt buộc phải có")
     _validate_iso_date(date_str)
 
-    cred_reason = _contains_credential(key, value)
+    cred_reason = _contains_credential(key, value, source)
     if cred_reason:
         raise MemoryError(f"Từ chối lưu credential: {cred_reason}")
 
@@ -196,6 +205,8 @@ def memory_upsert(
 
 
 def memory_get(tenant_id: str, user_id: str, key: str, store_dir: Path = DEFAULT_STORE_DIR) -> dict | None:
+    if not isinstance(key, str) or not key.strip():
+        raise MemoryError("key không được để trống")
     path = _scope_file(tenant_id, user_id, store_dir)
     return _load(path).get(key.strip())
 
@@ -207,6 +218,8 @@ def memory_list(tenant_id: str, user_id: str, store_dir: Path = DEFAULT_STORE_DI
 
 
 def memory_delete(tenant_id: str, user_id: str, key: str, store_dir: Path = DEFAULT_STORE_DIR) -> bool:
+    if not isinstance(key, str) or not key.strip():
+        raise MemoryError("key không được để trống")
     path = _scope_file(tenant_id, user_id, store_dir)
     records = _load(path)
     norm_key = key.strip()
@@ -217,13 +230,28 @@ def memory_delete(tenant_id: str, user_id: str, key: str, store_dir: Path = DEFA
     return True
 
 
-def execute_memory_tool(name: str, args: dict, store_dir: Path = DEFAULT_STORE_DIR) -> dict:
-    """Thực thi tool bộ nhớ dài hạn và trả về kết quả JSON an toàn."""
+def execute_memory_tool(
+    name: str,
+    args: dict,
+    *,
+    tenant_id: str,
+    user_id: str,
+    store_dir: Path = DEFAULT_STORE_DIR,
+) -> dict:
+    """Thực thi tool bộ nhớ dài hạn với scope do harness gán sẵn. Không bao giờ văng exception."""
     try:
+        if not isinstance(args, dict):
+            return {"ok": False, "error": "Tham số tool phải là object JSON."}
+        spoofed = sorted(FORBIDDEN_MODEL_ARGS.intersection(args.keys()))
+        if spoofed:
+            return {
+                "ok": False,
+                "error": f"Từ chối tham số phạm vi do model gửi ({spoofed}); harness tự gán tenant_id/user_id.",
+            }
         if name == "memory_upsert":
             out = memory_upsert(
-                tenant_id=args["tenant_id"],
-                user_id=args["user_id"],
+                tenant_id=tenant_id,
+                user_id=user_id,
                 key=args["key"],
                 value=args["value"],
                 source=args["source"],
@@ -232,11 +260,11 @@ def execute_memory_tool(name: str, args: dict, store_dir: Path = DEFAULT_STORE_D
             )
             return {"ok": True, "result": out}
         if name == "memory_get":
-            return {"ok": True, "result": memory_get(args["tenant_id"], args["user_id"], args["key"], store_dir)}
+            return {"ok": True, "result": memory_get(tenant_id, user_id, args["key"], store_dir)}
         if name == "memory_list":
-            return {"ok": True, "result": memory_list(args["tenant_id"], args["user_id"], store_dir)}
+            return {"ok": True, "result": memory_list(tenant_id, user_id, store_dir)}
         if name == "memory_delete":
-            return {"ok": True, "result": {"deleted": memory_delete(args["tenant_id"], args["user_id"], args["key"], store_dir)}}
+            return {"ok": True, "result": {"deleted": memory_delete(tenant_id, user_id, args["key"], store_dir)}}
         return {"ok": False, "error": f"Tool không tồn tại: {name}"}
-    except (KeyError, MemoryError) as e:
+    except (KeyError, TypeError, ValueError, MemoryError) as e:
         return {"ok": False, "error": str(e)}
