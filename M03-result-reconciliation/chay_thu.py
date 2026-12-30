@@ -137,13 +137,18 @@ def _render_merge_conflict_diff(prop_a: dict, prop_b: dict) -> str:
 def _render_decision_markdown(run_id: str, prop_a: dict, prop_b: dict, rec: dict, shared: dict) -> str:
     log = rec["decision_log"]
     owner = log["integration_owner"]
+    scores = log["candidate_test_scores"]
     lines = [
         "# Báo cáo Hòa giải Kết quả — M03 · Result reconciliation",
         "",
         f"- **Run ID:** `{run_id}`",
         f"- **Integration Owner (duy nhất):** **{owner['name']}** — *{owner['role']}*",
         f"- **Hai đề xuất đầu vào:** `{prop_a['proposal_id']}` (`{prop_a['agent_role']}`) vs `{prop_b['proposal_id']}` (`{prop_b['agent_role']}`)",
-        f"- **Tổng số mâu thuẫn phát hiện (tự phát sinh, không mớm giá trị):** `{log['total_conflicts']}` "
+        f"- **Điểm shared_tests độc lập từng đề xuất:** A = `{scores['proposal_a']['passed']}/{scores['proposal_a']['total']}`"
+        + (f" (fail: `{', '.join(scores['proposal_a']['failed'])}`)" if scores['proposal_a']['failed'] else "")
+        + f" | B = `{scores['proposal_b']['passed']}/{scores['proposal_b']['total']}`"
+        + (f" (fail: `{', '.join(scores['proposal_b']['failed'])}`)" if scores['proposal_b']['failed'] else ""),
+        f"- **Tổng số mâu thuẫn phát hiện:** `{log['total_conflicts']}` "
         f"(`textual_merge={log['by_type']['textual_merge']}`, `semantic={log['by_type']['semantic']}`, `factual={log['by_type']['factual']}`)",
         f"- **Phương thức xử lý:** `test={log['by_method']['test']}`, `evidence_quality={log['by_method']['evidence_quality']}`, `human_decision={log['by_method']['human_decision']}`",
         f"- **Kết quả shared tests sau hợp nhất:** **`{shared['passed']}/{shared['total']}`** (`all_passed={shared['all_passed']}`)",
@@ -203,6 +208,7 @@ def _render_run_log(summary: dict, rec: dict, shared: dict) -> str:
         f"- **Tổng token (2 proposal worker):** `{summary['total_tokens']}` (`in={summary['total_input_tokens']}`, `out={summary['total_output_tokens']}`)",
         f"- **Tổng xung đột thực tế phát hiện & xử lý:** `{log['total_conflicts']}` "
         f"(`textual_merge={log['by_type']['textual_merge']}`, `semantic={log['by_type']['semantic']}`, `factual={log['by_type']['factual']}`)",
+        f"- **Phương thức xử lý:** `test={log['by_method']['test']}`, `evidence_quality={log['by_method']['evidence_quality']}`, `human_decision={log['by_method']['human_decision']}`",
         f"- **Shared tests sau hợp nhất:** **`{shared['passed']}/{shared['total']}`**",
         "",
         "## Telemetry từng agent đề xuất",
@@ -234,31 +240,30 @@ def main() -> None:
     RECONCILED_DIR.mkdir(exist_ok=True)
     run_id = datetime.now().strftime("m03-%Y%m%d-%H%M%S")
 
-    # Ngữ cảnh cô lập thực tế: Frontend chỉ xem contract v0; Backend xem cả booking_store.py và contract v0.
-    # Không mớm sẵn giá trị trường nào — cả 2 agent tự quyết định theo vai trò.
+    # Cả 2 agent đọc CHÍNH XÁC cùng repo thật (api_contract_v0.json + booking_store.py),
+    # nhưng nhận 2 yêu cầu nghiệp vụ cạnh tranh nhau trong thực tế về hành vi đặt phòng & retry.
     contract_text = (TARGET_REPO / "api_contract_v0.json").read_text(encoding="utf-8")
     store_code = (TARGET_REPO / "booking_store.py").read_text(encoding="utf-8")
-    frontend_store_note = "(Team Frontend không truy cập mã nguồn nội bộ BookingStore; chỉ biết hệ thống hỗ trợ tạo, kiểm tra trùng lịch và hủy đặt phòng.)"
 
     mandate_a = (
-        "Bạn đại diện team Frontend/DX xây dựng ứng dụng web TypeScript mới. "
-        "Ưu tiên payload tối giản, dễ tích hợp nhanh cho frontend JS/TS hiện đại, "
-        "ít boilerplate xử lý lỗi, và API dễ dùng cho dev mới. Tự chọn các giá trị phù hợp nhất trong schema "
-        "và tự đánh giá factual_claims dựa trên thông tin bạn được cung cấp."
+        "Bạn đại diện team Vận hành phòng họp (Facilities Ops). "
+        "Yêu cầu nghiệp vụ ưu tiên: tránh rủi ro hai cuộc họp sát giờ dẫm chân nhau (cân nhắc chính sách khoảng thời gian đóng để không cho đặt chạm biên), "
+        "xử lý chặt tay khi nhận lại yêu cầu trùng khóa idempotency (từ chối rõ ràng thay vì âm thầm trả lại bản ghi cũ), "
+        "và trả thông báo lỗi ngắn gọn dễ hiển thị trực tiếp lên màn hình phòng họp."
     )
     mandate_b = (
-        "Bạn đại diện team Backend Platform/Reliability. "
-        "Ưu tiên tuân thủ chặt chẽ chuẩn HTTP/RFC, an toàn đồng thời, "
-        "giữ tương thích ngược với client hiện có, và bảo toàn dữ liệu audit theo SLA. "
-        "Tự chọn các giá trị phù hợp nhất trong schema dựa trên mã nguồn bạn đọc được."
+        "Bạn đại diện team Mobile & Backend Platform. "
+        "Yêu cầu nghiệp vụ ưu tiên: tối đa hóa hiệu suất phòng họp (cho phép đặt nối tiếp liền kề 09:00-10:00 rồi 10:00-11:00 đúng SLA v0), "
+        "retry mạng di động an toàn không lỗi giả khi gửi lặp cùng idempotency_key, "
+        "tuân thủ chuẩn HTTP/RFC 7807 cho mọi lỗi và giữ tương thích ngược client cũ."
     )
 
-    print("Đang chạy Agent A (api-dx-designer)...")
-    prop_a, tel_a = _call_proposal_worker("M03-PROP-A", "api-dx-designer", mandate_a, frontend_store_note, contract_text)
+    print("Đang chạy Agent A (facilities-ops-designer)...")
+    prop_a, tel_a = _call_proposal_worker("M03-PROP-A", "facilities-ops-designer", mandate_a, store_code, contract_text)
     print(f"  -> A OK: tokens={tel_a['total_tokens']}, latency={tel_a['latency_s']}s")
 
-    print("Đang chạy Agent B (api-reliability-designer)...")
-    prop_b, tel_b = _call_proposal_worker("M03-PROP-B", "api-reliability-designer", mandate_b, store_code, contract_text)
+    print("Đang chạy Agent B (mobile-platform-designer)...")
+    prop_b, tel_b = _call_proposal_worker("M03-PROP-B", "mobile-platform-designer", mandate_b, store_code, contract_text)
     print(f"  -> B OK: tokens={tel_b['total_tokens']}, latency={tel_b['latency_s']}s")
 
     (PROPOSALS_DIR / "agent_a_proposal.json").write_text(json.dumps(prop_a, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -287,6 +292,7 @@ def main() -> None:
         "workers": [tel_a, tel_b],
         "conflicts_by_type": rec["decision_log"]["by_type"],
         "resolutions_by_method": rec["decision_log"]["by_method"],
+        "candidate_test_scores": rec["decision_log"]["candidate_test_scores"],
         "shared_tests": {"passed": shared["passed"], "total": shared["total"], "all_passed": shared["all_passed"]},
     }
     (HERE / "run-result.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

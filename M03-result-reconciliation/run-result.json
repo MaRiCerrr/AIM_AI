@@ -1,45 +1,60 @@
 {
-  "run_at": "2026-12-30T14:22:53",
-  "run_id": "m03-20261230-142247",
+  "run_at": "2026-12-30T16:07:19",
+  "run_id": "m03-20261230-160711",
   "model": "gemini-3.5-flash-lite",
   "integration_owner": {
     "name": "MaRiCerrr",
     "role": "Integration Lead (Single Accountable Owner)"
   },
-  "total_tokens": 3525,
-  "total_input_tokens": 2844,
-  "total_output_tokens": 681,
+  "total_tokens": 4845,
+  "total_input_tokens": 4108,
+  "total_output_tokens": 737,
   "workers": [
     {
       "proposal_id": "M03-PROP-A",
-      "agent_role": "api-dx-designer",
+      "agent_role": "facilities-ops-designer",
       "attempts": 1,
-      "input_tokens": 827,
-      "output_tokens": 341,
-      "total_tokens": 1168,
-      "latency_s": 1.99,
+      "input_tokens": 2052,
+      "output_tokens": 364,
+      "total_tokens": 2416,
+      "latency_s": 6.3,
       "valid_contract": true
     },
     {
       "proposal_id": "M03-PROP-B",
-      "agent_role": "api-reliability-designer",
+      "agent_role": "mobile-platform-designer",
       "attempts": 1,
-      "input_tokens": 2017,
-      "output_tokens": 340,
-      "total_tokens": 2357,
-      "latency_s": 1.8,
+      "input_tokens": 2056,
+      "output_tokens": 373,
+      "total_tokens": 2429,
+      "latency_s": 1.84,
       "valid_contract": true
     }
   ],
   "conflicts_by_type": {
     "textual_merge": 1,
-    "semantic": 1,
+    "semantic": 2,
     "factual": 0
   },
   "resolutions_by_method": {
-    "test": 0,
+    "test": 2,
     "evidence_quality": 0,
-    "human_decision": 2
+    "human_decision": 1
+  },
+  "candidate_test_scores": {
+    "proposal_a": {
+      "passed": 6,
+      "total": 8,
+      "failed": [
+        "idempotent_replay_returns_200_same_id",
+        "overlap_returns_409_rfc7807"
+      ]
+    },
+    "proposal_b": {
+      "passed": 8,
+      "total": 8,
+      "failed": []
+    }
   },
   "shared_tests": {
     "passed": 8,

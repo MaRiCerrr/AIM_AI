@@ -2,12 +2,12 @@ diff --git a/integrated_api.py b/integrated_api.py
 --- a/integrated_api.py
 +++ b/integrated_api.py
 @@ section: POST /api/v1/bookings @@
-<<<<<<< M03-PROP-A (api-dx-designer)
+<<<<<<< M03-PROP-A (facilities-ops-designer)
 endpoint: POST /api/v1/bookings
 {
   "field_case": "snake_case",
   "create_status": 201,
-  "idempotent_replay_status": 200,
+  "idempotent_replay_status": 409,
   "conflict_status": 409,
   "interval_mode": "half_open",
   "cancel_mode": "soft_cancel",
@@ -28,4 +28,4 @@ endpoint: POST /api/v1/bookings
   "requires_utc_tz": true,
   "pagination_style": "cursor"
 }
->>>>>>> M03-PROP-B (api-reliability-designer)
+>>>>>>> M03-PROP-B (mobile-platform-designer)

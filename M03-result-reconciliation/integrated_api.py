@@ -71,6 +71,22 @@ class IntegratedBookingAPI:
             if not (str(end_time).endswith("Z") or "+00:00" in str(end_time)):
                 return 400, _format_error(self.spec, 400, "Invalid Timezone", "end_time phải ở định dạng ISO-8601 UTC")
 
+        # Áp dụng thật quy tắc interval_mode='closed' ([start, end]) nếu spec yêu cầu để kiểm thử hành vi chính xác.
+        if self.spec.get("interval_mode") == "closed":
+            from booking_store import parse_utc
+
+            req_s, req_e = parse_utc(start_time), parse_utc(end_time)
+            if req_e <= req_s:
+                return 400, _format_error(self.spec, 400, "Invalid Time Range", "end_time phải lớn hơn start_time")
+            for existing in self.store._records.values():
+                if existing.room_id == room_id and existing.status == "confirmed":
+                    if idempotency_key and existing.idempotency_key == idempotency_key:
+                        continue
+                    ex_s, ex_e = parse_utc(existing.start_time), parse_utc(existing.end_time)
+                    if req_s <= ex_e and ex_s <= req_e:
+                        status = int(self.spec["conflict_status"])
+                        return status, _format_error(self.spec, status, "Booking Conflict", "Phòng trùng hoặc chạm biên khung giờ [start, end]")
+
         try:
             rec, is_replay = self.store.create(
                 room_id=room_id,

@@ -1,14 +1,14 @@
 {
   "proposal_id": "M03-PROP-A",
-  "agent_role": "api-dx-designer",
+  "agent_role": "facilities-ops-designer",
   "target_file": "integrated_api.py",
   "target_section": "POST /api/v1/bookings",
-  "summary": "Đề xuất API đặt phòng tối ưu cho frontend TypeScript với định dạng snake_case, mã trạng thái chuẩn và thông báo lỗi đơn giản.",
+  "summary": "Thiết kế API đặt phòng tuân thủ quy tắc khoảng thời gian nửa mở, từ chối rõ ràng khi trùng idempotency key và trả lỗi thông báo gọn nhẹ trực quan.",
   "endpoint": "POST /api/v1/bookings",
   "api_spec": {
     "field_case": "snake_case",
     "create_status": 201,
-    "idempotent_replay_status": 200,
+    "idempotent_replay_status": 409,
     "conflict_status": 409,
     "interval_mode": "half_open",
     "cancel_mode": "soft_cancel",
@@ -22,5 +22,5 @@
     "cancel_mode": "soft_cancel",
     "requires_utc_tz": true
   },
-  "rationale": "Ưu tiên trải nghiệm dev frontend TS hiện đại bằng cách giữ nguyên snake_case nhất quán với web portal, hỗ trợ idempotency key giảm thiểu request trùng lặp và dùng error envelope đơn giản dễ parse."
+  "rationale": "Ưu tiên vận hành phòng họp đảm bảo chống trùng lịch tuyệt đối bằng khoảng thời gian nửa mở để linh hoạt cho các cuộc họp sát giờ, đồng thời từ chối tái sử dụng khóa idempotency để tránh việc client vô tình lặp lại yêu cầu đặt phòng nhạy cảm."
 }

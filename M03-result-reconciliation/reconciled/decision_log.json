@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:22:53",
+  "generated_at": "2026-12-30T16:07:19",
   "integration_owner": {
     "name": "MaRiCerrr",
     "role": "Integration Lead (Single Accountable Owner)"
@@ -13,23 +13,38 @@
   "proposals": [
     {
       "proposal_id": "M03-PROP-A",
-      "agent_role": "api-dx-designer"
+      "agent_role": "facilities-ops-designer"
     },
     {
       "proposal_id": "M03-PROP-B",
-      "agent_role": "api-reliability-designer"
+      "agent_role": "mobile-platform-designer"
     }
   ],
-  "total_conflicts": 2,
+  "candidate_test_scores": {
+    "proposal_a": {
+      "passed": 6,
+      "total": 8,
+      "failed": [
+        "idempotent_replay_returns_200_same_id",
+        "overlap_returns_409_rfc7807"
+      ]
+    },
+    "proposal_b": {
+      "passed": 8,
+      "total": 8,
+      "failed": []
+    }
+  },
+  "total_conflicts": 3,
   "by_type": {
     "textual_merge": 1,
-    "semantic": 1,
+    "semantic": 2,
     "factual": 0
   },
   "by_method": {
-    "test": 0,
+    "test": 2,
     "evidence_quality": 0,
-    "human_decision": 2
+    "human_decision": 1
   },
   "decisions": [
     {
@@ -41,9 +56,9 @@
       "winner": "merged_canonical_spec",
       "resolution_method": "human_decision",
       "decided_by": "MaRiCerrr (Integration Lead (Single Accountable Owner))",
-      "reason": "Không merge đè văn bản từ A hay B; tách cấu hình thành 1 canonical spec (`final_api_spec.json`) rồi từng xung đột ngữ nghĩa/sự thật bên trong được xử lý riêng.",
+      "reason": "Không merge đè văn bản từ A hay B; tách cấu hình thành 1 canonical spec (`final_api_spec.json`) rồi xử lý từng xung đột ngữ nghĩa/sự thật bên trong bằng test hoặc bằng chứng repo.",
       "evidence": [
-        "Hai proposal cùng nhắm `integrated_api.py::POST /api/v1/bookings`; hợp nhất qua canonical spec duy nhất."
+        "Hai proposal khác nội dung cùng nhắm `integrated_api.py::POST /api/v1/bookings`; hợp nhất qua canonical spec duy nhất."
       ]
     },
     {
@@ -54,11 +69,28 @@
       "proposal_b": "rfc7807",
       "winner": "proposal_b",
       "resolved_value": "rfc7807",
-      "resolution_method": "human_decision",
-      "decided_by": "MaRiCerrr (Integration Lead (Single Accountable Owner))",
-      "reason": "Cả rfc7807 và simple_message đều hợp lệ về mặt kỹ thuật, nhưng Integration Lead chọn rfc7807 để chuẩn hóa type/title/status/detail cho cả web portal và client tích hợp mới.",
+      "resolution_method": "test",
+      "decided_by": "shared_tests.py",
+      "reason": "Chạy A/B test thật: `'rfc7807'` đạt `8/8`, còn `'simple_message'` chỉ đạt `7/8` (fail: overlap_returns_409_rfc7807).",
       "evidence": [
-        "Quyết định sản phẩm do Integration Lead `MaRiCerrr` ghi nhận (cả `simple_message` và `rfc7807` đều pass kỹ thuật)."
+        "TEST A (error_envelope='simple_message'): 7/8 — fail: ['overlap_returns_409_rfc7807']",
+        "TEST B (error_envelope='rfc7807'): 8/8"
+      ]
+    },
+    {
+      "conflict_id": "SEM-03",
+      "conflict_type": "semantic",
+      "field": "api_spec.idempotent_replay_status",
+      "proposal_a": 409,
+      "proposal_b": 200,
+      "winner": "proposal_b",
+      "resolved_value": 200,
+      "resolution_method": "test",
+      "decided_by": "shared_tests.py",
+      "reason": "Chạy A/B test thật: `200` đạt `8/8`, còn `409` chỉ đạt `7/8` (fail: idempotent_replay_returns_200_same_id).",
+      "evidence": [
+        "TEST A (idempotent_replay_status=409): 7/8 — fail: ['idempotent_replay_returns_200_same_id']",
+        "TEST B (idempotent_replay_status=200): 8/8"
       ]
     }
   ]

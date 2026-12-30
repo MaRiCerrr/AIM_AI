@@ -66,12 +66,16 @@ def run_shared_tests(final_api_spec: dict[str, Any]) -> dict[str, Any]:
     check("naive_timestamp_rejected_400", s5 == 400, f"status={s5}")
 
     # 6. Hủy đặt phòng là soft-cancel (giữ audit record, status='cancelled').
-    s6, b6 = api.delete_booking(b1["booking_id"])
-    check(
-        "cancel_is_soft_delete_audit_safe",
-        s6 == 200 and b6.get("status") == "cancelled" and api.store.get(b1["booking_id"]) is not None,
-        f"status={s6}, record_status={b6.get('status')}",
-    )
+    b1_id = b1.get("booking_id")
+    if b1_id:
+        s6, b6 = api.delete_booking(b1_id)
+        check(
+            "cancel_is_soft_delete_audit_safe",
+            s6 == 200 and b6.get("status") == "cancelled" and api.store.get(b1_id) is not None,
+            f"status={s6}, record_status={b6.get('status')}",
+        )
+    else:
+        check("cancel_is_soft_delete_audit_safe", False, "không tạo được booking_id ở bước 1")
 
     # 7. Đặt đồng thời 8 luồng cùng phòng & cùng giờ: chỉ đúng 1 luồng thành công (201), 7 luồng 409.
     def _race(i: int) -> int:

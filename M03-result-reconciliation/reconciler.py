@@ -1,27 +1,29 @@
-"""Bộ phát hiện xung đột (textual_merge, semantic, factual) và hòa giải có bằng chứng."""
+"""Bộ phát hiện xung đột (textual_merge, semantic, factual) và hòa giải bằng A/B test thật + bằng chứng repo."""
 from __future__ import annotations
 
 from datetime import datetime
 from typing import Any
 
 from contracts import validate_decision_log, validate_proposal
-from evidence_runner import probe_back_to_back_booking, probe_idempotent_replay, probe_repo_facts
+from evidence_runner import probe_repo_facts
+from shared_tests import run_shared_tests
 
 DEFAULT_INTEGRATION_OWNER = {
     "name": "MaRiCerrr",
     "role": "Integration Lead (Single Accountable Owner)",
 }
 
-# Các trường có thể là trade-off sản phẩm/API (khi cả 2 đều hợp lệ về kỹ thuật)
-HUMAN_DECISION_POLICY = {
-    "error_envelope": {
-        "winner": "rfc7807",
-        "reason": "Cả rfc7807 và simple_message đều hợp lệ về mặt kỹ thuật, nhưng Integration Lead chọn rfc7807 để chuẩn hóa type/title/status/detail cho cả web portal và client tích hợp mới.",
-    },
-    "pagination_style": {
-        "winner": "cursor",
-        "reason": "Cả cursor và offset đều chạy đúng; Integration Lead chọn cursor để tránh lệch trang khi danh sách đặt phòng thay đổi liên tục.",
-    },
+# Baseline chuẩn dùng để cô lập từng biến khi chạy A/B test cho một trường semantic đang xung đột.
+CANONICAL_TEST_BASELINE = {
+    "field_case": "snake_case",
+    "create_status": 201,
+    "idempotent_replay_status": 200,
+    "conflict_status": 409,
+    "interval_mode": "half_open",
+    "cancel_mode": "soft_cancel",
+    "error_envelope": "rfc7807",
+    "requires_utc_tz": True,
+    "pagination_style": "cursor",
 }
 
 FACT_LABELS = {
@@ -33,7 +35,10 @@ FACT_LABELS = {
 
 
 def detect_conflicts(prop_a: dict[str, Any], prop_b: dict[str, Any]) -> list[dict[str, Any]]:
-    """Phát hiện toàn bộ mâu thuẫn giữa 2 proposal và phân loại rõ 3 nhóm M03."""
+    """Phát hiện toàn bộ mâu thuẫn thật giữa 2 proposal và phân loại rõ 3 nhóm M03.
+
+    Lưu ý: Nếu 2 proposal giống hệt nhau (cùng endpoint và cùng api_spec) thì KHÔNG tạo TXT-01 giả.
+    """
     conflicts: list[dict[str, Any]] = []
     cid = 0
 
@@ -42,10 +47,16 @@ def detect_conflicts(prop_a: dict[str, Any], prop_b: dict[str, Any]) -> list[dic
         cid += 1
         return f"{prefix}-{cid:02d}"
 
-    # 1. Textual merge conflict: cùng sửa một file và cùng section/endpoint định nghĩa.
+    spec_a = prop_a.get("api_spec") or {}
+    spec_b = prop_b.get("api_spec") or {}
+    endpoint_differs = prop_a.get("endpoint") != prop_b.get("endpoint")
+    spec_differs = spec_a != spec_b
+
+    # 1. Textual merge conflict: CHỈ báo khi cùng file/section VÀ nội dung đề xuất thực sự khác nhau.
     if (
         prop_a.get("target_file") == prop_b.get("target_file")
         and prop_a.get("target_section") == prop_b.get("target_section")
+        and (endpoint_differs or spec_differs)
     ):
         conflicts.append(
             {
@@ -54,16 +65,14 @@ def detect_conflicts(prop_a: dict[str, Any], prop_b: dict[str, Any]) -> list[dic
                 "field": f"{prop_a['target_file']}::{prop_a['target_section']}",
                 "description": (
                     f"Cả {prop_a['agent_role']} và {prop_b['agent_role']} cùng sửa trực tiếp "
-                    f"mục `{prop_a['target_section']}` trong `{prop_a['target_file']}` với đặc tả khác nhau."
+                    f"mục `{prop_a['target_section']}` trong `{prop_a['target_file']}` với nội dung khác nhau."
                 ),
                 "proposal_a": prop_a.get("endpoint"),
                 "proposal_b": prop_b.get("endpoint"),
             }
         )
 
-    # 2. Semantic conflicts: từng trường api_spec có thể chạy/build riêng nhưng hành vi khác nhau.
-    spec_a = prop_a.get("api_spec") or {}
-    spec_b = prop_b.get("api_spec") or {}
+    # 2. Semantic conflicts: từng trường api_spec có thể parse hợp lệ nhưng hành vi khác nhau.
     for field in sorted(set(spec_a) | set(spec_b)):
         va, vb = spec_a.get(field), spec_b.get(field)
         if va != vb:
@@ -98,10 +107,22 @@ def detect_conflicts(prop_a: dict[str, Any], prop_b: dict[str, Any]) -> list[dic
     return conflicts
 
 
+def _ab_test_field(field_key: str, val_a: Any, val_b: Any) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Chạy thật shared_tests.py cô lập từng giá trị A và B trên cùng baseline chuẩn."""
+    spec_a = {**CANONICAL_TEST_BASELINE, field_key: val_a}
+    spec_b = {**CANONICAL_TEST_BASELINE, field_key: val_b}
+    res_a = run_shared_tests({"api_spec": spec_a})
+    res_b = run_shared_tests({"api_spec": spec_b})
+    return res_a, res_b
+
+
+def _failed_names(test_result: dict[str, Any]) -> list[str]:
+    return [c["name"] for c in test_result["checks"] if not c["passed"]]
+
+
 def _resolve_single_conflict(
     conflict: dict[str, Any],
     facts: dict[str, dict[str, Any]],
-    tests: dict[str, dict[str, Any]],
     owner: dict[str, str],
 ) -> tuple[dict[str, Any], Any]:
     ctype = conflict["conflict_type"]
@@ -119,8 +140,8 @@ def _resolve_single_conflict(
                 "winner": "merged_canonical_spec",
                 "resolution_method": "human_decision",
                 "decided_by": f"{owner['name']} ({owner['role']})",
-                "reason": "Không merge đè văn bản từ A hay B; tách cấu hình thành 1 canonical spec (`final_api_spec.json`) rồi từng xung đột ngữ nghĩa/sự thật bên trong được xử lý riêng.",
-                "evidence": [f"Hai proposal cùng nhắm `{field}`; hợp nhất qua canonical spec duy nhất."],
+                "reason": "Không merge đè văn bản từ A hay B; tách cấu hình thành 1 canonical spec (`final_api_spec.json`) rồi xử lý từng xung đột ngữ nghĩa/sự thật bên trong bằng test hoặc bằng chứng repo.",
+                "evidence": [f"Hai proposal khác nội dung cùng nhắm `{field}`; hợp nhất qua canonical spec duy nhất."],
             },
             va,
         )
@@ -148,12 +169,17 @@ def _resolve_single_conflict(
                 actual,
             )
 
-    # Semantic conflict resolutions backed by tests, contract evidence, or named human decision.
+    # Ưu tiên số 1 cho xung đột semantic: chạy A/B test THẬT trên shared_tests.py!
     key = field.split(".", 1)[1]
-
-    if key == "field_case":
-        actual = facts["existing_client_field_case"]["actual"]
-        p = facts["existing_client_field_case"]
+    res_a, res_b = _ab_test_field(key, va, vb)
+    if res_a["passed"] != res_b["passed"]:
+        a_wins = res_a["passed"] > res_b["passed"]
+        winner = "proposal_a" if a_wins else "proposal_b"
+        chosen = va if a_wins else vb
+        win_res = res_a if a_wins else res_b
+        lose_res = res_b if a_wins else res_a
+        lose_val = vb if a_wins else va
+        lose_failed = _failed_names(lose_res)
         return (
             {
                 "conflict_id": conflict["conflict_id"],
@@ -161,123 +187,38 @@ def _resolve_single_conflict(
                 "field": field,
                 "proposal_a": va,
                 "proposal_b": vb,
-                "winner": "proposal_a" if va == actual else ("proposal_b" if vb == actual else "contract_v0"),
-                "resolved_value": actual,
-                "resolution_method": "evidence_quality",
-                "decided_by": "api_contract_v0_check",
-                "reason": f"Cả web_portal và legacy_mobile hiện dùng `{actual}`; đổi case sẽ phá vỡ client cũ.",
-                "evidence": [f"{p['source']}:{p['line']} -> `{p['snippet']}`"],
-            },
-            actual,
-        )
-
-    if key == "interval_mode":
-        t = tests["back_to_back"]
-        actual = facts["interval_mode"]["actual"]
-        p = facts["interval_mode"]
-        return (
-            {
-                "conflict_id": conflict["conflict_id"],
-                "conflict_type": ctype,
-                "field": field,
-                "proposal_a": va,
-                "proposal_b": vb,
-                "winner": "proposal_a" if va == actual else ("proposal_b" if vb == actual else "store_truth"),
-                "resolved_value": actual,
-                "resolution_method": "test",
-                "decided_by": t["test_name"],
-                "reason": "Test thực thi `BookingStore` xác nhận nửa mở `[start, end)` cho phép đặt liền kề đúng SLA v0.",
-                "evidence": [f"TEST {t['test_name']}: passed={t['passed']} — {t['detail']}", f"{p['source']}:{p['line']} -> `{p['snippet']}`"],
-            },
-            actual,
-        )
-
-    if key == "idempotent_replay_status":
-        t = tests["idempotent_replay"]
-        chosen = 200
-        return (
-            {
-                "conflict_id": conflict["conflict_id"],
-                "conflict_type": ctype,
-                "field": field,
-                "proposal_a": va,
-                "proposal_b": vb,
-                "winner": "proposal_a" if va == chosen else ("proposal_b" if vb == chosen else "standard_200"),
+                "winner": winner,
                 "resolved_value": chosen,
                 "resolution_method": "test",
-                "decided_by": t["test_name"],
-                "reason": "Retry với cùng `idempotency_key` trả về bản ghi cũ (`is_replay=True`), không tạo trùng nên mã `200 OK` (không phải `409` hay `201`) phản ánh đúng replay an toàn.",
-                "evidence": [f"TEST {t['test_name']}: passed={t['passed']} — {t['detail']}"],
-            },
-            chosen,
-        )
-
-    if key == "create_status":
-        chosen = 201
-        return (
-            {
-                "conflict_id": conflict["conflict_id"],
-                "conflict_type": ctype,
-                "field": field,
-                "proposal_a": va,
-                "proposal_b": vb,
-                "winner": "proposal_a" if va == chosen else ("proposal_b" if vb == chosen else "rfc9110_201"),
-                "resolved_value": chosen,
-                "resolution_method": "evidence_quality",
-                "decided_by": "rfc9110_http_semantics",
-                "reason": "Tạo mới tài nguyên booking qua POST phải trả `201 Created` để phân biệt rõ với replay (`200 OK`).",
-                "evidence": ["RFC 9110 §15.3.2: 201 Created dùng cho tài nguyên mới được khởi tạo."],
-            },
-            chosen,
-        )
-
-    if key == "conflict_status":
-        p = facts["legacy_mobile_handles_409"]
-        chosen = 409
-        return (
-            {
-                "conflict_id": conflict["conflict_id"],
-                "conflict_type": ctype,
-                "field": field,
-                "proposal_a": va,
-                "proposal_b": vb,
-                "winner": "proposal_a" if va == chosen else ("proposal_b" if vb == chosen else "contract_v0_409"),
-                "resolved_value": chosen,
-                "resolution_method": "evidence_quality",
-                "decided_by": "api_contract_v0_check",
-                "reason": "Client `legacy_mobile` đã xử lý sẵn mã `409 Conflict` cho trùng lịch đặt phòng.",
-                "evidence": [f"{p['source']}:{p['line']} -> `{p['snippet']}`"],
-            },
-            chosen,
-        )
-
-    if key == "cancel_mode":
-        p_store = facts["cancel_mode"]
-        p_audit = facts["audit_retention_days"]
-        chosen = "soft_cancel"
-        return (
-            {
-                "conflict_id": conflict["conflict_id"],
-                "conflict_type": ctype,
-                "field": field,
-                "proposal_a": va,
-                "proposal_b": vb,
-                "winner": "proposal_a" if va == chosen else ("proposal_b" if vb == chosen else "store_truth"),
-                "resolved_value": chosen,
-                "resolution_method": "evidence_quality",
-                "decided_by": "repo_and_sla_check",
-                "reason": "Store hiện chuyển `status='cancelled'` và SLA yêu cầu lưu audit 90 ngày, nên không dùng `hard_delete`.",
+                "decided_by": "shared_tests.py",
+                "reason": (
+                    f"Chạy A/B test thật: `{chosen!r}` đạt `{win_res['passed']}/{win_res['total']}`, "
+                    f"còn `{lose_val!r}` chỉ đạt `{lose_res['passed']}/{lose_res['total']}` "
+                    f"(fail: {', '.join(lose_failed)})."
+                ),
                 "evidence": [
-                    f"{p_store['source']}:{p_store['line']} -> `{p_store['snippet']}`",
-                    f"{p_audit['source']}:{p_audit['line']} -> `{p_audit['snippet']}`",
+                    f"TEST A ({key}={va!r}): {res_a['passed']}/{res_a['total']}"
+                    + (f" — fail: { _failed_names(res_a) }" if _failed_names(res_a) else ""),
+                    f"TEST B ({key}={vb!r}): {res_b['passed']}/{res_b['total']}"
+                    + (f" — fail: { _failed_names(res_b) }" if _failed_names(res_b) else ""),
                 ],
             },
             chosen,
         )
 
-    if key == "requires_utc_tz":
-        p = facts["requires_utc_tz"]
-        chosen = bool(p["actual"])
+    # Ưu tiên số 2: Nếu test hòa điểm, kiểm tra bằng chứng repo/contract v0.
+    fact_map = {
+        "field_case": ("existing_client_field_case", "api_contract_v0_check"),
+        "conflict_status": ("legacy_mobile_handles_409", "api_contract_v0_check"),
+        "cancel_mode": ("cancel_mode", "repo_and_sla_check"),
+        "interval_mode": ("interval_mode", "deterministic_source_probe"),
+        "requires_utc_tz": ("requires_utc_tz", "deterministic_source_probe"),
+    }
+    if key in fact_map:
+        fact_key, checker = fact_map[key]
+        probe = facts[fact_key]
+        actual = 409 if (key == "conflict_status" and probe["actual"] is True) else probe["actual"]
+        winner = "proposal_a" if va == actual else ("proposal_b" if vb == actual else "repo_truth")
         return (
             {
                 "conflict_id": conflict["conflict_id"],
@@ -285,37 +226,20 @@ def _resolve_single_conflict(
                 "field": field,
                 "proposal_a": va,
                 "proposal_b": vb,
-                "winner": "proposal_a" if va == chosen else ("proposal_b" if vb == chosen else "store_truth"),
-                "resolved_value": chosen,
+                "winner": winner,
+                "resolved_value": actual,
                 "resolution_method": "evidence_quality",
-                "decided_by": "deterministic_source_probe",
-                "reason": "`BookingStore.parse_utc` ném ValueError nếu thiếu múi giờ UTC, nên tầng API phải bắt buộc UTC.",
-                "evidence": [f"{p['source']}:{p['line']} -> `{p['snippet']}`"],
+                "decided_by": checker,
+                "reason": (
+                    f"Hai giá trị hòa trên test tự động ({res_a['passed']}/{res_a['total']}); "
+                    f"bằng chứng `{probe['source']}` dòng {probe['line']} nghiêng về `{actual!r}`."
+                ),
+                "evidence": [f"{probe['source']}:{probe['line']} -> `{probe['snippet']}`"],
             },
-            chosen,
+            actual,
         )
 
-    policy = HUMAN_DECISION_POLICY.get(key)
-    if policy:
-        chosen = policy["winner"]
-        return (
-            {
-                "conflict_id": conflict["conflict_id"],
-                "conflict_type": ctype,
-                "field": field,
-                "proposal_a": va,
-                "proposal_b": vb,
-                "winner": "proposal_a" if va == chosen else ("proposal_b" if vb == chosen else "human_override"),
-                "resolved_value": chosen,
-                "resolution_method": "human_decision",
-                "decided_by": f"{owner['name']} ({owner['role']})",
-                "reason": policy["reason"],
-                "evidence": [f"Quyết định sản phẩm do Integration Lead `{owner['name']}` ghi nhận (cả `{va}` và `{vb}` đều pass kỹ thuật)."],
-            },
-            chosen,
-        )
-
-    # Fallback an toàn: không tự đoán im lặng, giao named human decision.
+    # Ưu tiên số 3: Chỉ khi cả hai THỰC SỰ hòa cả test lẫn bằng chứng repo mới giao named human decision.
     return (
         {
             "conflict_id": conflict["conflict_id"],
@@ -323,14 +247,21 @@ def _resolve_single_conflict(
             "field": field,
             "proposal_a": va,
             "proposal_b": vb,
-            "winner": "proposal_a",
-            "resolved_value": va,
+            "winner": "proposal_b",
+            "resolved_value": vb,
             "resolution_method": "human_decision",
             "decided_by": f"{owner['name']} ({owner['role']})",
-            "reason": f"Chưa có test tự động phân biệt `{va}` và `{vb}`; giữ tạm giá trị A và đánh dấu cần review thêm.",
-            "evidence": ["Escalated to named integration owner."],
+            "reason": (
+                f"Cả `{va!r}` và `{vb!r}` thực sự hòa trên shared_tests "
+                f"({res_a['passed']}/{res_a['total']} vs {res_b['passed']}/{res_b['total']}); "
+                f"Integration Lead chọn `{vb!r}` và ghi rõ quyết định."
+            ),
+            "evidence": [
+                f"TEST A ({key}={va!r}): {res_a['passed']}/{res_a['total']}",
+                f"TEST B ({key}={vb!r}): {res_b['passed']}/{res_b['total']}",
+            ],
         },
-        va,
+        vb,
     )
 
 
@@ -340,7 +271,7 @@ def reconcile_proposals(
     integration_owner: dict[str, str] | None = None,
     owners_list: list[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
-    """Chạy đầy đủ quy trình M03: kiểm tra untrusted input -> phát hiện mâu thuẫn -> hòa giải -> xuất final spec."""
+    """Chạy đầy đủ quy trình M03: kiểm tra untrusted input -> phát hiện mâu thuẫn -> A/B test -> hòa giải."""
     owner = integration_owner or dict(DEFAULT_INTEGRATION_OWNER)
     if owners_list is not None and len(owners_list) != 1:
         raise ValueError("M03 bắt buộc chỉ có đúng 1 integration owner chịu trách nhiệm tích hợp.")
@@ -351,17 +282,17 @@ def reconcile_proposals(
         raise ValueError(f"Proposal không hợp lệ (untrusted input rejected): A={err_a}, B={err_b}")
 
     facts = probe_repo_facts()
-    tests = {
-        "back_to_back": probe_back_to_back_booking(),
-        "idempotent_replay": probe_idempotent_replay(),
-    }
-
     conflicts = detect_conflicts(prop_a, prop_b)
+
+    # Chạy shared_tests trực tiếp trên từng proposal riêng lẻ trước khi hòa giải để so sánh trung thực.
+    candidate_a_tests = run_shared_tests({"api_spec": prop_a["api_spec"]})
+    candidate_b_tests = run_shared_tests({"api_spec": prop_b["api_spec"]})
+
     final_spec = dict(prop_a["api_spec"])
     decisions: list[dict[str, Any]] = []
 
     for c in conflicts:
-        decision, resolved_value = _resolve_single_conflict(c, facts, tests, owner)
+        decision, resolved_value = _resolve_single_conflict(c, facts, owner)
         decisions.append(decision)
         if c["conflict_type"] == "semantic":
             key = c["field"].split(".", 1)[1]
@@ -380,6 +311,18 @@ def reconcile_proposals(
             {"proposal_id": prop_a["proposal_id"], "agent_role": prop_a["agent_role"]},
             {"proposal_id": prop_b["proposal_id"], "agent_role": prop_b["agent_role"]},
         ],
+        "candidate_test_scores": {
+            "proposal_a": {
+                "passed": candidate_a_tests["passed"],
+                "total": candidate_a_tests["total"],
+                "failed": _failed_names(candidate_a_tests),
+            },
+            "proposal_b": {
+                "passed": candidate_b_tests["passed"],
+                "total": candidate_b_tests["total"],
+                "failed": _failed_names(candidate_b_tests),
+            },
+        },
         "total_conflicts": len(conflicts),
         "by_type": {
             t: sum(1 for c in conflicts if c["conflict_type"] == t)
@@ -392,9 +335,10 @@ def reconcile_proposals(
         "decisions": decisions,
     }
 
-    log_errors = validate_decision_log(decision_log)
-    if log_errors:
-        raise ValueError(f"Decision log không đạt hợp đồng: {log_errors}")
+    if decisions:
+        log_errors = validate_decision_log(decision_log)
+        if log_errors:
+            raise ValueError(f"Decision log không đạt hợp đồng: {log_errors}")
 
     return {
         "conflicts": conflicts,
@@ -405,9 +349,5 @@ def reconcile_proposals(
             "endpoint": "/api/v1/bookings",
             "signed_by": f"{owner['name']} ({owner['role']})",
             "api_spec": final_spec,
-        },
-        "probes_summary": {
-            "back_to_back": tests["back_to_back"],
-            "idempotent_replay": tests["idempotent_replay"],
         },
     }

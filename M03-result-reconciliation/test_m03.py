@@ -112,6 +112,19 @@ class TestM03Offline(unittest.TestCase):
                 ],
             )
 
+    def test_identical_proposals_produce_zero_conflicts(self):
+        self.assertEqual(detect_conflicts(_sample_a(), _sample_a()), [])
+
+    def test_reconcile_resolves_behavior_conflicts_by_real_ab_test(self):
+        rec = reconcile_proposals(_sample_a(), _sample_b())
+        by_field = {d["field"]: d for d in rec["decision_log"]["decisions"]}
+        self.assertEqual(by_field["api_spec.interval_mode"]["resolution_method"], "test")
+        self.assertEqual(by_field["api_spec.interval_mode"]["resolved_value"], "half_open")
+        self.assertEqual(by_field["api_spec.idempotent_replay_status"]["resolution_method"], "test")
+        self.assertEqual(by_field["api_spec.idempotent_replay_status"]["resolved_value"], 200)
+        self.assertEqual(by_field["api_spec.error_envelope"]["resolution_method"], "test")
+        self.assertEqual(by_field["api_spec.error_envelope"]["resolved_value"], "rfc7807")
+
     def test_reconcile_uses_all_three_resolution_methods(self):
         rec = reconcile_proposals(_sample_a(), _sample_b())
         log = rec["decision_log"]
