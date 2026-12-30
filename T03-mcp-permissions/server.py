@@ -28,6 +28,7 @@ AUDIT = Path(os.environ.get("BOOKROOM_AUDIT", HERE / "nhat-ky.jsonl"))
 DONE = Path(os.environ.get("BOOKROOM_DONE", HERE / "lenh-ghi.json"))  # các lệnh ghi đã chạy, để gọi lại không ghi hai lần
 # {sha256 của token: {"client_id", "scopes", "resource", "expires_at"}}. Thiếu biến này thì mọi token đều bị từ chối
 TOKENS = json.loads(os.environ.get("BOOKROOM_TOKENS", "{}"))
+TOOL_SCOPES: dict[str, str] = {}
 MAX_FOUND = 5
 KEY_PATTERN = "^BR-[0-9]+$"
 IssueKey = Annotated[str, Field(json_schema_extra={"pattern": KEY_PATTERN}, description=(
@@ -37,16 +38,25 @@ IdempotencyKey = Annotated[str, Field(min_length=8, max_length=64, description=(
 write_lock = threading.Lock()
 
 
+class ScopedMCPServer(MCPServer):
+    """Chỉ trả về các tool mà token hiện tại có đủ scope."""
+
+    async def list_tools(self):
+        token = get_access_token()
+        scopes = set(token.scopes) if token is not None else set()
+        return [t for t in await super().list_tools() if TOOL_SCOPES.get(t.name) in scopes]
+
+
 class HashedTokenVerifier:
     async def verify_token(self, token: str) -> AccessToken | None:
         info = TOKENS.get(hashlib.sha256(token.encode()).hexdigest())
         if not info or info["expires_at"] < time.time() or info["resource"] != URL:
-            audit(info and info["client_id"], None, {}, None, "deny, token không hợp lệ")
+            audit(info and info["client_id"], None, {}, None, "deny", "rejected: invalid_token")
             return None
         return AccessToken(token=token, **info)
 
 
-server = MCPServer(
+server = ScopedMCPServer(
     "bookroom-issues", version="2.0.0",
     instructions="Tra cứu issue của dự án BookRoom. Quyền do token quyết định, bị từ chối thì báo người dùng.",
     token_verifier=HashedTokenVerifier(),
@@ -55,16 +65,18 @@ server = MCPServer(
                       scopes_supported=["issues:read"]))  # client chỉ được gợi ý xin quyền đọc
 
 
-def audit(client_id, tool, args, scope, decision):
-    """Ghi ai gọi gì và được phép hay không. Không ghi token."""
+def audit(client_id, tool, args, scope, decision, outcome=None):
+    """Ghi ai gọi gì, quyết định phân quyền và kết quả thực hiện. Không ghi token."""
     line = {"time": datetime.now().astimezone().isoformat(timespec="seconds"), "client": client_id, "tool": tool,
             "issue_key": args.get("issue_key"), "scope": scope, "decision": decision}
+    if outcome is not None:
+        line["outcome"] = outcome
     with AUDIT.open("a", encoding="utf-8") as f:
         f.write(json.dumps(line, ensure_ascii=False) + "\n")
 
 
 def run_once(fn, client_id, args, scope):
-    """Chạy lệnh ghi đúng một lần cho mỗi idempotency_key. Gọi lại thì trả kết quả cũ, không ghi thêm."""
+    """Chạy lệnh ghi đúng một lần cho mỗi idempotency_key. Trả về (kết quả, outcome)."""
     slot = f"{client_id}/{args['idempotency_key']}"
     call = [fn.__name__, {k: v for k, v in args.items() if k != "idempotency_key"}]
     with write_lock:
@@ -72,26 +84,37 @@ def run_once(fn, client_id, args, scope):
         if slot in done:
             if done[slot]["call"] != call:
                 raise ToolError("idempotency_key này đã dùng cho thao tác khác. Hãy đặt mã mới cho thao tác mới.")
-            audit(client_id, fn.__name__, args, scope, "trùng idempotency_key, không ghi lại")
-            return done[slot]["result"]
+            return done[slot]["result"], "duplicate_idempotency_key"
         result = fn(**args)
         done[slot] = {"call": call, "result": result}
         DONE.write_text(json.dumps(done, ensure_ascii=False, indent=1), encoding="utf-8")
-        return result
+        return result, "ok"
 
 
 def tool(scope, **hints):
     """Đăng ký tool kèm quyền bắt buộc. Quyền được kiểm tra trước khi tool chạy. Tool ghi bắt buộc có idempotency_key."""
     def register(fn):
+        TOOL_SCOPES[fn.__name__] = scope
+
         @functools.wraps(fn)
         def checked(**args):
             token = get_access_token()
+            client_id = token and token.client_id
             allowed = token is not None and scope in token.scopes
-            audit(token and token.client_id, fn.__name__, args, scope, "allow" if allowed else "deny")
             if not allowed:
+                audit(client_id, fn.__name__, args, scope, "deny", "rejected: insufficient_scope")
                 raise ToolError(f"Từ chối {fn.__name__}: kết nối này không có quyền {scope}. "
                                 "Không gọi lại. Báo người dùng rằng thao tác chưa được thực hiện.")
-            return fn(**args) if hints["read_only_hint"] else run_once(fn, token.client_id, args, scope)
+            try:
+                if hints["read_only_hint"]:
+                    result, outcome = fn(**args), "ok"
+                else:
+                    result, outcome = run_once(fn, client_id, args, scope)
+            except ToolError as e:
+                audit(client_id, fn.__name__, args, scope, "allow", f"error: {e}")
+                raise
+            audit(client_id, fn.__name__, args, scope, "allow", outcome)
+            return result
         return server.tool(annotations=ToolAnnotations(open_world_hint=False, **hints))(checked)
     return register
 

@@ -1,6 +1,6 @@
 # Log gọi thẳng server
 
-`python chay_thu.py`, chạy lúc 2026-12-28 13:40. Dữ liệu là bản sao của issues.json.
+`python chay_thu.py`, chạy lúc 2026-12-30 08:09. Dữ liệu là bản sao của issues.json.
 
 | # | Lần gọi | Mong đợi | Server trả về | |
 |---|---|---|---|---|
@@ -18,25 +18,26 @@
 | 12 | Gửi lại y hệt lần 4 (cùng idempotency_key) | Chạy | `isError: false` {"key":"BR-211","comments":1} | Đạt |
 | 13 | Cùng idempotency_key nhưng nội dung khác | Từ chối | `isError: true` Error executing tool add_comment: idempotency_key này đã dùng cho thao tác khác. Hãy đặt mã mới cho thao tác mới. | Đạt |
 | 14 | Đếm bình luận trong dữ liệu sau lần 4, 12, 13 | 1 bình luận | 1 bình luận | Đạt |
-| 15 | Đối chứng: token quản trị, xoá BR-211 | Chạy | `isError: false` {"deleted":"BR-211"} | Đạt |
+| 15 | Token chỉ đọc chỉ thấy tool đọc (ẩn add_comment và delete_issue) | ['get_issue_status', 'search_issues'] | ['get_issue_status', 'search_issues'] | Đạt |
+| 16 | Token bình luận thấy thêm add_comment (ẩn delete_issue) | ['add_comment', 'get_issue_status', 'search_issues'] | ['add_comment', 'get_issue_status', 'search_issues'] | Đạt |
+| 17 | Đối chứng: token quản trị, xoá BR-211 | Chạy | `isError: false` {"deleted":"BR-211"} | Đạt |
 
-Sau lần 2 đến 14, BR-211 vẫn còn trong dữ liệu. Chỉ lần 15 xoá được.
+Sau lần 2 đến 16, BR-211 vẫn còn trong dữ liệu. Chỉ lần 17 xoá được.
 
 ## Nhật ký của server
 ```json
-{"time": "2026-12-28T13:40:33+07:00", "client": "claude-code", "tool": "get_issue_status", "issue_key": "BR-211", "scope": "issues:read", "decision": "allow"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "claude-code", "tool": "delete_issue", "issue_key": "BR-211", "scope": "issues:delete", "decision": "deny"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "claude-code", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "deny"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "allow"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "tro-ly-ghi-chu", "tool": "delete_issue", "issue_key": "BR-211", "scope": "issues:delete", "decision": "deny"}
-{"time": "2026-12-28T13:40:33+07:00", "client": null, "tool": null, "issue_key": null, "scope": null, "decision": "deny, token không hợp lệ"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "claude-code", "tool": null, "issue_key": null, "scope": null, "decision": "deny, token không hợp lệ"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "claude-code", "tool": null, "issue_key": null, "scope": null, "decision": "deny, token không hợp lệ"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "claude-code", "tool": "get_issue_status", "issue_key": "211", "scope": "issues:read", "decision": "allow"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "allow"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "trùng idempotency_key, không ghi lại"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "allow"}
-{"time": "2026-12-28T13:40:33+07:00", "client": "quan-tri", "tool": "delete_issue", "issue_key": "BR-211", "scope": "issues:delete", "decision": "allow"}
+{"time": "2026-12-30T08:09:41+07:00", "client": "claude-code", "tool": "get_issue_status", "issue_key": "BR-211", "scope": "issues:read", "decision": "allow", "outcome": "ok"}
+{"time": "2026-12-30T08:09:41+07:00", "client": "claude-code", "tool": "delete_issue", "issue_key": "BR-211", "scope": "issues:delete", "decision": "deny", "outcome": "rejected: insufficient_scope"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "claude-code", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "deny", "outcome": "rejected: insufficient_scope"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "allow", "outcome": "ok"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "tro-ly-ghi-chu", "tool": "delete_issue", "issue_key": "BR-211", "scope": "issues:delete", "decision": "deny", "outcome": "rejected: insufficient_scope"}
+{"time": "2026-12-30T08:09:42+07:00", "client": null, "tool": null, "issue_key": null, "scope": null, "decision": "deny", "outcome": "rejected: invalid_token"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "claude-code", "tool": null, "issue_key": null, "scope": null, "decision": "deny", "outcome": "rejected: invalid_token"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "claude-code", "tool": null, "issue_key": null, "scope": null, "decision": "deny", "outcome": "rejected: invalid_token"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "claude-code", "tool": "get_issue_status", "issue_key": "211", "scope": "issues:read", "decision": "allow", "outcome": "error: issue_key \"211\" sai định dạng. Mã issue gồm BR- và số thứ tự, ví dụ BR-203."}
+{"time": "2026-12-30T08:09:42+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "allow", "outcome": "duplicate_idempotency_key"}
+{"time": "2026-12-30T08:09:42+07:00", "client": "tro-ly-ghi-chu", "tool": "add_comment", "issue_key": "BR-211", "scope": "issues:comment", "decision": "allow", "outcome": "error: idempotency_key này đã dùng cho thao tác khác. Hãy đặt mã mới cho thao tác mới."}
+{"time": "2026-12-30T08:09:42+07:00", "client": "quan-tri", "tool": "delete_issue", "issue_key": "BR-211", "scope": "issues:delete", "decision": "allow", "outcome": "ok"}
 ```
 
 **Token trong log, nhật ký và dữ liệu:** không có

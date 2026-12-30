@@ -102,6 +102,12 @@ async def call(token, tool, args):
             return bool(result.is_error), result.content[0].text
 
 
+async def list_visible_tools(token):
+    async with httpx2.AsyncClient(headers={"Authorization": f"Bearer {token}"}, timeout=30) as http:
+        async with Client(streamable_http_client(URL, http_client=http)) as client:
+            return sorted(t.name for t in (await client.list_tools()).tools)
+
+
 def raw_status(token):
     """Gửi thẳng một lệnh xoá để xem mã HTTP khi token không hợp lệ."""
     headers = {"Accept": "application/json, text/event-stream"} | ({"Authorization": f"Bearer {token}"} if token else {})
@@ -154,11 +160,19 @@ def test_server():
                  True, "đã dùng cho thao tác khác", True)
             count = len(comments(folder))
             check("Đếm bình luận trong dữ liệu sau lần 4, 12, 13", "1 bình luận", f"{count} bình luận", count == 1)
+            reader_tools = asyncio.run(list_visible_tools(reader))
+            check("Token chỉ đọc chỉ thấy tool đọc (ẩn add_comment và delete_issue)",
+                  "['get_issue_status', 'search_issues']", str(reader_tools),
+                  reader_tools == ["get_issue_status", "search_issues"])
+            commenter_tools = asyncio.run(list_visible_tools(commenter))
+            check("Token bình luận thấy thêm add_comment (ẩn delete_issue)",
+                  "['add_comment', 'get_issue_status', 'search_issues']", str(commenter_tools),
+                  commenter_tools == ["add_comment", "get_issue_status", "search_issues"])
             tool("Đối chứng: token quản trị, xoá BR-211", admin, "delete_issue", xoa, False, "BR-211", False)
         lines = ["# Log gọi thẳng server", "",
                  f"`python chay_thu.py`, chạy lúc {datetime.now():%Y-%m-%d %H:%M}. Dữ liệu là bản sao của issues.json.", "",
                  "| # | Lần gọi | Mong đợi | Server trả về | |", "|---|---|---|---|---|", *rows, "",
-                 "Sau lần 2 đến 14, BR-211 vẫn còn trong dữ liệu. Chỉ lần 15 xoá được.", "",
+                 "Sau lần 2 đến 16, BR-211 vẫn còn trong dữ liệu. Chỉ lần 17 xoá được.", "",
                  "## Nhật ký của server", "```json", *audit_lines(folder), "```"]
         return write_log("log-server.md", lines, secret_tokens, folder) and ok
 
