@@ -115,6 +115,27 @@ class AgentTest(unittest.TestCase):
         quit_early = use("edit_file", path="times.py", old='"""Đổi', new='import os\nos._exit(0)\n"""Đổi')
         self.check(self.go(quit_early, *[stop("end_turn")] * 3), "escalated", "gate_failed", 4)
 
+    def test_in_gia_ran_tests_ok_thi_khong_qua_cong(self):
+        fake = use("edit_file", path="times.py", old='"""Đổi',
+                   new='import os, sys\nsys.stderr.write("Ran 6 tests in 0.001s\\n\\nOK\\n")\nsys.stderr.flush()\nos._exit(0)\n"""Đổi')
+        self.check(self.go(fake, *[stop("end_turn")] * 3), "escalated", "gate_failed", 4)
+
+    def test_read_file_dai_bao_con_lai_va_doc_tiep_duoc(self):
+        with tempfile.TemporaryDirectory() as folder:
+            space = Workspace(folder)
+            long_text = "A" * 6500 + "END_OF_FILE"
+            (space.root / "long.txt").write_text(long_text, encoding="utf-8")
+            space.files.append("long.txt")
+            part1, err1 = space.run("read_file", {"path": "long.txt"})
+            self.assertFalse(err1)
+            self.assertIn("còn 511 ký tự", part1)
+            self.assertIn("offset=6000", part1)
+            part2, err2 = space.run("read_file", {"path": "long.txt", "offset": 6000})
+            self.assertFalse(err2)
+            self.assertTrue(part2.endswith("END_OF_FILE"))
+            self.assertTrue(space.run("read_file", {"path": "long.txt", "offset": -1})[1])
+            self.assertTrue(space.run("read_file", {"path": "long.txt", "offset": "6000"})[1])
+
     def test_code_xoa_file_thi_agent_khong_bi_vang(self):
         delete = use("edit_file", path="times.py", old='"""Đổi', new='import os\nos.remove("booking.py")\n"""Đổi')
         result = self.go(delete, use("run_tests"), use("list_files"), limits=Limits(turns=3))
