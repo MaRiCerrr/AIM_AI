@@ -51,8 +51,23 @@ TOOLS = [
 
 
 class Notes:
-    def __init__(self):
+    """Lưu ghi chú NOTES.md ra file thật trên đĩa sau mỗi write_note để ngắt giữa chừng không mất."""
+
+    def __init__(self, path=None):
+        self.path = Path(path) if path is not None else HERE / "NOTES.md"
         self.lines = []
+        if self.path.is_file():
+            self.lines = [x for x in self.path.read_text(encoding="utf-8").splitlines() if x.strip()]
+
+    def append(self, line):
+        self.lines.append(line[:400])
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text("\n".join(self.lines) + "\n", encoding="utf-8")
+
+    def clear(self):
+        self.lines = []
+        if self.path.exists():
+            self.path.unlink()
 
     def text(self):
         return "\n".join(self.lines) or "(trống)"
@@ -76,7 +91,7 @@ def run_tool(name, args, notes):
         line = (args.get("line") or "").strip()
         if not line:
             return "Dòng trống.", True
-        notes.lines.append(line[:400])
+        notes.append(line)
         return f"Đã ghi. NOTES.md có {len(notes.lines)} dòng.", False
     if name == "read_notes":
         return notes.text(), False
@@ -101,21 +116,36 @@ def compact(steps, exchange_start, notes):
     return [steps[0], reminder] + steps[exchange_start:]
 
 
-def run(mode, max_turns=40):
-    """Chạy một lần. Trả về dict gồm từng lượt (input_tokens, tool đã gọi), các lần dọn, NOTES và câu trả lời cuối."""
+def run(mode, max_turns=40, notes_path=None, resume=False, stop_after_turns=None):
+    """Chạy một lần. Trả về dict gồm từng lượt (input_tokens, tool đã gọi), các lần dọn, NOTES và câu trả lời cuối.
+
+    Nếu resume=True thì nạp lại NOTES.md có sẵn trên đĩa và nhắc model làm tiếp từ đó."""
     assert mode in ("khong-don", "co-don")
-    notes, turns, cleanings, final = Notes(), [], [], ""
+    notes = Notes(notes_path)
+    if not resume:
+        notes.clear()
+    turns, cleanings, final = [], [], ""
     steps = [{"type": "user_input", "content": [{"type": "text", "text": TASK}]}]
-    last_input, sent, exchange_start = 0, 0, 1
+    if resume and notes.lines:
+        steps.append({"type": "user_input", "content": [{"type": "text", "text": GOAL_REMINDER.format(notes=notes.text())}]})
+    last_input, sent, exchange_start = 0, 0, len(steps)
+    interrupted = False
     for turn in range(1, max_turns + 1):
+        if stop_after_turns is not None and turn > stop_after_turns:
+            interrupted = True
+            break
         event = None
         projected = last_input + estimate(steps[sent:])
         if mode == "co-don" and projected >= TRIGGER * WINDOW and exchange_start > 1:
-            dropped = sum(1 for s in steps[1:exchange_start] if s["type"] == "function_result")
+            stale_ids = {s.get("call_id") for s in steps[1:exchange_start] if s["type"] == "function_result"}
+            dropped = len(stale_ids)
             steps = compact(steps, exchange_start, notes)
+            stale_results_left = sum(
+                1 for s in steps if s.get("type") == "function_result" and s.get("call_id") in stale_ids
+            )
             exchange_start = 2
             event = {"turn": turn, "projected": projected, "percent": round(100 * projected / WINDOW), "dropped_results": dropped,
-                     "stale_results_left": sum(1 for s in steps[2:exchange_start] if s["type"] == "function_result")}
+                     "stale_results_left": stale_results_left}
             cleanings.append(event)
         prefix = prefix_hash(steps)
         data = gemini.call_model(SYSTEM, steps, TOOLS, 2048)
@@ -137,4 +167,5 @@ def run(mode, max_turns=40):
         for c in calls:
             result, is_error = run_tool(c["name"], c.get("arguments") or {}, notes)
             steps.append({"type": "function_result", "call_id": c["id"], "name": c["name"], "is_error": is_error, "result": result})
-    return {"mode": mode, "turns": turns, "cleanings": cleanings, "notes": notes.lines, "final": final}
+    return {"mode": mode, "turns": turns, "cleanings": cleanings, "notes": notes.lines,
+            "notes_path": str(notes.path), "interrupted": interrupted, "final": final}

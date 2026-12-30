@@ -12,7 +12,7 @@ Model Gemini 3.5 Flash-Lite, 8 log CI (mỗi log đọc nguyên văn tốn kho�
 | Số lần dọn | 0 | 3 | |
 | Kiểm bằng code | 18/18 | 22/22 | cả hai đạt |
 
-Chế độ không dọn vượt cửa sổ giả định từ lượt 5 (17.684 token) tới lượt 19, nên với một model cửa sổ 32.000 token thì lần chạy đó đã hỏng. Chế độ có dọn không lượt nào vượt cửa sổ.
+Chế độ không dọn vượt cửa sổ giả định từ lượt 9 (35.052 token) tới lượt 19, nên với một model cửa sổ 32.000 token thì lần chạy đó đã hỏng. Chế độ có dọn không lượt nào vượt cửa sổ.
 
 ## Từng lần dọn (chế độ có dọn)
 
