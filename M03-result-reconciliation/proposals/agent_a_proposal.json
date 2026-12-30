@@ -1,0 +1,26 @@
+{
+  "proposal_id": "M03-PROP-A",
+  "agent_role": "api-dx-designer",
+  "target_file": "integrated_api.py",
+  "target_section": "POST /api/v1/bookings",
+  "summary": "Đề xuất API đặt phòng tối ưu cho frontend TypeScript với định dạng snake_case, mã trạng thái chuẩn và thông báo lỗi đơn giản.",
+  "endpoint": "POST /api/v1/bookings",
+  "api_spec": {
+    "field_case": "snake_case",
+    "create_status": 201,
+    "idempotent_replay_status": 200,
+    "conflict_status": 409,
+    "interval_mode": "half_open",
+    "cancel_mode": "soft_cancel",
+    "error_envelope": "simple_message",
+    "requires_utc_tz": true,
+    "pagination_style": "cursor"
+  },
+  "factual_claims": {
+    "supports_idempotency_key": true,
+    "has_thread_lock": true,
+    "cancel_mode": "soft_cancel",
+    "requires_utc_tz": true
+  },
+  "rationale": "Ưu tiên trải nghiệm dev frontend TS hiện đại bằng cách giữ nguyên snake_case nhất quán với web portal, hỗ trợ idempotency key giảm thiểu request trùng lặp và dùng error envelope đơn giản dễ parse."
+}

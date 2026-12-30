@@ -1,0 +1,20 @@
+{
+  "service": "bookroom-api",
+  "version": "v0",
+  "endpoint_path": "/api/v1/bookings",
+  "existing_clients": {
+    "web_portal": {
+      "expects_field_case": "snake_case",
+      "timezone_format": "ISO-8601 UTC"
+    },
+    "legacy_mobile": {
+      "expects_field_case": "snake_case",
+      "handles_409_conflict": true
+    }
+  },
+  "sla_notes": {
+    "audit_retention_days": 90,
+    "double_booking_allowed": false,
+    "back_to_back_bookings_allowed": true
+  }
+}

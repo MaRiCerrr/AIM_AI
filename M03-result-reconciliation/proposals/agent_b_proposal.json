@@ -1,0 +1,26 @@
+{
+  "proposal_id": "M03-PROP-B",
+  "agent_role": "api-reliability-designer",
+  "target_file": "integrated_api.py",
+  "target_section": "POST /api/v1/bookings",
+  "summary": "Đề xuất API tuân thủ RFC7807, giữ snake_case, hỗ trợ idempotency_key và khóa luồng an toàn tuyệt đối.",
+  "endpoint": "POST /api/v1/bookings",
+  "api_spec": {
+    "field_case": "snake_case",
+    "create_status": 201,
+    "idempotent_replay_status": 200,
+    "conflict_status": 409,
+    "interval_mode": "half_open",
+    "cancel_mode": "soft_cancel",
+    "error_envelope": "rfc7807",
+    "requires_utc_tz": true,
+    "pagination_style": "cursor"
+  },
+  "factual_claims": {
+    "supports_idempotency_key": true,
+    "has_thread_lock": true,
+    "cancel_mode": "soft_cancel",
+    "requires_utc_tz": true
+  },
+  "rationale": "Đảm bảo tính tin cậy cao, tương thích client cũ, tuân thủ chặt chẽ khóa luồng và chuẩn RFC7807 cho hệ thống BookRoom."
+}

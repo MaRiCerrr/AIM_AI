@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-12-30T14:22:53",
+  "integration_owner": {
+    "name": "MaRiCerrr",
+    "role": "Integration Lead (Single Accountable Owner)"
+  },
+  "integration_owners": [
+    {
+      "name": "MaRiCerrr",
+      "role": "Integration Lead (Single Accountable Owner)"
+    }
+  ],
+  "proposals": [
+    {
+      "proposal_id": "M03-PROP-A",
+      "agent_role": "api-dx-designer"
+    },
+    {
+      "proposal_id": "M03-PROP-B",
+      "agent_role": "api-reliability-designer"
+    }
+  ],
+  "total_conflicts": 2,
+  "by_type": {
+    "textual_merge": 1,
+    "semantic": 1,
+    "factual": 0
+  },
+  "by_method": {
+    "test": 0,
+    "evidence_quality": 0,
+    "human_decision": 2
+  },
+  "decisions": [
+    {
+      "conflict_id": "TXT-01",
+      "conflict_type": "textual_merge",
+      "field": "integrated_api.py::POST /api/v1/bookings",
+      "proposal_a": "POST /api/v1/bookings",
+      "proposal_b": "POST /api/v1/bookings",
+      "winner": "merged_canonical_spec",
+      "resolution_method": "human_decision",
+      "decided_by": "MaRiCerrr (Integration Lead (Single Accountable Owner))",
+      "reason": "Không merge đè văn bản từ A hay B; tách cấu hình thành 1 canonical spec (`final_api_spec.json`) rồi từng xung đột ngữ nghĩa/sự thật bên trong được xử lý riêng.",
+      "evidence": [
+        "Hai proposal cùng nhắm `integrated_api.py::POST /api/v1/bookings`; hợp nhất qua canonical spec duy nhất."
+      ]
+    },
+    {
+      "conflict_id": "SEM-02",
+      "conflict_type": "semantic",
+      "field": "api_spec.error_envelope",
+      "proposal_a": "simple_message",
+      "proposal_b": "rfc7807",
+      "winner": "proposal_b",
+      "resolved_value": "rfc7807",
+      "resolution_method": "human_decision",
+      "decided_by": "MaRiCerrr (Integration Lead (Single Accountable Owner))",
+      "reason": "Cả rfc7807 và simple_message đều hợp lệ về mặt kỹ thuật, nhưng Integration Lead chọn rfc7807 để chuẩn hóa type/title/status/detail cho cả web portal và client tích hợp mới.",
+      "evidence": [
+        "Quyết định sản phẩm do Integration Lead `MaRiCerrr` ghi nhận (cả `simple_message` và `rfc7807` đều pass kỹ thuật)."
+      ]
+    }
+  ]
+}

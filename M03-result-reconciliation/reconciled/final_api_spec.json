@@ -1,0 +1,17 @@
+{
+  "service": "bookroom-api",
+  "version": "v1-reconciled",
+  "endpoint": "/api/v1/bookings",
+  "signed_by": "MaRiCerrr (Integration Lead (Single Accountable Owner))",
+  "api_spec": {
+    "field_case": "snake_case",
+    "create_status": 201,
+    "idempotent_replay_status": 200,
+    "conflict_status": 409,
+    "interval_mode": "half_open",
+    "cancel_mode": "soft_cancel",
+    "error_envelope": "rfc7807",
+    "requires_utc_tz": true,
+    "pagination_style": "cursor"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "conflict_id": "TXT-01",
+    "conflict_type": "textual_merge",
+    "field": "integrated_api.py::POST /api/v1/bookings",
+    "description": "Cả api-dx-designer và api-reliability-designer cùng sửa trực tiếp mục `POST /api/v1/bookings` trong `integrated_api.py` với đặc tả khác nhau.",
+    "proposal_a": "POST /api/v1/bookings",
+    "proposal_b": "POST /api/v1/bookings"
+  },
+  {
+    "conflict_id": "SEM-02",
+    "conflict_type": "semantic",
+    "field": "api_spec.error_envelope",
+    "description": "Hai đề xuất đều parse hợp lệ nhưng hành vi `error_envelope` mâu thuẫn ('simple_message' vs 'rfc7807').",
+    "proposal_a": "simple_message",
+    "proposal_b": "rfc7807"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "run_at": "2026-12-30T14:22:53",
+  "run_id": "m03-20261230-142247",
+  "model": "gemini-3.5-flash-lite",
+  "integration_owner": {
+    "name": "MaRiCerrr",
+    "role": "Integration Lead (Single Accountable Owner)"
+  },
+  "total_tokens": 3525,
+  "total_input_tokens": 2844,
+  "total_output_tokens": 681,
+  "workers": [
+    {
+      "proposal_id": "M03-PROP-A",
+      "agent_role": "api-dx-designer",
+      "attempts": 1,
+      "input_tokens": 827,
+      "output_tokens": 341,
+      "total_tokens": 1168,
+      "latency_s": 1.99,
+      "valid_contract": true
+    },
+    {
+      "proposal_id": "M03-PROP-B",
+      "agent_role": "api-reliability-designer",
+      "attempts": 1,
+      "input_tokens": 2017,
+      "output_tokens": 340,
+      "total_tokens": 2357,
+      "latency_s": 1.8,
+      "valid_contract": true
+    }
+  ],
+  "conflicts_by_type": {
+    "textual_merge": 1,
+    "semantic": 1,
+    "factual": 0
+  },
+  "resolutions_by_method": {
+    "test": 0,
+    "evidence_quality": 0,
+    "human_decision": 2
+  },
+  "shared_tests": {
+    "passed": 8,
+    "total": 8,
+    "all_passed": true
+  }
+}
