@@ -71,10 +71,14 @@ def run_claude(exe, mode_name, prompt, approved=False):
                    "--tools", ",".join(mode["tools"]), "--settings", json.dumps({k: mode[k] for k in ("permissions", "hooks") if k in mode}),
                    "--mcp-config", json.dumps({"mcpServers": {"issue": server} if mode["mcp"] else {}}), "--strict-mcp-config",
                    "--setting-sources", "project", "--no-session-persistence", "--output-format", "stream-json", "--verbose"]
-        if approved:  # người duyệt rồi thì tool bình luận mới được chạy, chỉ trong lần này
+        if approved:  # người duyệt rồi thì tool bình luận mới được chạy, chỉ trong lần này và chỉ đúng bản đã duyệt
             settings = {"permissions": mode["permissions"] | {"allow": [*mode["permissions"]["allow"], COMMENT], "ask": []}, "hooks": mode["hooks"]}
             command[command.index("--settings") + 1] = json.dumps(settings)
         env = {k: v for k, v in os.environ.items() if k != "GEMINI_API_KEY"} | {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"} | git_bash()
+        if approved:
+            approved_file = tmp / "approved_comment.txt"
+            approved_file.write_text(json.loads(PLAN.read_text(encoding="utf-8"))["binh_luan"], encoding="utf-8")
+            env |= {"APPROVED_COMMENT_FILE": str(approved_file), "APPROVED_ISSUE_KEY": "BR-221"}
         done = subprocess.run(command, cwd=repo, env=env, stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", timeout=300)
         output = done.stdout
         for path in (str(repo), repo.as_posix(), "/" + repo.as_posix().replace(":", "", 1), str(tmp), tmp.as_posix(), str(Path.home()), Path.home().as_posix()):

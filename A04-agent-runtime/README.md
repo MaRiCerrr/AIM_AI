@@ -2,7 +2,7 @@
 
 - **Module:** [Agent](https://aim-training-tan.vercel.app/roadmap/library/roadmap-m4)
 - **Runtime:** Claude Code 2.1.358, model Claude Haiku 5.5
-- **Trạng thái:** Chưa nộp
+- **Trạng thái:** Đã nộp
 
 ## Ghi chú nộp bài
 Em chọn Claude Code làm runtime thay vì tự viết vòng lặp, vì có sẵn phân quyền và chế độ lập kế hoạch. Agent đọc log CI, chạy test rồi bình luận nguyên nhân vào issue (Jira giả lập trên máy), chỉ dùng 4 tool và không sửa được code. Em chạy thật 3 ca: agent tìm đủ 2 lỗi, bị chặn khi chưa được duyệt, và đăng đúng một bình luận sau khi em duyệt.
@@ -14,7 +14,7 @@ Chọn giữa tự viết vòng lặp và dùng harness có sẵn, nộp cấu h
 
 | Cần nộp | Ở đâu |
 |---|---|
-| Cấu hình runtime | [runtime.json](runtime.json), kèm hook giới hạn shell [chi_chay_test.py](chi_chay_test.py) |
+| Cấu hình runtime | [runtime.json](runtime.json), kèm hook giới hạn shell [chi_chay_test.py](chi_chay_test.py) và hook so nội dung bình luận [chi_dang_da_duyet.py](chi_dang_da_duyet.py) |
 | Danh sách tool | Mục 2 |
 | Lý do chọn | Mục 1 |
 | Log chạy thật | Mục 4 |

@@ -22,7 +22,8 @@
       },
       "hooks": {
         "PreToolUse": [
-          {"matcher": "Bash", "hooks": [{"type": "command", "command": "python -B \"{thu_muc_bai}/chi_chay_test.py\" || exit 2"}]}
+          {"matcher": "Bash", "hooks": [{"type": "command", "command": "python -B \"{thu_muc_bai}/chi_chay_test.py\" || exit 2"}]},
+          {"matcher": "mcp__issue__add_comment", "hooks": [{"type": "command", "command": "python -B \"{thu_muc_bai}/chi_dang_da_duyet.py\" || exit 2"}]}
         ]
       }
     }
