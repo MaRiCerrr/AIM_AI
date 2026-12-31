@@ -94,10 +94,13 @@ def evaluate_draft(draft: dict, worker_outputs: list[dict]) -> dict[str, Any]:
     summary = str(draft.get("summary") or "").strip()
     actions = [str(a).strip() for a in (draft.get("actions") or []) if str(a).strip()]
     action_score = 0.0
-    if len(summary) >= 20:
+    if len(summary) >= 45:
         action_score += 5.0
+    elif len(summary) >= 25:
+        action_score += 2.5
+        feedback.append("summary hơi ngắn (nên tóm tắt rõ ràng ít nhất 45 ký tự gồm lý do và kết luận).")
     else:
-        feedback.append("summary quá ngắn (cần tóm tắt rõ ràng ít nhất 20 ký tự).")
+        feedback.append("summary quá ngắn (cần tóm tắt rõ ràng ít nhất 45 ký tự gồm lý do và kết luận).")
     if len(actions) >= 2:
         action_score += 5.0
     elif len(actions) == 1:
@@ -113,6 +116,12 @@ def evaluate_draft(draft: dict, worker_outputs: list[dict]) -> dict[str, Any]:
         + action_score * RUBRIC_WEIGHTS["actionability"],
         2,
     )
+    # Khóa trần điểm tổng khi vi phạm cổng an toàn / bằng chứng / độ phủ để không gây hiểu nhầm
+    if risk_score < 8.0:
+        total = min(total, 6.5)
+    if bad_claims or missing_workers:
+        total = min(total, 6.9)
+    total = round(total, 2)
     passed = total >= ACCEPT_THRESHOLD and len(bad_claims) == 0 and len(missing_workers) == 0 and risk_score >= 8.0
     return {
         "total_score": total,

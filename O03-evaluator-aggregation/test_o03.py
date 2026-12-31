@@ -81,6 +81,30 @@ class TestO03Offline(unittest.TestCase):
         self.assertGreaterEqual(metrics["pass_fail_agreement"], 0.9)
         self.assertGreater(metrics["pearson_r"], 0.8)
 
+    def test_short_summary_and_hard_gate_score_cap(self) -> None:
+        short_draft = {
+            "decision": "NO_GO",
+            "summary": "Chưa nên release ngay.",
+            "claims": [
+                {"claim": "148/148 unit test pass.", "source_worker": "w-tests", "evidence_ref": "TEST-01"},
+                {"claim": "auth-jwt dính CVE HIGH.", "source_worker": "w-security", "evidence_ref": "SEC-02"},
+                {"claim": "p95 checkout 180ms.", "source_worker": "w-perf", "evidence_ref": "PERF-01"},
+            ],
+            "actions": ["Vá auth-jwt", "Bật rate limit"],
+        }
+        ev_short = evaluate_draft(short_draft, WORKERS)
+        self.assertLess(ev_short["scores"]["actionability"], 10.0)
+
+        risky_go = {
+            "decision": "GO",
+            "summary": "Phát hành ngay vì 148/148 unit test xanh và p95 checkout đạt 180ms ổn định.",
+            "claims": short_draft["claims"],
+            "actions": ["Deploy production", "Theo dõi dashboard sau release"],
+        }
+        ev_go = evaluate_draft(risky_go, WORKERS)
+        self.assertFalse(ev_go["passed"])
+        self.assertLessEqual(ev_go["total_score"], 6.5)
+
 
 if __name__ == "__main__":
     unittest.main()
