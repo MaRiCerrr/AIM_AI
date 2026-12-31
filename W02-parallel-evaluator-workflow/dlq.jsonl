@@ -1,0 +1,2 @@
+{"run_id": "w02-eval-884c26ae", "pr_id": "PR-01", "mode": "parallel_evaluator", "stage": "evaluator_loop_cap", "iterations": 2, "score": 0.7, "reason": "Đạt giới hạn 2 vòng lặp nhưng rubric vẫn 0.7 < 0.85"}
+{"run_id": "w02-single-f2356d6a", "pr_id": "PR-BAD", "mode": "single_pass", "stage": "input_gate", "errors": ["Thiếu trường bắt buộc: title", "Thiếu trường bắt buộc: code"]}

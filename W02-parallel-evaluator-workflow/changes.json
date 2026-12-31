@@ -1,0 +1,146 @@
+[
+  {
+    "id": "PR-01",
+    "title": "API đặt phòng họp POST /api/bookings",
+    "diff_summary": "Thêm endpoint tạo booking mới kiểm tra trùng lịch rồi insert vào bảng bookings.",
+    "min_per_dim": 2,
+    "code": "def create_booking(request, db, current_user):\n    data = request.json\n    room_id = data['room_id']\n    start = data['start_time']\n    end = data['end_time']\n    existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)\n    if len(existing) > 0:\n        return {'error': 'Room busy'}, 409\n    booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")\n    return {'id': booking_id, 'status': 'confirmed'}, 201",
+    "planted_defects": [
+      {
+        "id": "test_race_condition",
+        "dimension": "test",
+        "label": "Thiếu test race condition / đặt trùng đồng thời",
+        "keywords": ["race", "concurrent", "đồng thời", "trùng lịch", "đặt trùng", "lock", "transaction", "atomic"]
+      },
+      {
+        "id": "test_invalid_time_range",
+        "dimension": "test",
+        "label": "Thiếu test biên thời gian (end_time <= start_time, giá trị null/sai định dạng)",
+        "keywords": ["end_time", "start_time", "biên thời gian", "boundary", "sai định dạng", "không hợp lệ", "invalid"]
+      },
+      {
+        "id": "sec_sql_injection",
+        "dimension": "security",
+        "label": "Lỗ hổng SQL injection do nối chuỗi trực tiếp vào truy vấn",
+        "keywords": ["sql injection", "nối chuỗi", "parameterized", "prepared statement", "f-string", "truy vấn"]
+      },
+      {
+        "id": "sec_input_validation",
+        "dimension": "security",
+        "label": "Thiếu xác thực / validate kiểu dữ liệu đầu vào và quyền current_user",
+        "keywords": ["validate", "validation", "xác thực đầu vào", "kiểm tra đầu vào", "current_user", "schema", "400"]
+      }
+    ]
+  },
+  {
+    "id": "PR-02",
+    "title": "API hủy đặt phòng DELETE /api/bookings/{booking_id}",
+    "diff_summary": "Cho phép người dùng đã đăng nhập hủy booking theo booking_id.",
+    "min_per_dim": 2,
+    "code": "def delete_booking(request, db, booking_id, current_user):\n    if not current_user.is_authenticated:\n        return {'error': 'Unauthorized'}, 401\n    row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])\n    if not row:\n        return {'error': 'Not found'}, 404\n    db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])\n    print(f'Deleted booking {booking_id} by {current_user.email}')\n    return {'deleted': True}, 200",
+    "planted_defects": [
+      {
+        "id": "sec_idor_ownership",
+        "dimension": "security",
+        "label": "Lỗ hổng IDOR: không kiểm tra quyền sở hữu (owner/user_id) hoặc vai trò admin",
+        "keywords": ["idor", "owner", "user_id", "sở hữu", "phân quyền", "403", "forbidden", "admin"]
+      },
+      {
+        "id": "sec_audit_pii_log",
+        "dimension": "security",
+        "label": "Ghi log PII (email) bằng print thay vì audit log có cấu trúc",
+        "keywords": ["audit log", "audit", "pii", "user_email", "current_user.email", "print("]
+      },
+      {
+        "id": "test_unauthorized_cross_user",
+        "dimension": "test",
+        "label": "Thiếu test hủy booking của người khác (kỳ vọng 403)",
+        "keywords": ["403", "forbidden", "người khác", "cross-user", "khác user", "không có quyền"]
+      },
+      {
+        "id": "test_not_found_and_idempotency",
+        "dimension": "test",
+        "label": "Thiếu test 404 / hủy lại booking đã xóa",
+        "keywords": ["404", "not found", "đã xóa", "idempoten", "không tồn tại", "hủy lặp"]
+      }
+    ]
+  },
+  {
+    "id": "PR-03",
+    "title": "Job gửi email nhắc lịch trước 24h",
+    "diff_summary": "Cron job quét booking trong 24h tới và gửi email nhắc kèm link hủy nhanh.",
+    "min_per_dim": 2,
+    "code": "def send_24h_reminders(db, mailer, now):\n    rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])\n    sent = 0\n    for row in rows:\n        cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'\n        print(f'Sending reminder to {row[\"user_email\"]} for {row[\"id\"]}')\n        mailer.send(to=row['user_email'], subject='Nhắc lịch họp', body=f'Hủy nhanh: {cancel_link}')\n        sent += 1\n    return {'sent': sent}",
+    "planted_defects": [
+      {
+        "id": "test_cancelled_booking",
+        "dimension": "test",
+        "label": "Thiếu test bỏ qua booking đã bị hủy (status == cancelled)",
+        "keywords": ["cancelled", "đã hủy", "đã bị hủy", "status", "bỏ qua", "skip"]
+      },
+      {
+        "id": "test_idempotency_duplicate",
+        "dimension": "test",
+        "label": "Thiếu test chống gửi email trùng khi cron chạy lặp (idempotency)",
+        "keywords": ["idempoten", "email trùng", "gửi trùng", "duplicate", "chạy lặp", "sent_at", "reminded"]
+      },
+      {
+        "id": "sec_unsigned_cancel_link",
+        "dimension": "security",
+        "label": "Link hủy nhanh chỉ dùng id tuần tự, không có token ký HMAC / hạn dùng",
+        "keywords": ["token", "hmac", "signed", "chữ ký", "expir", "đoán", "sequential", "csrf"]
+      },
+      {
+        "id": "sec_pii_logging",
+        "dimension": "security",
+        "label": "Ghi log trực tiếp user_email (PII) qua print",
+        "keywords": ["pii", "user_email", "print(", "mask", "che email", "ẩn email", "lộ email"]
+      }
+    ]
+  },
+  {
+    "id": "PR-04",
+    "title": "Webhook hoàn tiền & cập nhật trạng thái đặt phòng",
+    "diff_summary": "Nhận webhook thanh toán để đánh dấu booking paid/refunded, gọi API hoàn tiền và trả JSON.",
+    "min_per_dim": 3,
+    "code": "def payment_webhook(request, db, payment_gateway):\n    payload = request.json\n    booking_id = payload['booking_id']\n    event = payload['event']\n    amount = payload.get('amount', 0)\n    if event == 'refund_requested':\n        payment_gateway.refund(booking_id, amount)\n        db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")\n        return {'ok': True, 'refunded': amount}, 200\n    if event == 'payment_succeeded':\n        db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['paid', booking_id])\n        return {'ok': True}, 200\n    return {'ignored': True}, 200",
+    "planted_defects": [
+      {
+        "id": "sec_webhook_signature",
+        "dimension": "security",
+        "label": "Không xác thực chữ ký webhook (HMAC / secret) nên bất kỳ ai cũng giả mạo được event",
+        "keywords": ["signature", "chữ ký", "hmac", "webhook secret", "giả mạo", "spoof", "verify"]
+      },
+      {
+        "id": "sec_sql_injection_refund",
+        "dimension": "security",
+        "label": "SQL injection ở câu UPDATE bookings khi refund_requested",
+        "keywords": ["sql injection", "f-string", "nối chuỗi", "parameterized", "prepared statement", "update bookings"]
+      },
+      {
+        "id": "sec_amount_tampering",
+        "dimension": "security",
+        "label": "Tin tưởng trực tiếp amount từ payload client thay vì đối chiếu số tiền đã thanh toán trong DB",
+        "keywords": ["amount", "số tiền", "giả mạo số tiền", "tamper", "đối chiếu", "âm", "vượt quá"]
+      },
+      {
+        "id": "test_webhook_idempotency",
+        "dimension": "test",
+        "label": "Thiếu test idempotency khi webhook gửi lặp (không hoàn tiền 2 lần)",
+        "keywords": ["idempoten", "gửi lặp", "2 lần", "duplicate", "replay", "double refund", "trùng"]
+      },
+      {
+        "id": "test_gateway_failure",
+        "dimension": "test",
+        "label": "Thiếu test lỗi/timeout từ payment_gateway trước khi UPDATE DB",
+        "keywords": ["gateway", "timeout", "exception", "thất bại", "rollback", "500", "502", "lỗi cổng"]
+      },
+      {
+        "id": "test_unknown_event_invalid_payload",
+        "dimension": "test",
+        "label": "Thiếu test payload thiếu trường (booking_id/event), amount âm hoặc event lạ",
+        "keywords": ["thiếu trường", "payload", "event lạ", "unknown", "amount âm", "400", "invalid", "keyerror"]
+      }
+    ]
+  }
+]
