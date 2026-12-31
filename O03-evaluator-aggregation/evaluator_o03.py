@@ -1,4 +1,4 @@
-"""Bộ chấm theo rubric có trọng số và hiệu chuẩn trên 30 mẫu human-rated (O03 / AG 12).
+"""Bộ chấm theo rubric có trọng số và hàm hiệu chuẩn evaluator (O03 / AG 12).
 
 Thiết kế:
 - Rubric 4 tiêu chí (thang 0..10):

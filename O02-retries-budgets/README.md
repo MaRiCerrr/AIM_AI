@@ -17,13 +17,17 @@ Bài thực hành module **M6 · Orchestrator**: xử lý lỗi tạm thời/vĩ
 
 | Kịch bản | Trạng thái | Workers xong / lỗi | Retries | Tokens | Cost (USD) | Kết quả |
 |---|---|---|---:|---:|---:|---|
-| `S1_transient_recovery` | `complete` | 2 / 0 | 2/4 | 398/4000 | 0.000075 | Tôn trọng `Retry-After=0.15s`, backoff+jitter, hồi phục lượt 3 |
-| `S2_permanent_no_retry` | `partial_worker_failed` | 1 / 1 | 0/3 | 240/3000 | 0.000042 | `401` dừng ngay (`0` retry), `gateway` vẫn hoàn tất |
-| `S3_idempotent_side_effect` | `complete` | 1 / 0 | 1/3 | 200/3000 | 0.000035 | `504` sau khi ghi → `server_writes=1`, `ticket=TKT-101`, `dedup_hits=1` |
+| `S1_transient_recovery` | `complete` | 2 / 0 | 2/2 | 398/4000 | 0.000075 | Tôn trọng `Retry-After=0.15s`, backoff+jitter, hồi phục lượt 3 (`max_retries_per_run=2`, ≤20% của 10 steps) |
+| `S2_permanent_no_retry` | `partial_worker_failed` | 1 / 1 | 0/2 | 240/3000 | 0.000042 | `401` dừng ngay (`0` retry), `gateway` vẫn hoàn tất |
+| `S3_idempotent_side_effect` | `complete` | 1 / 0 | 1/2 | 200/3000 | 0.000035 | `504` sau khi ghi → request retry chạm `server_db` lần 2, server tự dedup (`server_writes=1`, `server_dedup_hits=1`, `ticket=TKT-101`) |
 | `S4_budget_exhausted_best_so_far` | `partial_budget_exhausted` | 1 / 1 | 0/2 | 600/500 | 0.000114 | Dừng tại `tokens (600 >= 500)`, giữ kết quả `['database']` |
 | `S5_circuit_breaker` | `recovered` | - | - | - | - | `closed -> open` (chặn fail-fast) `-> half_open -> closed` |
 
-> **Lưu ý phát hiện từ lần chạy đầu:** Khi để `failure_threshold=2` mặc định ở `S1`, circuit breaker đã mở ngay sau lượt 2 (`429` + `503`) làm lượt 3 bị `circuit_open_skip`. Đã cấu hình rõ `failure_threshold=3` cho `S1` để kiểm chứng hồi phục retry, còn `S5` giữ `failure_threshold=2` để kiểm chứng circuit breaker mở.
+> **Ghi chú trung thực về phạm vi kiểm thử:**
+> - Trong `chay_thu.py`, chỉ worker `database-live` ở `S1` gọi Gemini API thật; các lỗi `429/503/401/504/529` ở `S1`–`S5` được inject xác định để tái lập chính xác và không đốt API quota.
+> - Ở `S4`, số token là `600/500` vì chi phí token của 1 lượt chỉ biết *sau khi* worker hoàn tất; `BudgetTracker.check_before_step()` chặn đúng trước khi chạy worker kế tiếp (`payments`).
+> - Ở `S1`, cấu hình `failure_threshold=3` để kiểm chứng hồi phục sau 2 lỗi tạm thời liên tiếp (`429` + `503`), còn `S5` giữ `failure_threshold=2` để kiểm chứng circuit breaker mở.
+> - Ở `S3`, `server_db` (mô phỏng server đích) được **tách biệt hoàn toàn** khỏi `client_ledger` (phía orchestrator) để đảm bảo request retry thực sự chạm server lần 2 và server tự dedup theo `idempotency_key`.
 
 ## Cách chạy
 ```bash

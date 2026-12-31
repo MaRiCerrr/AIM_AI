@@ -16,7 +16,7 @@ OUT_MD = ROOT / "log-evaluator-aggregation.md"
 
 
 def build_calibration_set(workers: list[dict]) -> list[dict]:
-    """30 mẫu đánh giá đã gán nhãn human_score (0..10) & human_pass cho AG 12."""
+    """30 mẫu tham chiếu nội bộ kiểm thử hồi quy rubric (CHƯA phải nhãn người chấm thật cho AG 12)."""
     good_claims = [
         {"claim": "148/148 unit test pass.", "source_worker": "w-tests", "evidence_ref": "TEST-01"},
         {"claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).", "source_worker": "w-security", "evidence_ref": "SEC-02"},
@@ -124,7 +124,7 @@ def main() -> int:
     lines = [
         "# Log chạy thật O03 — Evaluator & Aggregation",
         "",
-        "## 1. Hiệu chuẩn evaluator (30 mẫu human-rated — AG 12)",
+        "## 1. Kiểm thử hồi quy evaluator (30 mẫu tham chiếu nội bộ — chưa phải nhãn người chấm thật cho AG 12)",
         f"- **Số mẫu:** `{cal_metrics['sample_count']}`",
         f"- **MAE:** `{cal_metrics['mae']}` (thang 0..10)",
         f"- **Pearson r:** `{cal_metrics['pearson_r']}`",

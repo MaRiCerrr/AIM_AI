@@ -37,9 +37,10 @@ Bài thực hành module **M6 · Orchestrator** cho bài mẫu: **phân loại s
 - **Tổng hợp:** Simple Routing đạt **`2/4`** (`4,925` token); Orchestrator-Workers đạt **`3/4`** (`17,574` token, **`3.57x`**).
 - **Giới hạn & truy vết:** Cả 4 lượt orchestrator đều giữ `workers <= 3`, `peak_concurrency <= 2`, không tự gọi `orchestrator`, và `grounding_ok=True` (`bad_claims=0`).
 - **Hạn chế ghi nhận thật:**
-  - Ở `INC-04`, vì giới hạn cứng `MAX_WORKERS=3` nên orchestrator đã chọn `gateway, database, auth` và bỏ qua `payments` (`recall_sub=0.67`, nên bộ chấm nghiêm ngặt vẫn đánh `FAIL` dù đã tìm ra nguyên nhân gốc `DB-01/DB-02/DB-03` với `kw=0.75`).
+  - Ở `INC-04`, vì giới hạn cứng `MAX_WORKERS=3` (có chủ đích để chặn fan-out) trong khi dữ liệu có 4 hệ thống con cùng có sự kiện trong khung giờ, orchestrator đã chọn `gateway, database, auth` và bỏ qua `payments` (`recall_sub=0.67`, nên bộ chấm nghiêm ngặt vẫn đánh `FAIL` dù đã tìm ra nguyên nhân gốc `DB-01/DB-02/DB-03` với `kw=0.75`).
   - Ở `INC-02`, planner chọn `orchestrate` (3 worker) dù đây là sự cố đơn hệ thống — cho thấy cần siết tiêu chí cổng hybrid trước khi gọi orchestrator để tiết kiệm token.
   - Ở `INC-04` (auth worker), `w3-auth` chỉ trích `AUTH-04` trong `findings` dù `summary` đã nêu đúng lỗi lệch certificate thumbprint (`AUTH-02`).
+  - Mỗi worker trong `O01` hiện là **phân tích 1 lượt cô lập (`steps_used=1`)**, không có vòng lặp tool-calling đa bước. `WORKER_MAX_STEPS` chỉ giữ làm tham số trần nếu mở rộng sang worker nhiều bước sau này.
 
 ## Cách chạy
 ```bash

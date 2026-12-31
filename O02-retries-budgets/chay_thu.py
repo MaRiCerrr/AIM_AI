@@ -47,12 +47,12 @@ def main() -> int:
     s1 = run_resilient_batch(
         run_id="S1-transient-recovery",
         workers=[("database-live", live_db_worker), ("payments", s1_payments)],
-        budget_cfg=Budget(max_time_s=60, max_steps=10, max_tokens=4000, max_cost_usd=0.05, max_concurrency=2, max_retries_per_run=4),
+        budget_cfg=Budget(max_time_s=60, max_steps=10, max_tokens=4000, max_cost_usd=0.05, max_concurrency=2, max_retries_per_run=2),
         max_retries_per_worker=2,
         breakers={"database-live": CircuitBreaker(failure_threshold=3), "payments": CircuitBreaker(failure_threshold=3)},
         base_backoff_s=0.05,
     )
-    scenarios.append({"name": "S1_transient_recovery", "note": "429 (Retry-After) + 503 -> thành công ở lượt 3; worker DB gọi Gemini thật", "result": s1})
+    scenarios.append({"name": "S1_transient_recovery", "note": "429 (Retry-After) + 503 -> hồi phục lượt 3; max_retries_per_run=2 (<=20% của 10 steps)", "result": s1})
 
     # S2: Lỗi vĩnh viễn 401 -> dừng ngay sau 1 lượt, không retry; worker còn lại vẫn xong (graceful degradation)
     s2 = run_resilient_batch(
@@ -61,37 +61,44 @@ def main() -> int:
             ("auth", lambda: (_ for _ in ()).throw(ToolError("401 Invalid API token", status_code=401))),
             ("gateway", lambda: {"summary": "gateway 504 rate 18.6%", "input_tokens": 180, "output_tokens": 60}),
         ],
-        budget_cfg=Budget(max_time_s=30, max_steps=8, max_tokens=3000, max_cost_usd=0.05, max_concurrency=2, max_retries_per_run=3),
-        max_retries_per_worker=3,
+        budget_cfg=Budget(max_time_s=30, max_steps=8, max_tokens=3000, max_cost_usd=0.05, max_concurrency=2, max_retries_per_run=2),
+        max_retries_per_worker=2,
     )
     scenarios.append({"name": "S2_permanent_no_retry", "note": "401 lỗi vĩnh viễn -> dừng ngay (0 retry), gateway vẫn hoàn tất", "result": s2})
 
-    # S3: Side effect timeout sau khi đã ghi -> retry với idempotency_key -> server chỉ ghi đúng 1 lần
-    ledger = IdempotencyLedger()
+    # S3: Server store TÁCH BIỆT khỏi client ledger -> request retry xuyên tới server lần 2, server tự dedup bằng idempotency_key
+    client_ledger = IdempotencyLedger()
+    server_db: dict[str, dict] = {}
     server_writes = 0
-    attempt = 0
+    server_dedup_hits = 0
+    network_attempt = 0
 
     def s3_create_ticket(idem_key: str) -> dict:
-        nonlocal server_writes, attempt
-        attempt += 1
-        if server_writes == 0:
-            server_writes += 1
-            # Giả lập: server đã tạo ticket TKT-101 rồi mạng timeout
-            ledger.put(idem_key, {"ticket_id": "TKT-101", "writes": server_writes})
+        nonlocal server_writes, server_dedup_hits, network_attempt
+        network_attempt += 1
+        if idem_key in server_db:
+            server_dedup_hits += 1
+            return dict(server_db[idem_key])
+        server_writes += 1
+        ticket = {"ticket_id": f"TKT-{100 + server_writes}", "writes": server_writes}
+        server_db[idem_key] = ticket
+        if network_attempt == 1:
+            # Giả lập: server ĐÃ ghi TKT-101 nhưng kết nối bị 504 trước khi client nhận response
             raise ToolError("504 timeout sau khi server đã tạo ticket", status_code=504)
-        return ledger.get(idem_key)
+        return dict(ticket)
 
     s3 = run_resilient_batch(
         run_id="S3-idempotent-ticket",
         workers=[("database", lambda: {"summary": "lock ledger_entries", "input_tokens": 150, "output_tokens": 50})],
-        budget_cfg=Budget(max_time_s=30, max_steps=8, max_tokens=3000, max_cost_usd=0.05, max_concurrency=1, max_retries_per_run=3),
-        ledger=ledger,
+        budget_cfg=Budget(max_time_s=30, max_steps=8, max_tokens=3000, max_cost_usd=0.05, max_concurrency=1, max_retries_per_run=2),
+        ledger=client_ledger,
         side_effect_fn=s3_create_ticket,
         base_backoff_s=0.03,
     )
+    s3["network_attempts"] = network_attempt
     s3["server_writes"] = server_writes
-    s3["ledger_dedup_hits"] = ledger.dedup_hits
-    scenarios.append({"name": "S3_idempotent_side_effect", "note": "timeout sau khi server ghi -> retry trả kết quả cũ, tổng writes = 1", "result": s3})
+    s3["server_dedup_hits"] = server_dedup_hits
+    scenarios.append({"name": "S3_idempotent_side_effect", "note": "timeout sau khi server ghi -> request retry chạm server lần 2, server dedup bằng idempotency_key (writes=1)", "result": s3})
 
     # S4: Hết ngân sách token giữa chừng -> trả kết quả tốt nhất kèm trạng thái partial_budget_exhausted
     s4 = run_resilient_batch(
@@ -150,9 +157,11 @@ def main() -> int:
             lines.append(f"- `{json.dumps(ev, ensure_ascii=False)}`")
         if s["name"] == "S3_idempotent_side_effect":
             lines.append(
-                f"- **Kiểm chứng không lặp tác dụng phụ:** `server_writes={s['result']['server_writes']}`, "
-                f"`ticket={s['result']['side_effect']['result'].get('ticket_id')}`, "
-                f"`dedup_hits={s['result']['ledger_dedup_hits']}`"
+                f"- **Kiểm chứng không lặp tác dụng phụ (server_db tách biệt client ledger):** "
+                f"`network_attempts={s['result']['network_attempts']}`, "
+                f"`server_writes={s['result']['server_writes']}`, "
+                f"`server_dedup_hits={s['result']['server_dedup_hits']}`, "
+                f"`ticket={s['result']['side_effect']['result'].get('ticket_id')}`"
             )
         if s["name"] == "S4_budget_exhausted_best_so_far":
             lines.append(

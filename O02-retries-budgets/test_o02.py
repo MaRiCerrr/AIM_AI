@@ -74,28 +74,34 @@ class TestO02Offline(unittest.TestCase):
 
     def test_idempotent_side_effect_never_duplicates(self) -> None:
         server_writes = 0
-        ledger = IdempotencyLedger()
+        server_dedup_hits = 0
+        server_db: dict[str, dict] = {}
+        client_ledger = IdempotencyLedger()
         attempt = 0
 
         def side_effect(key: str) -> dict:
-            nonlocal server_writes, attempt
+            nonlocal server_writes, server_dedup_hits, attempt
             attempt += 1
-            if not ledger.has(key):
-                server_writes += 1
-                ledger.put(key, {"ticket_id": f"TKT-{server_writes}"})
+            if key in server_db:
+                server_dedup_hits += 1
+                return dict(server_db[key])
+            server_writes += 1
+            server_db[key] = {"ticket_id": f"TKT-{server_writes}"}
             if attempt == 1:
                 raise ToolError("504 timeout sau khi server đã ghi", status_code=504)
-            return ledger.get(key)
+            return dict(server_db[key])
 
         res = run_resilient_batch(
             run_id="run-idem",
             workers=[("database", lambda: {"summary": "ok", "input_tokens": 100, "output_tokens": 50})],
-            budget_cfg=Budget(max_steps=6, max_retries_per_run=3, max_concurrency=1),
-            ledger=ledger,
+            budget_cfg=Budget(max_steps=6, max_retries_per_run=2, max_concurrency=1),
+            ledger=client_ledger,
             side_effect_fn=side_effect,
             base_backoff_s=0.01,
         )
+        self.assertEqual(attempt, 2)
         self.assertEqual(server_writes, 1)
+        self.assertEqual(server_dedup_hits, 1)
         self.assertTrue(res["side_effect"]["ok"])
         self.assertEqual(res["side_effect"]["result"]["ticket_id"], "TKT-1")
 

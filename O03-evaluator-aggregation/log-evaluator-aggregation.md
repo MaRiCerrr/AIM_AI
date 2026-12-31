@@ -1,6 +1,6 @@
 # Log chạy thật O03 — Evaluator & Aggregation
 
-## 1. Hiệu chuẩn evaluator (30 mẫu human-rated — AG 12)
+## 1. Kiểm thử hồi quy evaluator (30 mẫu tham chiếu nội bộ — chưa phải nhãn người chấm thật cho AG 12)
 - **Số mẫu:** `30`
 - **MAE:** `1.463` (thang 0..10)
 - **Pearson r:** `0.972`
