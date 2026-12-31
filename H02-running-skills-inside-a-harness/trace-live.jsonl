@@ -1,0 +1,16 @@
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706979363, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706979363, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706987552, "event": "skill_selected", "skill": "test-case-design", "ok": true}
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706987553, "event": "skill_loaded", "level": 2, "skill": "test-case-design", "ok": true, "chars": 460}
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706987553, "event": "skill_permission_check", "skill": "test-case-design", "ok": true, "allowed_tools": ["read_file", "run_script"]}
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706987554, "event": "skill_reference_loaded", "level": 3, "skill": "test-case-design", "path": "references/checklist.md", "ok": true, "chars": 274}
+{"scenario": "1. Thiết kế test case (model tự sinh JSON → validate)", "ts_ms": 1798706987624, "event": "skill_script_executed", "level": 3, "skill": "test-case-design", "path": "scripts/validate_cases.py", "ok": true, "returncode": 0}
+{"scenario": "2. Phân loại bug (`bug-triage`)", "ts_ms": 1798706987626, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "2. Phân loại bug (`bug-triage`)", "ts_ms": 1798706987626, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "2. Phân loại bug (`bug-triage`)", "ts_ms": 1798706997319, "event": "skill_selected", "skill": "bug-triage", "ok": true}
+{"scenario": "2. Phân loại bug (`bug-triage`)", "ts_ms": 1798706997320, "event": "skill_loaded", "level": 2, "skill": "bug-triage", "ok": true, "chars": 345}
+{"scenario": "2. Phân loại bug (`bug-triage`)", "ts_ms": 1798706997320, "event": "skill_permission_check", "skill": "bug-triage", "ok": true, "allowed_tools": ["read_file", "run_script"]}
+{"scenario": "2. Phân loại bug (`bug-triage`)", "ts_ms": 1798706997321, "event": "skill_reference_loaded", "level": 3, "skill": "bug-triage", "path": "references/severity.md", "ok": true, "chars": 229}
+{"scenario": "3. Task ngoài phạm vi (kỳ vọng `not_selected`)", "ts_ms": 1798706997324, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "3. Task ngoài phạm vi (kỳ vọng `not_selected`)", "ts_ms": 1798706997324, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "3. Task ngoài phạm vi (kỳ vọng `not_selected`)", "ts_ms": 1798707006778, "event": "skill_selected", "skill": null, "ok": false, "reason": "Model không chọn skill hợp lệ nào"}

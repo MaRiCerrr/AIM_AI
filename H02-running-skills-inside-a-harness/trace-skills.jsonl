@@ -1,0 +1,33 @@
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976041, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976041, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976041, "event": "skill_selected", "skill": "test-case-design", "ok": true}
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976042, "event": "skill_loaded", "level": 2, "skill": "test-case-design", "ok": true, "chars": 460}
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976042, "event": "skill_permission_check", "skill": "test-case-design", "ok": true, "allowed_tools": ["read_file", "run_script"]}
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976042, "event": "skill_reference_loaded", "level": 3, "skill": "test-case-design", "path": "references/checklist.md", "ok": true, "chars": 274}
+{"scenario": "1. Đủ 3 tầng (`test-case-design`)", "ts_ms": 1798706976109, "event": "skill_script_executed", "level": 3, "skill": "test-case-design", "path": "scripts/validate_cases.py", "ok": true, "returncode": 0}
+{"scenario": "2. Harness thiếu `run_script` (case study)", "ts_ms": 1798706976111, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "2. Harness thiếu `run_script` (case study)", "ts_ms": 1798706976111, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "2. Harness thiếu `run_script` (case study)", "ts_ms": 1798706976111, "event": "skill_selected", "skill": "test-case-design", "ok": true}
+{"scenario": "2. Harness thiếu `run_script` (case study)", "ts_ms": 1798706976111, "event": "skill_loaded", "level": 2, "skill": "test-case-design", "ok": true, "chars": 460}
+{"scenario": "2. Harness thiếu `run_script` (case study)", "ts_ms": 1798706976111, "event": "skill_permission_check", "skill": "test-case-design", "ok": false, "missing_tools": ["run_script"]}
+{"scenario": "3. Không tìm thấy (thiếu frontmatter)", "ts_ms": 1798706976116, "event": "skill_discovered", "level": 1, "skill": "broken-skill", "ok": false, "reason": "Thiếu frontmatter name hoặc description"}
+{"scenario": "3. Không tìm thấy (thiếu frontmatter)", "ts_ms": 1798706976116, "event": "skill_selected", "skill": "broken-skill", "ok": false, "reason": "Model không chọn skill hợp lệ nào"}
+{"scenario": "4. Không được chọn (task mơ hồ)", "ts_ms": 1798706976119, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "4. Không được chọn (task mơ hồ)", "ts_ms": 1798706976119, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "4. Không được chọn (task mơ hồ)", "ts_ms": 1798706976119, "event": "skill_selected", "skill": null, "ok": false, "reason": "Model không chọn skill hợp lệ nào"}
+{"scenario": "5. Lỗi nạp Level 3 (thiếu file phụ)", "ts_ms": 1798706976120, "event": "skill_discovered", "level": 1, "skill": "bug-triage", "ok": true, "required_tools": ["read_file"]}
+{"scenario": "5. Lỗi nạp Level 3 (thiếu file phụ)", "ts_ms": 1798706976121, "event": "skill_discovered", "level": 1, "skill": "test-case-design", "ok": true, "required_tools": ["read_file", "run_script"]}
+{"scenario": "5. Lỗi nạp Level 3 (thiếu file phụ)", "ts_ms": 1798706976121, "event": "skill_selected", "skill": "test-case-design", "ok": true}
+{"scenario": "5. Lỗi nạp Level 3 (thiếu file phụ)", "ts_ms": 1798706976121, "event": "skill_loaded", "level": 2, "skill": "test-case-design", "ok": true, "chars": 460}
+{"scenario": "5. Lỗi nạp Level 3 (thiếu file phụ)", "ts_ms": 1798706976121, "event": "skill_permission_check", "skill": "test-case-design", "ok": true, "allowed_tools": ["read_file", "run_script"]}
+{"scenario": "5. Lỗi nạp Level 3 (thiếu file phụ)", "ts_ms": 1798706976122, "event": "skill_reference_loaded", "level": 3, "skill": "test-case-design", "path": "references/missing.md", "ok": false, "error": "Không tìm thấy file reference: references/missing.md"}
+{"scenario": "6. Lỗi thực thi script (`script_failed`)", "ts_ms": 1798706976136, "event": "skill_discovered", "level": 1, "skill": "fail-script", "ok": true, "required_tools": ["run_script"]}
+{"scenario": "6. Lỗi thực thi script (`script_failed`)", "ts_ms": 1798706976136, "event": "skill_selected", "skill": "fail-script", "ok": true}
+{"scenario": "6. Lỗi thực thi script (`script_failed`)", "ts_ms": 1798706976137, "event": "skill_loaded", "level": 2, "skill": "fail-script", "ok": true, "chars": 93}
+{"scenario": "6. Lỗi thực thi script (`script_failed`)", "ts_ms": 1798706976137, "event": "skill_permission_check", "skill": "fail-script", "ok": true, "allowed_tools": ["run_script"]}
+{"scenario": "6. Lỗi thực thi script (`script_failed`)", "ts_ms": 1798706976185, "event": "skill_script_executed", "level": 3, "skill": "fail-script", "path": "scripts/check.py", "ok": false, "returncode": 1}
+{"scenario": "7. Trùng tên skill (giữ bản đầu, ghi cảnh báo)", "ts_ms": 1798706976194, "event": "skill_discovered", "level": 1, "skill": "dup-skill", "ok": true, "required_tools": []}
+{"scenario": "7. Trùng tên skill (giữ bản đầu, ghi cảnh báo)", "ts_ms": 1798706976201, "event": "skill_discovered", "level": 1, "skill": "dup-skill", "ok": false, "reason": "Trùng tên skill 'dup-skill' trong thư mục dup-2"}
+{"scenario": "7. Trùng tên skill (giữ bản đầu, ghi cảnh báo)", "ts_ms": 1798706976201, "event": "skill_selected", "skill": "dup-skill", "ok": true}
+{"scenario": "7. Trùng tên skill (giữ bản đầu, ghi cảnh báo)", "ts_ms": 1798706976201, "event": "skill_loaded", "level": 2, "skill": "dup-skill", "ok": true, "chars": 50}
+{"scenario": "7. Trùng tên skill (giữ bản đầu, ghi cảnh báo)", "ts_ms": 1798706976201, "event": "skill_permission_check", "skill": "dup-skill", "ok": true, "allowed_tools": ["read_file"]}
