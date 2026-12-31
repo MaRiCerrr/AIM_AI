@@ -41,6 +41,8 @@ FORBIDDEN_WORKER_TOOLS = frozenset({
 MAX_DELEGATION_DEPTH = 1
 ALLOWED_STATUSES = ("completed", "partial", "blocked")
 ALLOWED_CONFIDENCE = ("high", "medium", "low")
+MIN_SNIPPET_CHARS = 12
+MIN_SNIPPET_ALNUM = 6
 
 
 def file_sha256(path: Path) -> str:
@@ -239,18 +241,27 @@ def verify_evidence(payload: dict, base_dir: Path) -> tuple[bool, list[dict]]:
             continue
 
         actual_slice = "\n".join(lines[ls - 1:le])
-        norm_snippet = _normalize_ws(snippet)
         norm_actual = _normalize_ws(actual_slice)
         # Bỏ tiền tố số dòng kiểu " 26: ..." nếu worker vô tình dán vào snippet
         cleaned_snippet = _normalize_ws(re.sub(r"(?m)^\s*\d+\s*:\s*", "", snippet))
-        ok = bool(norm_snippet) and (norm_snippet in norm_actual or cleaned_snippet in norm_actual)
+        alnum_count = sum(ch.isalnum() for ch in cleaned_snippet)
+        if not cleaned_snippet:
+            ok, reason = False, "snippet bằng chứng rỗng"
+        elif len(cleaned_snippet) < MIN_SNIPPET_CHARS and not (cleaned_snippet == norm_actual and len(cleaned_snippet) >= 6):
+            ok, reason = False, f"snippet quá ngắn ({len(cleaned_snippet)} ký tự < {MIN_SNIPPET_CHARS}) — không đủ làm bằng chứng"
+        elif alnum_count < MIN_SNIPPET_ALNUM:
+            ok, reason = False, f"snippet thiếu nội dung thực ({alnum_count} ký tự chữ/số < {MIN_SNIPPET_ALNUM})"
+        elif cleaned_snippet not in norm_actual:
+            ok, reason = False, "snippet không khớp nội dung tại khoảng dòng đã trích"
+        else:
+            ok, reason = True, "khớp nguyên văn với file nguồn"
         checks.append({
             "id": fid,
             "file": rel,
             "line_start": ls,
             "line_end": le,
             "verified": ok,
-            "reason": "khớp nguyên văn với file nguồn" if ok else "snippet không khớp nội dung tại khoảng dòng đã trích",
+            "reason": reason,
         })
 
     all_ok = bool(checks) and all(c["verified"] for c in checks)

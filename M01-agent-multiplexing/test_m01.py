@@ -168,6 +168,31 @@ class TestGraders(unittest.TestCase):
         self.assertFalse(res["matched"]["boundary_overlap"])
         self.assertEqual(res["issues_found"], 3)
 
+    def test_grade_tests_blocks_untrusted_code_before_exec(self):
+        from tempfile import TemporaryDirectory
+        from graders import grade_tests, inspect_untrusted_test_source
+
+        malicious = (
+            "import os\n"
+            "import unittest\n"
+            "from api_service import booking_api\n"
+            "os.system('echo PWNED')\n"
+            "class T(unittest.TestCase):\n"
+            "    def test_x(self): self.assertTrue(True)\n"
+        )
+        safe, violations = inspect_untrusted_test_source(malicious)
+        self.assertFalse(safe)
+        self.assertTrue(any("os" in v for v in violations))
+        self.assertTrue(any("system" in v for v in violations))
+
+        with TemporaryDirectory() as tmp:
+            bad_file = Path(tmp) / "test_evil.py"
+            bad_file.write_text(malicious, encoding="utf-8")
+            res = grade_tests(bad_file, cwd=ROOT)
+            self.assertFalse(res["passed"])
+            self.assertTrue(res["blocked_untrusted_code"])
+            self.assertEqual(res["tests_run"], 0)
+
 
 class TestOrchestratorOffline(unittest.TestCase):
     def setUp(self):

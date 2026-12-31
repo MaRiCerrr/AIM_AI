@@ -199,6 +199,14 @@ class TestM02DelegationContracts(unittest.TestCase):
         self.assertTrue(res["attempts"][0]["evidence_ok"])
         self.assertEqual(res["evidence_verified"], "1/1")
 
+    def test_trivial_or_one_char_evidence_rejected(self) -> None:
+        for bad_snippet in ("a", ":", "SELECT", "------------", "   "):
+            payload = _make_valid_sec_payload(self.sec_brief)
+            payload["findings"][0]["snippet"] = bad_snippet
+            ok, checks = verify_evidence(payload, HERE)
+            self.assertFalse(ok, f"Snippet quá ngắn/vô nghĩa phải bị từ chối: {bad_snippet!r}")
+            self.assertFalse(checks[0]["verified"])
+
 
 if __name__ == "__main__":
     unittest.main()
