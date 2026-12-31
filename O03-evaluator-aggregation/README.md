@@ -34,6 +34,10 @@ Bài thực hành module **M6 · Orchestrator**: tổng hợp đề xuất relea
 ```bash
 python -B -m unittest -v test_o03.py
 python -B chay_thu.py
+
+# Quy trình đánh giá mù thật cho AG 12 (bạn tự điền 2 cột human_score_0_10 & human_pass_0_or_1):
+python -B run_blind_calibration.py --export
+python -B run_blind_calibration.py
 ```
 
 ## Đối chiếu checklist AIM (`O03` & `AG 12`)
