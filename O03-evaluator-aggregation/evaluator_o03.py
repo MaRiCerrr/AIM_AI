@@ -116,13 +116,21 @@ def evaluate_draft(draft: dict, worker_outputs: list[dict]) -> dict[str, Any]:
         + action_score * RUBRIC_WEIGHTS["actionability"],
         2,
     )
-    # Khóa trần điểm tổng khi vi phạm cổng an toàn / bằng chứng / độ phủ để không gây hiểu nhầm
+    # Khóa trần điểm tổng khi vi phạm cổng an toàn / bằng chứng / độ phủ / độ đầy đủ tối thiểu
     if risk_score < 8.0:
         total = min(total, 6.5)
     if bad_claims or missing_workers:
         total = min(total, 6.9)
+    if action_score < 7.5:
+        total = min(total, 7.2)
     total = round(total, 2)
-    passed = total >= ACCEPT_THRESHOLD and len(bad_claims) == 0 and len(missing_workers) == 0 and risk_score >= 8.0
+    passed = (
+        total >= ACCEPT_THRESHOLD
+        and len(bad_claims) == 0
+        and len(missing_workers) == 0
+        and risk_score >= 8.0
+        and action_score >= 7.5
+    )
     return {
         "total_score": total,
         "threshold": ACCEPT_THRESHOLD,

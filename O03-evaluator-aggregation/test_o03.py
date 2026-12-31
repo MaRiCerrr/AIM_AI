@@ -93,7 +93,9 @@ class TestO03Offline(unittest.TestCase):
             "actions": ["Vá auth-jwt", "Bật rate limit"],
         }
         ev_short = evaluate_draft(short_draft, WORKERS)
-        self.assertLess(ev_short["scores"]["actionability"], 10.0)
+        self.assertLess(ev_short["scores"]["actionability"], 7.5)
+        self.assertFalse(ev_short["passed"])
+        self.assertLessEqual(ev_short["total_score"], 7.2)
 
         risky_go = {
             "decision": "GO",
