@@ -1,0 +1,359 @@
+[
+  {
+    "name": "S1_transient_recovery",
+    "note": "429 (Retry-After) + 503 -> thành công ở lượt 3; worker DB gọi Gemini thật",
+    "result": {
+      "run_id": "S1-transient-recovery",
+      "status": "complete",
+      "completed": [
+        {
+          "worker": "database-live",
+          "result": {
+            "summary": "Nguyên nhân do migration không CONCURRENTLY giữ SHARE lock; hành động là lập tức hủy PID 4412 và chạy lại lệnh tạo index với `CONCURRENTLY`.",
+            "input_tokens": 61,
+            "output_tokens": 37,
+            "latency_s": 0.97
+          }
+        },
+        {
+          "worker": "payments",
+          "result": {
+            "summary": "payments ổn định sau retry (412 đơn pending)",
+            "input_tokens": 220,
+            "output_tokens": 80
+          }
+        }
+      ],
+      "failed": [],
+      "side_effect": null,
+      "budget": {
+        "elapsed_s": 0.969,
+        "max_time_s": 60,
+        "steps_used": 4,
+        "max_steps": 10,
+        "retries_used": 2,
+        "max_retries_per_run": 4,
+        "tokens_used": 398,
+        "max_tokens": 4000,
+        "cost_usd": 7.5e-05,
+        "max_cost_usd": 0.05,
+        "max_concurrency": 2,
+        "exhausted_reason": null
+      },
+      "circuits": {
+        "database-live": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        },
+        "payments": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        }
+      },
+      "events": [
+        {
+          "target": "database-live",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "target": "payments",
+          "attempt": 1,
+          "outcome": "error",
+          "error_kind": "transient",
+          "status_code": 429,
+          "error": "ToolError: 429 Too Many Requests",
+          "action": "retry",
+          "backoff_s": 0.15,
+          "honored_retry_after": true
+        },
+        {
+          "target": "payments",
+          "attempt": 2,
+          "outcome": "error",
+          "error_kind": "transient",
+          "status_code": 503,
+          "error": "ToolError: 503 Service Unavailable",
+          "action": "retry",
+          "backoff_s": 0.0518,
+          "honored_retry_after": false
+        },
+        {
+          "target": "payments",
+          "attempt": 3,
+          "outcome": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "name": "S2_permanent_no_retry",
+    "note": "401 lỗi vĩnh viễn -> dừng ngay (0 retry), gateway vẫn hoàn tất",
+    "result": {
+      "run_id": "S2-permanent-no-retry",
+      "status": "partial_worker_failed",
+      "completed": [
+        {
+          "worker": "gateway",
+          "result": {
+            "summary": "gateway 504 rate 18.6%",
+            "input_tokens": 180,
+            "output_tokens": 60
+          }
+        }
+      ],
+      "failed": [
+        {
+          "worker": "auth",
+          "error_type": "ToolError",
+          "error": "401 Invalid API token",
+          "is_budget_stop": false
+        }
+      ],
+      "side_effect": null,
+      "budget": {
+        "elapsed_s": 0.0,
+        "max_time_s": 30,
+        "steps_used": 2,
+        "max_steps": 8,
+        "retries_used": 0,
+        "max_retries_per_run": 3,
+        "tokens_used": 240,
+        "max_tokens": 3000,
+        "cost_usd": 4.2e-05,
+        "max_cost_usd": 0.05,
+        "max_concurrency": 2,
+        "exhausted_reason": null
+      },
+      "circuits": {
+        "auth": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        },
+        "gateway": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        }
+      },
+      "events": [
+        {
+          "target": "auth",
+          "attempt": 1,
+          "outcome": "error",
+          "error_kind": "permanent",
+          "status_code": 401,
+          "error": "ToolError: 401 Invalid API token",
+          "action": "stop_no_retry"
+        },
+        {
+          "target": "gateway",
+          "attempt": 1,
+          "outcome": "ok"
+        }
+      ]
+    }
+  },
+  {
+    "name": "S3_idempotent_side_effect",
+    "note": "timeout sau khi server ghi -> retry trả kết quả cũ, tổng writes = 1",
+    "result": {
+      "run_id": "S3-idempotent-ticket",
+      "status": "complete",
+      "completed": [
+        {
+          "worker": "database",
+          "result": {
+            "summary": "lock ledger_entries",
+            "input_tokens": 150,
+            "output_tokens": 50
+          }
+        }
+      ],
+      "failed": [],
+      "side_effect": {
+        "ok": true,
+        "result": {
+          "cached": true,
+          "idempotency_key": "S3-idempotent-ticket:create_incident_ticket",
+          "ticket_id": "TKT-101",
+          "writes": 1
+        }
+      },
+      "budget": {
+        "elapsed_s": 0.031,
+        "max_time_s": 30,
+        "steps_used": 3,
+        "max_steps": 8,
+        "retries_used": 1,
+        "max_retries_per_run": 3,
+        "tokens_used": 200,
+        "max_tokens": 3000,
+        "cost_usd": 3.5e-05,
+        "max_cost_usd": 0.05,
+        "max_concurrency": 1,
+        "exhausted_reason": null
+      },
+      "circuits": {
+        "database": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        }
+      },
+      "events": [
+        {
+          "target": "database",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "target": "create_incident_ticket",
+          "attempt": 1,
+          "outcome": "error",
+          "error_kind": "transient",
+          "status_code": 504,
+          "error": "ToolError: 504 timeout sau khi server đã tạo ticket",
+          "action": "retry",
+          "backoff_s": 0.0237,
+          "honored_retry_after": false
+        },
+        {
+          "target": "create_incident_ticket",
+          "attempt": 2,
+          "outcome": "ok"
+        }
+      ],
+      "server_writes": 1,
+      "ledger_dedup_hits": 1
+    }
+  },
+  {
+    "name": "S4_budget_exhausted_best_so_far",
+    "note": "trần max_tokens=500 -> dừng an toàn và trả phần đã xong",
+    "result": {
+      "run_id": "S4-budget-exhausted",
+      "status": "partial_budget_exhausted",
+      "completed": [
+        {
+          "worker": "database",
+          "result": {
+            "summary": "lock DB PID 4412 (hoàn tất trước khi cạn ngân sách)",
+            "input_tokens": 420,
+            "output_tokens": 180
+          }
+        }
+      ],
+      "failed": [
+        {
+          "worker": "payments",
+          "error_type": "BudgetExhaustedError",
+          "error": "Hết ngân sách [tokens]: tokens (600 >= 500)",
+          "is_budget_stop": true
+        }
+      ],
+      "side_effect": null,
+      "budget": {
+        "elapsed_s": 0.0,
+        "max_time_s": 30,
+        "steps_used": 1,
+        "max_steps": 10,
+        "retries_used": 0,
+        "max_retries_per_run": 2,
+        "tokens_used": 600,
+        "max_tokens": 500,
+        "cost_usd": 0.000114,
+        "max_cost_usd": 0.05,
+        "max_concurrency": 1,
+        "exhausted_reason": "tokens (600 >= 500)"
+      },
+      "circuits": {
+        "database": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        },
+        "payments": {
+          "state": "closed",
+          "consecutive_failures": 0,
+          "transitions": []
+        }
+      },
+      "events": [
+        {
+          "target": "database",
+          "attempt": 1,
+          "outcome": "ok"
+        },
+        {
+          "target": "payments",
+          "attempt": 1,
+          "outcome": "budget_exhausted",
+          "dimension": "tokens",
+          "error": "Hết ngân sách [tokens]: tokens (600 >= 500)"
+        }
+      ]
+    }
+  },
+  {
+    "name": "S5_circuit_breaker",
+    "note": "529 x2 -> open (chặn fail-fast) -> half_open probe OK -> closed",
+    "result": {
+      "status": "recovered",
+      "circuit": {
+        "state": "closed",
+        "consecutive_failures": 0,
+        "transitions": [
+          {
+            "from": "closed",
+            "to": "open",
+            "reason": "ToolError: 529 Overloaded"
+          },
+          {
+            "from": "open",
+            "to": "half_open",
+            "reason": "reset_timeout_elapsed"
+          },
+          {
+            "from": "half_open",
+            "to": "closed",
+            "reason": "probe_or_call_succeeded"
+          }
+        ]
+      },
+      "events": [
+        {
+          "target": "scanner",
+          "attempt": 1,
+          "outcome": "error",
+          "error_kind": "transient",
+          "status_code": 529,
+          "error": "ToolError: 529 Overloaded",
+          "action": "stop_max_retries"
+        },
+        {
+          "target": "scanner",
+          "attempt": 1,
+          "outcome": "error",
+          "error_kind": "transient",
+          "status_code": 529,
+          "error": "ToolError: 529 Overloaded",
+          "action": "stop_max_retries"
+        },
+        {
+          "target": "scanner",
+          "attempt": 1,
+          "outcome": "circuit_open_skip"
+        },
+        {
+          "target": "scanner",
+          "attempt": 1,
+          "outcome": "ok"
+        }
+      ]
+    }
+  }
+]
