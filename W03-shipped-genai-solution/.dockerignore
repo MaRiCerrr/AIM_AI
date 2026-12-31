@@ -8,3 +8,4 @@ idempotency_cache.json
 test_w03.py
 chay_thu.py
 eval_suite.py
+smoke_http.py

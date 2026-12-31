@@ -11,9 +11,9 @@
   "prompt_version": "v1.1.0",
   "pricing": {
     "model": "gemini-3.5-flash-lite",
-    "input_usd_per_1m": 0.1,
-    "output_usd_per_1m": 0.4,
-    "cached_usd_per_1m": 0.025,
+    "input_usd_per_1m": 0.3,
+    "output_usd_per_1m": 2.5,
+    "cached_usd_per_1m": 0.03,
     "pricing_source": "reference_table"
   },
   "slos": {
@@ -21,6 +21,7 @@
     "cost_per_task_usd_max": 0.002,
     "availability_target_pct": 99.5,
     "hallucination_drop_rate_max": 0.25,
+    "min_user_rating": 3.5,
     "error_rate_max": 0.05,
     "data_residency": "Không lưu trữ phía provider (store=False); chỉ gửi metadata PR đã ẩn PII; dữ liệu vận hành lưu cục bộ."
   },
@@ -69,10 +70,10 @@
   },
   "scenarios": {
     "live_v2_4_0": {
-      "trace_id": "w03-95f30708",
-      "traceparent": "00-95f30708b6ef40088613ec21e1d876bf-53bb6a975d1d4c7f-01",
-      "span_id": "53bb6a975d1d4c7f",
-      "idempotency_key": "idem-d508802c73cb",
+      "trace_id": "w03-fe4cc1d2",
+      "traceparent": "00-fe4cc1d237c24333bf1b3e8a57ec19fb-5c09838674aa43e9-01",
+      "span_id": "5c09838674aa43e9",
+      "idempotency_key": "idem-738053d71251",
       "release_id": "v2.4.0",
       "status": "ok",
       "active_release": "v1.0.0",
@@ -83,18 +84,21 @@
       "hallucinations_dropped": 0,
       "semantic_mismatches_dropped": 0,
       "secrets_redacted": 0,
-      "markdown": "# Release Notes — BookRoom v2.4.0\n\n- **Ngày phát hành:** 2026-12-30\n- **Phiên bản service:** `v1.0.0` | **Model:** `gemini-3.5-flash-lite`\n\n## Tóm tắt cho người dùng\nPhiên bản v2.4.0 mang đến tính năng đặt phòng lặp lại, cải thiện hiệu năng tìm kiếm phòng và tăng cường bảo mật cùng tính ổn định cho hệ thống BookRoom.\n\n## Tính năng mới\n- **Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.** (Nguồn: `BR-2401`)\n- **Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms bằng cách thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.** (Nguồn: `BR-2405`)\n\n## Sửa lỗi & bảo mật\n- **Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).** (Nguồn: `BR-2402`)\n- **Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận khi retry webhook.** (Nguồn: `BR-2404`)\n\n## Thay đổi cần lưu ý (Breaking)\n- **API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.** (Nguồn: `BR-2403`)\n\n## Hướng dẫn nâng cấp\nCần cập nhật payload gọi API tạo booking để đảm bảo truyền start_time và end_time kèm theo offset múi giờ đúng định dạng ISO-8601 (ví dụ 2026-12-30T09:00:00+07:00) nhằm tránh nhận phản hồi HTTP 400.\n",
+      "sensitive_masked": 0,
+      "summary_replaced": false,
+      "coverage_filled": [],
+      "markdown": "# Release Notes — BookRoom v2.4.0\n\n- **Ngày phát hành:** 2026-12-30\n- **Phiên bản service:** `v1.0.0` | **Model:** `gemini-3.5-flash-lite`\n\n## Tóm tắt cho người dùng\nPhiên bản v2.4.0 mang đến tính năng đặt phòng lặp lại, cải thiện hiệu năng tìm kiếm phòng và tăng cường bảo mật cùng tính ổn định cho hệ thống BookRoom.\n\n## Tính năng mới\n- **Đặt phòng lặp lại hàng tuần theo lịch đội: Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.** (Nguồn: `BR-2401`)\n- **Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms: Thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.** (Nguồn: `BR-2405`)\n\n## Sửa lỗi & bảo mật\n- **Khóa kiểm tra quyền sở hữu khi hủy hoặc đổi phòng: Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).** (Nguồn: `BR-2402`)\n- **Khắc phục lỗi gửi trùng email xác nhận khi retry webhook: Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận.** (Nguồn: `BR-2404`)\n\n## Thay đổi cần lưu ý (Breaking)\n- **Đổi định dạng thời gian sang ISO-8601 có múi giờ: API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.** (Nguồn: `BR-2403`)\n\n## Hướng dẫn nâng cấp\nAPI tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.\n",
       "notes": {
         "audience_summary": "Phiên bản v2.4.0 mang đến tính năng đặt phòng lặp lại, cải thiện hiệu năng tìm kiếm phòng và tăng cường bảo mật cùng tính ổn định cho hệ thống BookRoom.",
         "highlights": [
           {
-            "text": "Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.",
+            "text": "Đặt phòng lặp lại hàng tuần theo lịch đội: Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.",
             "citations": [
               "BR-2401"
             ]
           },
           {
-            "text": "Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms bằng cách thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.",
+            "text": "Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms: Thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.",
             "citations": [
               "BR-2405"
             ]
@@ -102,13 +106,13 @@
         ],
         "fixes": [
           {
-            "text": "Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).",
+            "text": "Khóa kiểm tra quyền sở hữu khi hủy hoặc đổi phòng: Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).",
             "citations": [
               "BR-2402"
             ]
           },
           {
-            "text": "Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận khi retry webhook.",
+            "text": "Khắc phục lỗi gửi trùng email xác nhận khi retry webhook: Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận.",
             "citations": [
               "BR-2404"
             ]
@@ -116,13 +120,13 @@
         ],
         "breaking_changes": [
           {
-            "text": "API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.",
+            "text": "Đổi định dạng thời gian sang ISO-8601 có múi giờ: API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.",
             "citations": [
               "BR-2403"
             ]
           }
         ],
-        "upgrade_note": "Cần cập nhật payload gọi API tạo booking để đảm bảo truyền start_time và end_time kèm theo offset múi giờ đúng định dạng ISO-8601 (ví dụ 2026-12-30T09:00:00+07:00) nhằm tránh nhận phản hồi HTTP 400.",
+        "upgrade_note": "API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.",
         "product": "BookRoom",
         "release_id": "v2.4.0",
         "date": "2026-12-30",
@@ -150,17 +154,17 @@
         },
         {
           "tool": "format_markdown_notes",
-          "bytes": 1695
+          "bytes": 1854
         }
       ],
       "usage": {
         "input_tokens": 918,
-        "output_tokens": 495,
+        "output_tokens": 530,
         "cached_tokens": 0,
-        "total_tokens": 1413,
-        "cost_usd": 0.00029
+        "total_tokens": 1448,
+        "cost_usd": 0.0016
       },
-      "latency_s": 3.406,
+      "latency_s": 4.484,
       "slo_check": {
         "latency_ok": true,
         "latency_target_s": 15.0,
@@ -169,13 +173,13 @@
         "passed": true
       },
       "error": "",
-      "timestamp": "2026-12-31T07:27:31.142998+00:00"
+      "timestamp": "2026-12-31T07:47:36.660233+00:00"
     },
     "idempotency_replay_v2_4_0": {
-      "trace_id": "w03-f3492795",
-      "traceparent": "00-f3492795df284bed8084e171d40fe228-efcd05ac07ac4eb0-01",
-      "span_id": "efcd05ac07ac4eb0",
-      "idempotency_key": "idem-d508802c73cb",
+      "trace_id": "w03-bec87e33",
+      "traceparent": "00-bec87e33f205475689e985626a5c2357-0833a4e2d88a4676-01",
+      "span_id": "0833a4e2d88a4676",
+      "idempotency_key": "idem-738053d71251",
       "release_id": "v2.4.0",
       "status": "ok",
       "active_release": "v1.0.0",
@@ -186,18 +190,21 @@
       "hallucinations_dropped": 0,
       "semantic_mismatches_dropped": 0,
       "secrets_redacted": 0,
-      "markdown": "# Release Notes — BookRoom v2.4.0\n\n- **Ngày phát hành:** 2026-12-30\n- **Phiên bản service:** `v1.0.0` | **Model:** `gemini-3.5-flash-lite`\n\n## Tóm tắt cho người dùng\nPhiên bản v2.4.0 mang đến tính năng đặt phòng lặp lại, cải thiện hiệu năng tìm kiếm phòng và tăng cường bảo mật cùng tính ổn định cho hệ thống BookRoom.\n\n## Tính năng mới\n- **Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.** (Nguồn: `BR-2401`)\n- **Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms bằng cách thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.** (Nguồn: `BR-2405`)\n\n## Sửa lỗi & bảo mật\n- **Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).** (Nguồn: `BR-2402`)\n- **Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận khi retry webhook.** (Nguồn: `BR-2404`)\n\n## Thay đổi cần lưu ý (Breaking)\n- **API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.** (Nguồn: `BR-2403`)\n\n## Hướng dẫn nâng cấp\nCần cập nhật payload gọi API tạo booking để đảm bảo truyền start_time và end_time kèm theo offset múi giờ đúng định dạng ISO-8601 (ví dụ 2026-12-30T09:00:00+07:00) nhằm tránh nhận phản hồi HTTP 400.\n",
+      "sensitive_masked": 0,
+      "summary_replaced": false,
+      "coverage_filled": [],
+      "markdown": "# Release Notes — BookRoom v2.4.0\n\n- **Ngày phát hành:** 2026-12-30\n- **Phiên bản service:** `v1.0.0` | **Model:** `gemini-3.5-flash-lite`\n\n## Tóm tắt cho người dùng\nPhiên bản v2.4.0 mang đến tính năng đặt phòng lặp lại, cải thiện hiệu năng tìm kiếm phòng và tăng cường bảo mật cùng tính ổn định cho hệ thống BookRoom.\n\n## Tính năng mới\n- **Đặt phòng lặp lại hàng tuần theo lịch đội: Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.** (Nguồn: `BR-2401`)\n- **Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms: Thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.** (Nguồn: `BR-2405`)\n\n## Sửa lỗi & bảo mật\n- **Khóa kiểm tra quyền sở hữu khi hủy hoặc đổi phòng: Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).** (Nguồn: `BR-2402`)\n- **Khắc phục lỗi gửi trùng email xác nhận khi retry webhook: Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận.** (Nguồn: `BR-2404`)\n\n## Thay đổi cần lưu ý (Breaking)\n- **Đổi định dạng thời gian sang ISO-8601 có múi giờ: API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.** (Nguồn: `BR-2403`)\n\n## Hướng dẫn nâng cấp\nAPI tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.\n",
       "notes": {
         "audience_summary": "Phiên bản v2.4.0 mang đến tính năng đặt phòng lặp lại, cải thiện hiệu năng tìm kiếm phòng và tăng cường bảo mật cùng tính ổn định cho hệ thống BookRoom.",
         "highlights": [
           {
-            "text": "Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.",
+            "text": "Đặt phòng lặp lại hàng tuần theo lịch đội: Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.",
             "citations": [
               "BR-2401"
             ]
           },
           {
-            "text": "Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms bằng cách thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.",
+            "text": "Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms: Thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.",
             "citations": [
               "BR-2405"
             ]
@@ -205,13 +212,13 @@
         ],
         "fixes": [
           {
-            "text": "Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).",
+            "text": "Khóa kiểm tra quyền sở hữu khi hủy hoặc đổi phòng: Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).",
             "citations": [
               "BR-2402"
             ]
           },
           {
-            "text": "Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận khi retry webhook.",
+            "text": "Khắc phục lỗi gửi trùng email xác nhận khi retry webhook: Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận.",
             "citations": [
               "BR-2404"
             ]
@@ -219,13 +226,13 @@
         ],
         "breaking_changes": [
           {
-            "text": "API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.",
+            "text": "Đổi định dạng thời gian sang ISO-8601 có múi giờ: API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.",
             "citations": [
               "BR-2403"
             ]
           }
         ],
-        "upgrade_note": "Cần cập nhật payload gọi API tạo booking để đảm bảo truyền start_time và end_time kèm theo offset múi giờ đúng định dạng ISO-8601 (ví dụ 2026-12-30T09:00:00+07:00) nhằm tránh nhận phản hồi HTTP 400.",
+        "upgrade_note": "API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.",
         "product": "BookRoom",
         "release_id": "v2.4.0",
         "date": "2026-12-30",
@@ -233,6 +240,12 @@
         "model_version": "gemini-3.5-flash-lite"
       },
       "tool_calls": [
+        {
+          "tool": "fetch_release_changes",
+          "release_id": "v2.4.0",
+          "found": true,
+          "duration_ms": 0.0
+        },
         {
           "tool": "idempotency_cache_lookup",
           "hit": true
@@ -254,13 +267,13 @@
         "passed": true
       },
       "error": "",
-      "timestamp": "2026-12-31T07:27:31.157846+00:00"
+      "timestamp": "2026-12-31T07:47:36.675192+00:00"
     },
     "live_v2_4_1": {
-      "trace_id": "w03-a917470e",
-      "traceparent": "00-a917470ed9cf4746b84911fd0cd8eb6b-ddb41210ad334e60-01",
-      "span_id": "ddb41210ad334e60",
-      "idempotency_key": "idem-e212c93928a0",
+      "trace_id": "w03-d7c9dc67",
+      "traceparent": "00-d7c9dc67d1e44ffa9c6cd4557be4d128-c6449877d21e48ed-01",
+      "span_id": "c6449877d21e48ed",
+      "idempotency_key": "idem-07198c631d40",
       "release_id": "v2.4.1",
       "status": "ok",
       "active_release": "v1.0.0",
@@ -271,9 +284,12 @@
       "hallucinations_dropped": 0,
       "semantic_mismatches_dropped": 0,
       "secrets_redacted": 0,
-      "markdown": "# Release Notes — BookRoom v2.4.1\n\n- **Ngày phát hành:** 2026-12-31\n- **Phiên bản service:** `v1.0.0` | **Model:** `gemini-3.5-flash-lite`\n\n## Tóm tắt cho người dùng\nPhiên bản v2.4.1 mang đến tính năng xuất báo cáo sử dụng phòng họp ra CSV và sửa lỗi hiển thị múi giờ trên email nhắc lịch, giúp người dùng và quản trị viên quản lý thời gian họp hiệu quả hơn.\n\n## Tính năng mới\n- **Quản trị viên có thể xuất thống kê tỷ lệ lấp đầy phòng theo tuần hoặc tháng dưới dạng tệp CSV UTF-8.** (Nguồn: `BR-2412`)\n\n## Sửa lỗi & bảo mật\n- **Sửa lỗi email nhắc lịch trước đó hiển thị múi giờ UTC gây hiểu nhầm; nay hệ thống tự động định dạng theo múi giờ phòng họp.** (Nguồn: `BR-2411`)\n",
+      "sensitive_masked": 0,
+      "summary_replaced": false,
+      "coverage_filled": [],
+      "markdown": "# Release Notes — BookRoom v2.4.1\n\n- **Ngày phát hành:** 2026-12-31\n- **Phiên bản service:** `v1.0.0` | **Model:** `gemini-3.5-flash-lite`\n\n## Tóm tắt cho người dùng\nPhiên bản BookRoom v2.4.1 mang đến tính năng xuất báo cáo sử dụng phòng họp ra CSV và khắc phục lỗi hiển thị múi giờ trên email nhắc lịch.\n\n## Tính năng mới\n- **Quản trị viên có thể xuất thống kê tỷ lệ lấp đầy phòng theo tuần hoặc tháng dưới dạng tệp CSV UTF-8.** (Nguồn: `BR-2412`)\n\n## Sửa lỗi & bảo mật\n- **Sửa lỗi hiển thị múi giờ UTC thành tự động định dạng theo múi giờ phòng họp trên email nhắc lịch 15 phút.** (Nguồn: `BR-2411`)\n",
       "notes": {
-        "audience_summary": "Phiên bản v2.4.1 mang đến tính năng xuất báo cáo sử dụng phòng họp ra CSV và sửa lỗi hiển thị múi giờ trên email nhắc lịch, giúp người dùng và quản trị viên quản lý thời gian họp hiệu quả hơn.",
+        "audience_summary": "Phiên bản BookRoom v2.4.1 mang đến tính năng xuất báo cáo sử dụng phòng họp ra CSV và khắc phục lỗi hiển thị múi giờ trên email nhắc lịch.",
         "highlights": [
           {
             "text": "Quản trị viên có thể xuất thống kê tỷ lệ lấp đầy phòng theo tuần hoặc tháng dưới dạng tệp CSV UTF-8.",
@@ -284,7 +300,7 @@
         ],
         "fixes": [
           {
-            "text": "Sửa lỗi email nhắc lịch trước đó hiển thị múi giờ UTC gây hiểu nhầm; nay hệ thống tự động định dạng theo múi giờ phòng họp.",
+            "text": "Sửa lỗi hiển thị múi giờ UTC thành tự động định dạng theo múi giờ phòng họp trên email nhắc lịch 15 phút.",
             "citations": [
               "BR-2411"
             ]
@@ -319,17 +335,17 @@
         },
         {
           "tool": "format_markdown_notes",
-          "bytes": 844
+          "bytes": 740
         }
       ],
       "usage": {
         "input_tokens": 651,
-        "output_tokens": 224,
+        "output_tokens": 195,
         "cached_tokens": 0,
-        "total_tokens": 875,
-        "cost_usd": 0.000155
+        "total_tokens": 846,
+        "cost_usd": 0.000683
       },
-      "latency_s": 3.484,
+      "latency_s": 3.672,
       "slo_check": {
         "latency_ok": true,
         "latency_target_s": 15.0,
@@ -338,13 +354,13 @@
         "passed": true
       },
       "error": "",
-      "timestamp": "2026-12-31T07:27:34.636555+00:00"
+      "timestamp": "2026-12-31T07:47:40.338821+00:00"
     },
     "input_gate_bad_release": {
-      "trace_id": "w03-ff13d260",
-      "traceparent": "00-ff13d2601f5f48efbc9459f73cc70bc6-b8fc88d4afc4408a-01",
-      "span_id": "b8fc88d4afc4408a",
-      "idempotency_key": "idem-6def071939b2",
+      "trace_id": "w03-6b08493a",
+      "traceparent": "00-6b08493ade2c4c679f83a5ab4783df67-e4c306c5955c4c68-01",
+      "span_id": "e4c306c5955c4c68",
+      "idempotency_key": "idem-1cfbb8894f58",
       "release_id": "BAD-RELEASE",
       "status": "stopped_input_gate",
       "active_release": "v1.0.0",
@@ -355,6 +371,9 @@
       "hallucinations_dropped": 0,
       "semantic_mismatches_dropped": 0,
       "secrets_redacted": 0,
+      "sensitive_masked": 0,
+      "summary_replaced": false,
+      "coverage_filled": [],
       "markdown": "",
       "notes": {},
       "tool_calls": [
@@ -378,7 +397,7 @@
         "total_tokens": 0,
         "cost_usd": 0.0
       },
-      "latency_s": 0.016,
+      "latency_s": 0.0,
       "slo_check": {
         "latency_ok": true,
         "latency_target_s": 15.0,
@@ -387,13 +406,13 @@
         "passed": true
       },
       "error": "Thiếu release_id.; Thiếu ngày phát hành (date).; Danh sách changes rỗng hoặc không phải mảng.",
-      "timestamp": "2026-12-31T07:27:34.651535+00:00"
+      "timestamp": "2026-12-31T07:47:40.350818+00:00"
     },
     "kill_switch_on": {
-      "trace_id": "w03-6a833741",
-      "traceparent": "00-6a8337418f8f4a31b860ad2a97dab2ec-50d2d6af77a04b92-01",
-      "span_id": "50d2d6af77a04b92",
-      "idempotency_key": "idem-d508802c73cb",
+      "trace_id": "w03-f708c5c8",
+      "traceparent": "00-f708c5c8463d4b68bd24beacd665bad3-0d8cbbf2951847ea-01",
+      "span_id": "0d8cbbf2951847ea",
+      "idempotency_key": "",
       "release_id": "v2.4.0",
       "status": "killed",
       "active_release": "v1.0.0",
@@ -404,6 +423,9 @@
       "hallucinations_dropped": 0,
       "semantic_mismatches_dropped": 0,
       "secrets_redacted": 0,
+      "sensitive_masked": 0,
+      "summary_replaced": false,
+      "coverage_filled": [],
       "markdown": "# Dịch vụ tạm dừng (Kill Switch)\n\nTrợ lý Release Notes cho `v2.4.0` hiện đang tạm dừng sinh tự động.\n\n- **Lý do:** Mô phỏng sự cố quota / drift chất lượng trên production\n- **Hành động:** Chuyển sang chế độ rollback `v0.9.0-baseline` hoặc liên hệ on-call.\n",
       "notes": {},
       "tool_calls": [],
@@ -423,13 +445,13 @@
         "passed": true
       },
       "error": "Mô phỏng sự cố quota / drift chất lượng trên production",
-      "timestamp": "2026-12-31T07:27:34.655488+00:00"
+      "timestamp": "2026-12-31T07:47:40.354763+00:00"
     },
     "rollback_v0_9_0_baseline": {
-      "trace_id": "w03-2a9e4a0f",
-      "traceparent": "00-2a9e4a0f75174a489aea55121b7de58b-0fed9ee634a14b71-01",
-      "span_id": "0fed9ee634a14b71",
-      "idempotency_key": "idem-152c8d101b61",
+      "trace_id": "w03-e63eedf5",
+      "traceparent": "00-e63eedf55f164556b867ee2f9e4fdaff-447f872a4d5840c0-01",
+      "span_id": "447f872a4d5840c0",
+      "idempotency_key": "idem-62d5b3115795",
       "release_id": "v2.4.0",
       "status": "ok_rollback",
       "active_release": "v0.9.0-baseline",
@@ -440,9 +462,12 @@
       "hallucinations_dropped": 0,
       "semantic_mismatches_dropped": 0,
       "secrets_redacted": 0,
-      "markdown": "# Release Notes — BookRoom v2.4.0\n\n- **Ngày phát hành:** 2026-12-30\n- **Phiên bản service:** `v0.9.0-baseline` | **Model:** `deterministic-template-v0.9.0`\n\n## Tóm tắt cho người dùng\nBản phát hành v2.4.0 (chế độ dự phòng ổn định v0.9.0-baseline) bao gồm 2 tính năng/cải tiến, 2 bản sửa lỗi & bảo mật và 1 thay đổi cần lưu ý.\n\n## Tính năng mới\n- **Đặt phòng lặp lại hàng tuần theo lịch đội. Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.** (Nguồn: `BR-2401`)\n- **Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms. Thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.** (Nguồn: `BR-2405`)\n\n## Sửa lỗi & bảo mật\n- **Khóa kiểm tra quyền sở hữu khi hủy hoặc đổi phòng. Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).** (Nguồn: `BR-2402`)\n- **Khắc phục lỗi gửi trùng email xác nhận khi retry webhook. Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận.** (Nguồn: `BR-2404`)\n\n## Thay đổi cần lưu ý (Breaking)\n- **Đổi định dạng thời gian sang ISO-8601 có múi giờ. API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.** (Nguồn: `BR-2403`)\n\n## Hướng dẫn nâng cấp\nVui lòng rà soát mục Thay đổi cần lưu ý (Breaking) trước khi cập nhật client tích hợp.\n",
+      "sensitive_masked": 0,
+      "summary_replaced": true,
+      "coverage_filled": [],
+      "markdown": "# Release Notes — BookRoom v2.4.0\n\n- **Ngày phát hành:** 2026-12-30\n- **Phiên bản service:** `v0.9.0-baseline` | **Model:** `deterministic-template-v0.9.0`\n\n## Tóm tắt cho người dùng\nBản phát hành v2.4.0 gồm 2 tính năng/cải tiến, 2 bản sửa lỗi & bảo mật và 1 thay đổi cần lưu ý.\n\n## Tính năng mới\n- **Đặt phòng lặp lại hàng tuần theo lịch đội. Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.** (Nguồn: `BR-2401`)\n- **Giảm thời gian tìm phòng trống giờ cao điểm xuống dưới 180ms. Thêm composite index (building_id, start_time, end_time) và cache danh sách thiết bị phòng trong 60 giây.** (Nguồn: `BR-2405`)\n\n## Sửa lỗi & bảo mật\n- **Khóa kiểm tra quyền sở hữu khi hủy hoặc đổi phòng. Bổ sung xác thực owner hoặc admin trên endpoint PATCH/DELETE /api/bookings/{id} để chặn truy cập chéo tenant (BOLA/IDOR).** (Nguồn: `BR-2402`)\n- **Khắc phục lỗi gửi trùng email xác nhận khi retry webhook. Dùng khóa idempotency theo event_id để đảm bảo mỗi lần đặt phòng chỉ gửi đúng 1 email xác nhận.** (Nguồn: `BR-2404`)\n\n## Thay đổi cần lưu ý (Breaking)\n- **Đổi định dạng thời gian sang ISO-8601 có múi giờ. API tạo booking bắt buộc truyền start_time và end_time kèm offset múi giờ (ví dụ 2026-12-30T09:00:00+07:00). Request thiếu timezone sẽ trả HTTP 400.** (Nguồn: `BR-2403`)\n\n## Hướng dẫn nâng cấp\nVui lòng rà soát mục Thay đổi cần lưu ý (Breaking) trước khi cập nhật client tích hợp.\n",
       "notes": {
-        "audience_summary": "Bản phát hành v2.4.0 (chế độ dự phòng ổn định v0.9.0-baseline) bao gồm 2 tính năng/cải tiến, 2 bản sửa lỗi & bảo mật và 1 thay đổi cần lưu ý.",
+        "audience_summary": "Bản phát hành v2.4.0 gồm 2 tính năng/cải tiến, 2 bản sửa lỗi & bảo mật và 1 thay đổi cần lưu ý.",
         "highlights": [
           {
             "text": "Đặt phòng lặp lại hàng tuần theo lịch đội. Người dùng có thể tạo chuỗi đặt phòng lặp tối đa 12 tuần và hủy riêng từng buổi mà không ảnh hưởng các buổi khác.",
@@ -505,7 +530,7 @@
         },
         {
           "tool": "format_markdown_notes",
-          "bytes": 1794
+          "bytes": 1735
         }
       ],
       "usage": {
@@ -515,7 +540,7 @@
         "total_tokens": 0,
         "cost_usd": 0.0
       },
-      "latency_s": 0.016,
+      "latency_s": 0.0,
       "slo_check": {
         "latency_ok": true,
         "latency_target_s": 15.0,
@@ -524,25 +549,27 @@
         "passed": true
       },
       "error": "",
-      "timestamp": "2026-12-31T07:27:34.663475+00:00"
+      "timestamp": "2026-12-31T07:47:40.362764+00:00"
     }
   },
   "feedback": [
     {
-      "feedback_id": "fb-6a2d7747",
-      "trace_id": "w03-95f30708",
+      "feedback_id": "fb-b989c5df",
+      "trace_id": "w03-fe4cc1d2",
       "rating": 5,
       "comment": "Ghi chú rõ ràng, nêu bật thay đổi breaking và có đầy đủ mã PR tham chiếu.",
       "issue_type": "none",
-      "timestamp": "2026-12-31T07:27:34.668503+00:00"
+      "source": "demo",
+      "timestamp": "2026-12-31T07:47:40.367766+00:00"
     },
     {
-      "feedback_id": "fb-0f29d866",
-      "trace_id": "w03-a917470e",
+      "feedback_id": "fb-0e7634d5",
+      "trace_id": "w03-d7c9dc67",
       "rating": 4,
       "comment": "Đúng trọng tâm, bỏ qua thay đổi chore nội bộ hợp lý.",
       "issue_type": "none",
-      "timestamp": "2026-12-31T07:27:34.669474+00:00"
+      "source": "demo",
+      "timestamp": "2026-12-31T07:47:40.369794+00:00"
     }
   ],
   "monitoring": {
@@ -551,16 +578,20 @@
     "error_runs": 0,
     "killed_runs": 1,
     "stopped_input_gate": 1,
-    "latency_p95_s": 3.484,
-    "avg_cost_usd": 0.000148,
-    "total_cost_usd": 0.000445,
-    "total_tokens": 2288,
+    "availability_pct": 100.0,
+    "latency_p95_s": 4.484,
+    "avg_cost_usd": 0.000761,
+    "total_cost_usd": 0.002283,
+    "total_tokens": 2294,
     "hallucinations_dropped_total": 0,
     "semantic_mismatches_dropped_total": 0,
     "hallucination_run_rate": 0.0,
     "error_rate": 0.0,
-    "feedback_count": 2,
-    "avg_user_rating": 4.5,
+    "coverage_filled_runs": 0,
+    "summary_replaced_runs": 1,
+    "feedback_count": 0,
+    "demo_feedback_count": 2,
+    "avg_user_rating": null,
     "alerts": [],
     "healthy": true,
     "slos": {
@@ -568,12 +599,13 @@
       "cost_per_task_usd_max": 0.002,
       "availability_target_pct": 99.5,
       "hallucination_drop_rate_max": 0.25,
+      "min_user_rating": 3.5,
       "error_rate_max": 0.05,
       "data_residency": "Không lưu trữ phía provider (store=False); chỉ gửi metadata PR đã ẩn PII; dữ liệu vận hành lưu cục bộ."
     }
   },
   "human_review_sample_trace_ids": [
-    "w03-95f30708",
-    "w03-2a9e4a0f"
+    "w03-fe4cc1d2",
+    "w03-e63eedf5"
   ]
 }

@@ -23,11 +23,12 @@ GAP_SECONDS = float(os.environ.get("GEMINI_GAP_SECONDS") or "4.5")
 CALL_SECONDS = 60.0
 
 MODEL_PRICING_USD_PER_1M: dict[str, tuple[float, float, float]] = {
-    "gemini-3.5-flash-lite": (0.10, 0.40, 0.025),
-    "gemini-2.5-flash-lite": (0.10, 0.40, 0.025),
-    "gemini-2.5-flash": (0.30, 2.50, 0.075),
+    # Giá paid tier Standard, đối chiếu ngày 2026-12-31:
+    # https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+    "gemini-3.5-flash-lite": (0.30, 2.50, 0.03),
+    "gemini-2.5-flash-lite": (0.10, 0.40, 0.01),
 }
-DEFAULT_PRICING_USD_PER_1M = (0.10, 0.40, 0.025)
+DEFAULT_PRICING_USD_PER_1M = (0.30, 2.50, 0.03)
 
 _rate_lock = threading.Lock()
 _last_call = -GAP_SECONDS
@@ -159,7 +160,10 @@ def call_model(
     timeout: float = CALL_SECONDS,
     max_retries: int = MAX_RETRIES,
 ) -> dict:
+    """Gọi model. `timeout` là TỔNG ngân sách thời gian (chờ nhịp gọi + mọi lần thử + backoff),
+    mỗi lần thử không quá CALL_SECONDS. Hết ngân sách thì dừng, không retry thêm."""
     global _last_call
+    deadline = time.monotonic() + timeout
     target_model = model or MODEL
     payload = {
         "model": target_model,
@@ -176,6 +180,9 @@ def call_model(
         wait = 4 * (2**attempt) + random.uniform(0, 2)
         with _rate_lock:
             sleep_for = max(0.0, _last_call + GAP_SECONDS - time.monotonic())
+            if time.monotonic() + sleep_for >= deadline:
+                problems.append(f"Hết ngân sách thời gian {timeout:.1f}s")
+                raise ModelError(" | ".join(problems), transient=True)
             if sleep_for > 0:
                 time.sleep(sleep_for)
             _last_call = time.monotonic()
@@ -186,7 +193,7 @@ def call_model(
         )
         t0 = time.monotonic()
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as r:
+            with urllib.request.urlopen(request, timeout=max(0.1, min(CALL_SECONDS, deadline - time.monotonic()))) as r:
                 data = json.load(r)
                 api_s = round(time.monotonic() - t0, 2)
                 data["_api_latency_s"] = api_s
@@ -207,6 +214,9 @@ def call_model(
             problem = f"Lỗi kết nối/đọc JSON: {e}"
         problems.append(problem)
         if attempt == max_retries:
+            break
+        if time.monotonic() + wait >= deadline:
+            problems.append(f"Hết ngân sách thời gian {timeout:.1f}s, không thử lại")
             break
         time.sleep(wait)
     raise ModelError(" | ".join(problems), transient=True)

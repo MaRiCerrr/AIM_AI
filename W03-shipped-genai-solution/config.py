@@ -20,7 +20,10 @@ SERVICE_NAME = "bookroom-release-notes-assistant"
 SERVICE_VERSION = "1.0.0"
 
 ROOT = Path(__file__).parent
-DEFAULT_STATE_PATH = ROOT / "state.json"
+# Mọi dữ liệu vận hành (state, cache, trace, feedback, DLQ, alert) nằm trong DATA_DIR.
+# Trong container đặt W03_DATA_DIR=/data và gắn volume để tạo lại container không mất kill switch/rollback.
+DATA_DIR = Path(os.environ.get("W03_DATA_DIR") or ROOT)
+DEFAULT_STATE_PATH = DATA_DIR / "state.json"
 
 # Model & prompt pinning (tuyệt đối không dùng tag trôi nổi như "latest")
 PINNED_MODEL_VERSION = os.environ.get("W03_PINNED_MODEL") or "gemini-3.5-flash-lite"
@@ -46,6 +49,7 @@ SLOS: dict[str, Any] = {
     "cost_per_task_usd_max": 0.002,
     "availability_target_pct": 99.5,
     "hallucination_drop_rate_max": 0.25,
+    "min_user_rating": 3.5,
     "error_rate_max": 0.05,
     "data_residency": "Không lưu trữ phía provider (store=False); chỉ gửi metadata PR đã ẩn PII; dữ liệu vận hành lưu cục bộ.",
 }
@@ -54,7 +58,7 @@ SECURITY_CONTROLS: dict[str, Any] = {
     "store_at_provider": False,
     "secrets_source": "GEMINI_API_KEY & W03_ADMIN_TOKEN từ biến môi trường / .env cục bộ (không commit, không ghi log)",
     "admin_auth": "X-Admin-Token hoặc Authorization: Bearer <W03_ADMIN_TOKEN> (so sánh hằng thời gian hmac.compare_digest)",
-    "prompt_injection_defense": "Chuẩn hóa ký tự ẩn, lọc mẫu EN/VI/role-spoof ở tầng sanitize + cô lập dữ liệu trong thẻ <untrusted_pr_data>",
+    "prompt_injection_defense": "Chuẩn hóa ký tự ẩn, ẩn email/SĐT/secret, lọc mẫu EN/VI/role-spoof ở tầng sanitize + cô lập dữ liệu trong thẻ <untrusted_pr_data>",
     "least_privilege_tools": ["fetch_release_changes", "sanitize_and_validate_input", "format_markdown_notes"],
     "grounded_output": "Kiểm tra citation change_id có thật + đối chiếu số liệu & từ khóa ngữ nghĩa với dữ liệu PR gốc",
 }
@@ -89,6 +93,10 @@ class RuntimeConfig:
     max_desc_chars: int = 1200
     admin_token: str = field(default_factory=lambda: os.environ.get("W03_ADMIN_TOKEN") or "")
     state_path: Path | None = None
+
+    def __post_init__(self) -> None:
+        if self.active_release not in VALID_RELEASES:
+            raise ValueError(f"W03_ACTIVE_RELEASE không hợp lệ: {self.active_release!r}. Chỉ hỗ trợ {VALID_RELEASES}.")
 
     def set_kill_switch(self, enabled: bool, reason: str = "") -> None:
         with _state_lock:

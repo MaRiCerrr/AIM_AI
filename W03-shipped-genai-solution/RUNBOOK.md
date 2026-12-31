@@ -12,20 +12,24 @@
   ```bash
   docker build -t bookroom-release-notes:1.0.0 .
   docker run -d -p 8080:8080 \
+    -v w03-data:/data \
     -e GEMINI_API_KEY="$GEMINI_API_KEY" \
     -e W03_ADMIN_TOKEN="$W03_ADMIN_TOKEN" \
     bookroom-release-notes:1.0.0
   ```
+
+- **Bắt buộc gắn volume `/data`:** nơi lưu `state.json`, cache, trace, feedback, DLQ, alert. Không gắn thì tạo lại container sẽ đưa kill switch và rollback về mặc định.
+- Sau khi triển khai, chạy `python -B smoke_http.py <URL>` để kiểm tra 11 bước và lưu `log-http.md`.
 
 ## 3. NFRs & SLOs
 | Chỉ số | Mục tiêu SLO | Hành động khi vượt ngưỡng |
 |---|---|---|
 | Latency p95 | `<= 15.0s` | Kiểm tra độ trễ Gemini / tăng timeout tạm thời hoặc rollback baseline |
 | Cost per task (TB) | `<= $0.002` | Kiểm tra kích thước input, kích hoạt idempotency cache bền vững |
-| Availability | `>= 99.5%` | Chuyển sang `v0.9.0-baseline` (không phụ thuộc LLM) |
+| Availability (`availability_pct` ở `/metrics`) | `>= 99.5%` | Chuyển sang `v0.9.0-baseline` (không phụ thuộc LLM) |
 | Hallucination drop rate | `<= 25%` | Xem trace bị drop (`hallucinations_dropped`, `semantic_mismatches_dropped`), rollback nếu cần |
 | Error rate | `<= 5%` | Kiểm tra `dlq.jsonl`, bật kill switch nếu lỗi lan rộng |
-| Data residency | `store=False` | Không lưu prompt/output phía provider; ẩn PII trước khi gửi; log lưu cục bộ |
+| Data residency | `store=False` | Không lưu prompt/output phía provider; ẩn email, số điện thoại, secret trước khi gửi; log lưu cục bộ |
 
 ## 4. Model Version Pinning & Prompt Version
 - **Model chính (pinned):** `gemini-3.5-flash-lite` (tuyệt đối không dùng alias trôi nổi `:latest`).
@@ -60,8 +64,11 @@ Mọi endpoint quản trị (`/admin/kill-switch`, `/admin/rollback`) áp dụng
 
 ## 8. DLQ, Replay Idempotent & Drift Alert Sink
 - Request lỗi input gate, timeout, output gate hoặc model error (sau tối đa 3 lần retry tạm thời với backoff + jitter) được ghi an toàn đa luồng (`threading.Lock`) vào `dlq.jsonl`.
-- `idempotency_cache.json` lưu bền vững khóa `sha256(release_id|active_release|prompt_version)` sống sót qua restart server.
+- `idempotency_cache.json` lưu bền vững khóa `sha256(release_id|active_release|prompt_version|model|hash dữ liệu release)` sống sót qua restart server.
 - `GET /metrics` tự động ghi cảnh báo vào `alerts.jsonl` mỗi khi vi phạm ngưỡng SLO hoặc điểm phản hồi người dùng `< 3.5/5.0`.
+
+- `force_replay: true` ở `/generate` (sinh lại, tốn token) cần admin token. `/feedback` chỉ nhận `trace_id` có thật.
+- Mã HTTP của `/generate`: `422` input sai, `502` model lỗi hoặc output không qua guard, `503` kill switch, `504` quá hạn.
 
 ## 9. Security Controls
 - `store=False`, API key & admin token đọc từ env/`.env` (không commit, không log).

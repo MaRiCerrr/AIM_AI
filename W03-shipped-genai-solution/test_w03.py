@@ -46,6 +46,28 @@ SAMPLE_RELEASE = {
     ],
 }
 
+GUARD_RELEASE = {
+    "release_id": "v9.9.9",
+    "date": "2026-12-31",
+    "product": "BookRoom",
+    "changes": [
+        {"id": "BR-1", "type": "perf", "title": "Giảm thời gian tìm phòng trống xuống dưới 180ms", "description": "Thêm index và cache 60 giây."},
+        {
+            "id": "BR-2",
+            "type": "breaking",
+            "title": "Bắt buộc múi giờ khi tạo booking",
+            "description": "Phải truyền offset (ví dụ 2026-12-30T09:00:00+07:00), thiếu sẽ trả HTTP 400.",
+        },
+    ],
+}
+GOOD_NOTES = {
+    "audience_summary": "Bản phát hành giảm thời gian tìm phòng trống và bắt buộc múi giờ khi tạo booking.",
+    "highlights": [{"text": "Tìm phòng trống dưới 180 ms.", "citations": ["BR-1"]}],
+    "fixes": [],
+    "breaking_changes": [{"text": "Tạo booking thiếu múi giờ sẽ trả HTTP 400.", "citations": ["BR-2"]}],
+    "upgrade_note": "Truyền offset múi giờ khi tạo booking.",
+}
+
 
 def _mock_llm_response(payload: dict, in_tok: int = 300, out_tok: int = 180) -> dict:
     return {
@@ -378,6 +400,142 @@ class TestW03ShippedSolution(unittest.TestCase):
     def test_eval_suite_passes_all_cases(self):
         report = run_eval_suite()
         self.assertTrue(report["all_passed"], f"Eval failed: {report}")
+
+    def _run(self, payload, data=None, **kw):
+        prompts = []
+
+        def fake_call(**k):
+            prompts.append(k["prompt"])
+            return _mock_llm_response(payload)
+
+        with tempfile.TemporaryDirectory() as td:
+            res = run_release_notes_pipeline(
+                "v9.9.9",
+                release_data=data or GUARD_RELEASE,
+                traces_path=Path(td) / "t.jsonl",
+                dlq_path=Path(td) / "d.jsonl",
+                caller=fake_call,
+                **kw,
+            )
+        return res, prompts
+
+    def test_number_glued_to_unit_is_checked(self):
+        bad = {**GOOD_NOTES, "highlights": [{"text": "Giảm thời gian tìm phòng trống xuống dưới 5ms.", "citations": ["BR-1"]}]}
+        res, _ = self._run(bad)
+        self.assertEqual(res.semantic_mismatches_dropped, 1)
+        self.assertNotIn("5ms", res.markdown)
+        self.assertIn("180ms", res.markdown)  # được bù bằng câu lấy từ nguồn
+        self.assertEqual(res.coverage_filled, ["BR-1"])
+
+    def test_missing_breaking_change_is_filled_in_breaking_section(self):
+        res, _ = self._run({**GOOD_NOTES, "breaking_changes": []})
+        self.assertEqual(res.coverage_filled, ["BR-2"])
+        self.assertEqual([e["citations"] for e in res.notes["breaking_changes"]], [["BR-2"]])
+        ok, _ = self._run(GOOD_NOTES)
+        self.assertEqual(ok.coverage_filled, [])
+        self.assertFalse(ok.summary_replaced)
+
+    def test_fabricated_summary_and_upgrade_note_are_replaced(self):
+        res, _ = self._run(
+            {
+                **GOOD_NOTES,
+                "audience_summary": "Bản này tích hợp thanh toán MoMo cho người dùng.",
+                "upgrade_note": "Chạy lệnh DROP TABLE bookings trước khi nâng cấp.",
+            }
+        )
+        self.assertTrue(res.summary_replaced)
+        self.assertNotIn("MoMo", res.markdown)
+        self.assertNotIn("DROP TABLE", res.markdown)
+
+    def test_pii_and_secrets_masked_before_model(self):
+        data = json.loads(json.dumps(GUARD_RELEASE))
+        data["changes"][0]["description"] += " Liên hệ a.b@example.com hoặc 0901 234 567, key AKIAIOSFODNN7EXAMPLE."
+        res, prompts = self._run(GOOD_NOTES, data)
+        for leaked in ("a.b@example.com", "0901 234 567", "AKIAIOSFODNN7EXAMPLE"):
+            self.assertNotIn(leaked, prompts[0])
+        self.assertIn("2026-12-30T09:00:00+07:00", prompts[0])
+        self.assertEqual(res.sensitive_masked, 3)
+
+    def test_changed_release_data_is_not_served_from_cache(self):
+        cache = PersistentIdempotencyCache()
+        self._run(GOOD_NOTES, idempotency_cache=cache)
+        same, _ = self._run(GOOD_NOTES, idempotency_cache=cache)
+        self.assertTrue(same.replayed_from_cache)
+        data = json.loads(json.dumps(GUARD_RELEASE))
+        data["changes"][0]["description"] = "Thêm index mới."
+        changed, _ = self._run(GOOD_NOTES, data, idempotency_cache=cache)
+        self.assertFalse(changed.replayed_from_cache)
+
+    def test_invalid_active_release_is_rejected(self):
+        with self.assertRaises(ValueError):
+            RuntimeConfig(active_release="v7")
+
+    def test_hanging_provider_stops_within_pipeline_timeout(self):
+        import gemini
+        import pipeline
+        from unittest import mock
+
+        clock = {"t": 0.0}
+
+        def hang(_req, timeout):
+            clock["t"] += timeout
+            raise TimeoutError("treo")
+
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(
+            gemini.time, "monotonic", lambda: clock["t"]
+        ), mock.patch.object(gemini.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + s)), mock.patch.object(
+            gemini, "_last_call", -100.0
+        ), mock.patch.object(gemini, "api_key", lambda: "dummy"), mock.patch.object(gemini.urllib.request, "urlopen", hang):
+            res = run_release_notes_pipeline(
+                "v9.9.9", release_data=GUARD_RELEASE, traces_path=Path(td) / "t", dlq_path=Path(td) / "d"
+            )
+        self.assertEqual(res.status, "timeout")
+        self.assertLessEqual(clock["t"], RuntimeConfig().timeout_seconds)
+
+    def test_metrics_exclude_demo_feedback_and_replay_and_report_availability(self):
+        with tempfile.TemporaryDirectory() as td:
+            traces, fb = Path(td) / "t.jsonl", Path(td) / "f.jsonl"
+            for row in (
+                {"status": "ok", "latency_s": 4.0, "usage": {"cost_usd": 0.001}},
+                {"status": "ok", "latency_s": 0.0, "replayed_from_cache": True},
+                {"status": "model_error", "latency_s": 9.0},
+                {"status": "killed"},
+            ):
+                _append_jsonl(traces, row)
+            record_feedback("x", 1, source="demo", feedback_path=fb)
+            rep = compute_monitoring_report(traces, fb)
+            self.assertEqual(rep["availability_pct"], 66.67)
+            self.assertEqual(rep["latency_p95_s"], 4.0)
+            self.assertIsNone(rep["avg_user_rating"])
+            self.assertEqual(rep["demo_feedback_count"], 1)
+            self.assertTrue(any("DRIFT_AVAILABILITY" in a for a in rep["alerts"]))
+
+    def test_http_smoke_and_input_validation(self):
+        from smoke_http import call, run_smoke
+
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / "r.json").write_text(json.dumps({"v9.9.9": GUARD_RELEASE}), encoding="utf-8")
+            cfg = RuntimeConfig(admin_token="tok", state_path=d / "state.json")
+            handler = make_handler(
+                config=cfg, releases_path=d / "r.json", traces_path=d / "t", feedback_path=d / "f",
+                dlq_path=d / "d", alerts_path=d / "a", cache_path=d / "c", caller=lambda **k: _mock_llm_response(GOOD_NOTES),
+            )
+            server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            base = f"http://127.0.0.1:{server.server_address[1]}"
+            try:
+                steps = run_smoke(base, "tok", "v9.9.9")
+                self.assertEqual([s["step"] for s in steps if not s["ok"]], [])
+                self.assertEqual((cfg.active_release, cfg.kill_switch), (RELEASE_V1, False))
+                tid = steps[1]["detail"]["trace_id"]
+                self.assertEqual(call(base, "POST", "/feedback", {"trace_id": tid, "rating": None})[0], 400)
+                self.assertEqual(call(base, "POST", "/feedback", {"trace_id": "bịa", "rating": 5})[0], 404)
+                self.assertEqual(call(base, "POST", "/admin/kill-switch", {"enabled": "false"}, "tok")[0], 400)
+                self.assertEqual(call(base, "POST", "/generate", {"release_id": "v9.9.9", "force_replay": True})[0], 401)
+            finally:
+                server.shutdown()
+                server.server_close()
 
 
 if __name__ == "__main__":

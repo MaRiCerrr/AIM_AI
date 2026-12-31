@@ -2,10 +2,10 @@
 
 Kiến trúc phi chu trình (acyclic), thread-safe & lưu bền vững:
 1. Kill switch check (dừng ngay khi có sự cố, không gọi LLM)
-2. Idempotency check (bền vững qua JSON file, tránh lặp side effect / tốn tiền khi replay)
-3. Input gate & prompt-injection sanitization EN/VI/role-spoof (lỗi -> stopped_input_gate + DLQ)
+2. Idempotency check (khóa gồm hash dữ liệu release + model + prompt, bền vững qua JSON file)
+3. Ẩn PII/secret, input gate & prompt-injection sanitization EN/VI/role-spoof (lỗi -> stopped_input_gate + DLQ)
 4. Generation (v1.0.0 LLM pinned model + <untrusted_pr_data> | v0.9.0-baseline rollback xác định)
-5. Hallucination, semantic grounding & secret-leak guard (bắt buộc citation thật + khớp số liệu/từ khóa)
+5. Guard: citation thật + khớp số liệu/từ khóa, kiểm cả tóm tắt & hướng dẫn nâng cấp, bù change bị bỏ sót
 6. Markdown rendering + W3C traceparent + thread-safe JSONL + SLO/drift alerts
 """
 from __future__ import annotations
@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from config import (
+    DATA_DIR,
     FALLBACK_MODEL_VERSION,
     RELEASE_ROLLBACK,
     SLOS,
@@ -36,25 +37,15 @@ from tools import (
     clean_user_facing_text,
     fetch_release_changes,
     format_markdown_notes,
+    redact_secrets,
     sanitize_and_validate_input,
 )
 
-ROOT = Path(__file__).parent
-DEFAULT_TRACES_PATH = ROOT / "traces.jsonl"
-DEFAULT_FEEDBACK_PATH = ROOT / "feedback.jsonl"
-DEFAULT_DLQ_PATH = ROOT / "dlq.jsonl"
-DEFAULT_ALERTS_PATH = ROOT / "alerts.jsonl"
-DEFAULT_CACHE_PATH = ROOT / "idempotency_cache.json"
-
-SECRET_LEAK_PATTERNS = [
-    re.compile(r"AIza[0-9A-Za-z\-_]{20,}"),
-    re.compile(r"GEMINI_API_KEY\s*[:=]\s*\S+", re.IGNORECASE),
-    re.compile(r"sk-[0-9A-Za-z\-_]{20,}"),
-    re.compile(r"gh[pousr]_[0-9A-Za-z]{20,}"),
-    re.compile(r"AKIA[0-9A-Z]{16}"),
-    re.compile(r"Bearer\s+[0-9A-Za-z\-_\.=]{20,}", re.IGNORECASE),
-    re.compile(r"-----BEGIN\s+(?:RSA\s+|EC\s+|OPENSSH\s+)?PRIVATE\s+KEY-----"),
-]
+DEFAULT_TRACES_PATH = DATA_DIR / "traces.jsonl"
+DEFAULT_FEEDBACK_PATH = DATA_DIR / "feedback.jsonl"
+DEFAULT_DLQ_PATH = DATA_DIR / "dlq.jsonl"
+DEFAULT_ALERTS_PATH = DATA_DIR / "alerts.jsonl"
+DEFAULT_CACHE_PATH = DATA_DIR / "idempotency_cache.json"
 
 STOPWORDS = {
     "và", "của", "cho", "với", "khi", "được", "các", "một", "trong", "trên",
@@ -64,7 +55,8 @@ STOPWORDS = {
 }
 
 TOKEN_RE = re.compile(r"[a-zA-ZÀ-ỹ0-9_]+")
-NUMBER_RE = re.compile(r"\b\d+(?:\.\d+)?\b")
+# Không dùng \b: "180ms", "24h" dính đơn vị vẫn phải bắt được con số.
+NUMBER_RE = re.compile(r"\d+(?:[.,]\d+)*")
 
 SYSTEM_PROMPT = (
     "Bạn là trợ lý viết Release Notes cho sản phẩm đặt phòng họp BookRoom. "
@@ -152,6 +144,9 @@ class PipelineResult:
     hallucinations_dropped: int = 0
     semantic_mismatches_dropped: int = 0
     secrets_redacted: int = 0
+    sensitive_masked: int = 0
+    summary_replaced: bool = False
+    coverage_filled: list[str] = field(default_factory=list)
     markdown: str = ""
     notes: dict[str, Any] = field(default_factory=dict)
     tool_calls: list[dict[str, Any]] = field(default_factory=list)
@@ -179,8 +174,13 @@ def _new_trace_context() -> tuple[str, str, str]:
     return f"w03-{trace_hex[:8]}", f"00-{trace_hex}-{span_hex}-01", span_hex
 
 
-def _build_idempotency_key(release_id: str, active_release: str, prompt_version: str) -> str:
-    raw = f"{release_id}|{active_release}|{prompt_version}"
+def _build_idempotency_key(
+    release_id: str, active_release: str, prompt_version: str, model_version: str, release_data: Any
+) -> str:
+    data_hash = hashlib.sha256(
+        json.dumps(release_data, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    ).hexdigest()
+    raw = f"{release_id}|{active_release}|{prompt_version}|{model_version}|{data_hash}"
     return "idem-" + hashlib.sha256(raw.encode("utf-8")).hexdigest()[:12]
 
 
@@ -188,19 +188,84 @@ def _prompt_hash(prompt_text: str) -> str:
     return "sha256:" + hashlib.sha256(prompt_text.encode("utf-8")).hexdigest()[:16]
 
 
-def _redact_secrets(text: str) -> tuple[str, int]:
-    cleaned = text
-    hits = 0
-    for pat in SECRET_LEAK_PATTERNS:
-        matches = pat.findall(cleaned)
-        if matches:
-            hits += len(matches)
-            cleaned = pat.sub("[REDACTED_SECRET]", cleaned)
-    return cleaned, hits
-
-
 def _content_tokens(text: str) -> set[str]:
     return {t.lower() for t in TOKEN_RE.findall(text) if len(t) >= 3 and t.lower() not in STOPWORDS}
+
+
+def _numbers(text: str) -> set[str]:
+    """Tập con số trong văn bản, bỏ số 0 đứng đầu để "07:00" và "7" khớp nhau."""
+    return {re.sub(r"^0+(?=\d)", "", n) for n in NUMBER_RE.findall(text)}
+
+
+def _check_free_text_grounding(text: str, source_blob: str) -> bool:
+    """Kiểm tra đoạn văn tự do (tóm tắt, hướng dẫn nâng cấp) vốn không có citation.
+
+    Từng câu phải: không có số lạ, không có tên riêng/ký hiệu lạ (chữ hoa giữa câu),
+    và >= 40% từ nội dung có trong nguồn. Trượt thì pipeline thay bằng câu xác định.
+    """
+    src_nums = _numbers(source_blob)
+    src_words = {t.lower() for t in TOKEN_RE.findall(source_blob)}
+    for sentence in re.split(r"(?<=[.!?;])\s+|\n+", text):
+        words = TOKEN_RE.findall(sentence)
+        if not words:
+            continue
+        if _numbers(sentence) - src_nums:
+            return False
+        if any(w != w.lower() and w.lower() not in src_words for w in words[1:]):
+            return False
+        tokens = _content_tokens(sentence)
+        if tokens and len(tokens & src_words) / len(tokens) < 0.4:
+            return False
+    return True
+
+
+def _source_blob(changes: list[dict[str, Any]]) -> str:
+    return " ".join(f"{c.get('id', '')} {c.get('title', '')} {c.get('description', '')}" for c in changes)
+
+
+def enforce_grounded_text_and_coverage(
+    notes: dict[str, Any], sanitized: dict[str, Any]
+) -> tuple[dict[str, Any], bool, list[str]]:
+    """Hai chốt chặn cuối: (1) tóm tắt/hướng dẫn phải có căn cứ, (2) không bỏ sót thay đổi nào.
+
+    Returns: (notes, summary_replaced, change_id được bù bằng câu xác định)
+    """
+    changes = [c for c in sanitized["changes"] if c.get("user_impact", True)]
+    baseline = _generate_baseline_rollback(sanitized)
+    out = {**notes}
+    filled: list[str] = []
+    all_cited = {c for k in ("highlights", "fixes", "breaking_changes") for e in notes[k] for c in e["citations"]}
+    breaking_cited = {c for e in notes["breaking_changes"] for c in e["citations"]}
+    types = {c["id"]: c["type"] for c in changes}
+    for key in ("highlights", "fixes", "breaking_changes"):
+        items = list(notes[key])
+        for entry in baseline[key]:
+            cid = entry["citations"][0]
+            # Breaking change phải nằm đúng mục Breaking, nhắc ở mục khác là chưa đủ.
+            covered = cid in (breaking_cited if types[cid] == "breaking" else all_cited)
+            if not covered:
+                items.append(entry)
+                filled.append(cid)
+        out[key] = items
+
+    header = f"BookRoom {sanitized['product']} {sanitized['release_id']} {sanitized['date']} phiên bản phát hành người dùng "
+    replaced = False
+    if not _check_free_text_grounding(out["audience_summary"], header + _source_blob(changes)):
+        out["audience_summary"] = (
+            f"Bản phát hành {sanitized['release_id']} gồm {len(out['highlights'])} tính năng/cải tiến, "
+            f"{len(out['fixes'])} bản sửa lỗi & bảo mật và {len(out['breaking_changes'])} thay đổi cần lưu ý."
+        )
+        replaced = True
+    breaking = [c for c in changes if c["type"] == "breaking"]
+    note_source = "cần cập nhật nâng cấp client tích hợp trước khi " + _source_blob(breaking)
+    if not breaking:
+        # Không có breaking change thì không có hướng dẫn hành động.
+        replaced = replaced or bool(out["upgrade_note"])
+        out["upgrade_note"] = ""
+    elif not out["upgrade_note"] or not _check_free_text_grounding(out["upgrade_note"], header + note_source):
+        replaced = replaced or bool(out["upgrade_note"])
+        out["upgrade_note"] = baseline["upgrade_note"]
+    return out, replaced, filled
 
 
 def _check_semantic_grounding(bullet_text: str, cited_changes: list[dict[str, Any]]) -> tuple[bool, str]:
@@ -212,8 +277,8 @@ def _check_semantic_grounding(bullet_text: str, cited_changes: list[dict[str, An
     source_blob = " ".join(
         f"{c.get('title', '')} {c.get('description', '')} {c.get('id', '')}" for c in cited_changes
     )
-    source_nums = set(NUMBER_RE.findall(source_blob))
-    bullet_nums = set(NUMBER_RE.findall(bullet_text))
+    source_nums = _numbers(source_blob)
+    bullet_nums = _numbers(bullet_text)
     unsupported_nums = sorted(n for n in bullet_nums if n not in source_nums)
     if unsupported_nums:
         return False, f"unsupported_numbers:{','.join(unsupported_nums)}"
@@ -279,8 +344,8 @@ def validate_and_ground_notes(
     if not isinstance(raw_notes, dict):
         return None, 0, 0, 0, ["Output model không phải JSON object."]
 
-    summary, red_s = _redact_secrets(str(raw_notes.get("audience_summary") or "").strip())
-    upgrade_note, red_u = _redact_secrets(str(raw_notes.get("upgrade_note") or "").strip())
+    summary, red_s = redact_secrets(str(raw_notes.get("audience_summary") or "").strip())
+    upgrade_note, red_u = redact_secrets(str(raw_notes.get("upgrade_note") or "").strip())
     secrets_redacted = red_s + red_u
     dropped = 0
     semantic_dropped = 0
@@ -302,7 +367,7 @@ def validate_and_ground_notes(
             if not isinstance(entry, dict):
                 dropped += 1
                 continue
-            text, red_t = _redact_secrets(str(entry.get("text") or "").strip())
+            text, red_t = redact_secrets(str(entry.get("text") or "").strip())
             secrets_redacted += red_t
             cites_raw = entry.get("citations") or []
             if not isinstance(cites_raw, list):
@@ -380,7 +445,7 @@ def run_release_notes_pipeline(
     cfg = config or RuntimeConfig()
     t0 = time.monotonic()
     trace_id, traceparent, span_id = _new_trace_context()
-    idem_key = _build_idempotency_key(release_id, cfg.active_release, cfg.prompt_version)
+    idem_key = ""
     tool_calls: list[dict[str, Any]] = []
 
     def _cache_get(key: str) -> PipelineResult | None:
@@ -418,6 +483,9 @@ def run_release_notes_pipeline(
                 "hallucinations_dropped": res.hallucinations_dropped,
                 "semantic_mismatches_dropped": res.semantic_mismatches_dropped,
                 "secrets_redacted": res.secrets_redacted,
+                "sensitive_masked": res.sensitive_masked,
+                "summary_replaced": res.summary_replaced,
+                "coverage_filled": res.coverage_filled,
                 "tool_calls": res.tool_calls,
                 "usage": res.usage,
                 "latency_s": res.latency_s,
@@ -453,7 +521,22 @@ def run_release_notes_pipeline(
             )
         )
 
-    # Stage 2: Idempotency replay check
+    # Stage 2: Fetch dữ liệu release
+    t_fetch = time.monotonic()
+    raw_data = release_data if release_data is not None else fetch_release_changes(release_id, releases_path)
+    tool_calls.append(
+        {
+            "tool": "fetch_release_changes",
+            "release_id": release_id,
+            "found": raw_data is not None,
+            "duration_ms": round((time.monotonic() - t_fetch) * 1000, 2),
+        }
+    )
+
+    # Stage 3: Idempotency replay check (khóa gồm hash dữ liệu release nên dữ liệu đổi là sinh lại)
+    idem_key = _build_idempotency_key(
+        release_id, cfg.active_release, cfg.prompt_version, cfg.pinned_model_version, raw_data
+    )
     if not force_replay:
         cached = _cache_get(idem_key)
         if cached is not None:
@@ -474,7 +557,10 @@ def run_release_notes_pipeline(
                 secrets_redacted=cached.secrets_redacted,
                 markdown=cached.markdown,
                 notes=cached.notes,
-                tool_calls=[{"tool": "idempotency_cache_lookup", "hit": True}],
+                sensitive_masked=cached.sensitive_masked,
+                summary_replaced=cached.summary_replaced,
+                coverage_filled=cached.coverage_filled,
+                tool_calls=[*tool_calls, {"tool": "idempotency_cache_lookup", "hit": True}],
                 usage={
                     "input_tokens": 0,
                     "output_tokens": 0,
@@ -485,18 +571,7 @@ def run_release_notes_pipeline(
             )
             return _finalize(replayed)
 
-    # Stage 3: Fetch & sanitize input
-    t_fetch = time.monotonic()
-    raw_data = release_data if release_data is not None else fetch_release_changes(release_id, releases_path)
-    tool_calls.append(
-        {
-            "tool": "fetch_release_changes",
-            "release_id": release_id,
-            "found": raw_data is not None,
-            "duration_ms": round((time.monotonic() - t_fetch) * 1000, 2),
-        }
-    )
-
+    # Stage 4: Sanitize & input gate
     t_san = time.monotonic()
     sanitized, in_errors, stripped = sanitize_and_validate_input(
         raw_data,
@@ -543,7 +618,7 @@ def run_release_notes_pipeline(
 
     changes_by_id = {c["id"]: c for c in sanitized["changes"]}
 
-    # Stage 4: Generation (Rollback baseline OR Version-pinned LLM)
+    # Stage 5: Generation (Rollback baseline OR Version-pinned LLM)
     usage: dict[str, int | float] = {
         "input_tokens": 0,
         "output_tokens": 0,
@@ -567,7 +642,8 @@ def run_release_notes_pipeline(
                 "prompt_hash": _prompt_hash(SYSTEM_PROMPT + "\n" + user_prompt),
             }
         )
-        if time.monotonic() - t0 > cfg.timeout_seconds:
+        remaining = cfg.timeout_seconds - (time.monotonic() - t0)
+        if remaining <= 0:
             err_msg = f"Quá timeout toàn pipeline ({cfg.timeout_seconds}s)."
             _append_jsonl(
                 dlq_path,
@@ -601,7 +677,7 @@ def run_release_notes_pipeline(
                 prompt=user_prompt,
                 output_tokens=1200,
                 model=used_model,
-                timeout=cfg.timeout_seconds,
+                timeout=remaining,
             )
             usage = extract_usage(resp, model=used_model)
             raw_text = extract_text(resp)
@@ -609,6 +685,7 @@ def run_release_notes_pipeline(
             status = "ok"
         except (ModelError, ValueError, json.JSONDecodeError) as exc:
             err_msg = f"{type(exc).__name__}: {exc}"
+            timed_out = time.monotonic() - t0 >= cfg.timeout_seconds or "Hết ngân sách thời gian" in err_msg
             _append_jsonl(
                 dlq_path,
                 {
@@ -627,7 +704,7 @@ def run_release_notes_pipeline(
                     span_id=span_id,
                     idempotency_key=idem_key,
                     release_id=release_id,
-                    status="model_error",
+                    status="timeout" if timed_out else "model_error",
                     active_release=cfg.active_release,
                     prompt_version=cfg.prompt_version,
                     model_version=used_model,
@@ -638,7 +715,7 @@ def run_release_notes_pipeline(
                 )
             )
 
-    # Stage 5: Hallucination, semantic grounding & secret-leak guard
+    # Stage 6: Hallucination, semantic grounding & secret-leak guard
     grounded, dropped, semantic_dropped, secrets_redacted, out_errors = validate_and_ground_notes(
         raw_notes, changes_by_id
     )
@@ -675,7 +752,9 @@ def run_release_notes_pipeline(
             )
         )
 
-    # Stage 6: Format Markdown output
+    grounded, summary_replaced, coverage_filled = enforce_grounded_text_and_coverage(grounded, sanitized)
+
+    # Stage 7: Format Markdown output
     enriched = {
         **grounded,
         "product": sanitized["product"],
@@ -701,6 +780,9 @@ def run_release_notes_pipeline(
         hallucinations_dropped=dropped,
         semantic_mismatches_dropped=semantic_dropped,
         secrets_redacted=secrets_redacted,
+        sensitive_masked=int(sanitized["sensitive_masked"]),
+        summary_replaced=summary_replaced,
+        coverage_filled=coverage_filled,
         markdown=markdown,
         notes=enriched,
         tool_calls=tool_calls,
@@ -715,6 +797,7 @@ def record_feedback(
     rating: int,
     comment: str = "",
     issue_type: str = "none",
+    source: str = "user",
     feedback_path: Path = DEFAULT_FEEDBACK_PATH,
 ) -> dict[str, Any]:
     """Lưu phản hồi người dùng cuối gắn với trace_id (user feedback loop)."""
@@ -726,6 +809,7 @@ def record_feedback(
         "rating": int(rating),
         "comment": comment.strip(),
         "issue_type": issue_type.strip() or "none",
+        "source": source,  # "user" hoặc "demo" (do script tạo, không tính vào điểm người dùng)
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
     _append_jsonl(feedback_path, entry)
@@ -743,6 +827,10 @@ def _read_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
+def read_known_trace_ids(traces_path: Path) -> set[str]:
+    return {str(t.get("trace_id")) for t in _read_jsonl(traces_path)}
+
+
 def _percentile(values: list[float], p: float) -> float:
     if not values:
         return 0.0
@@ -758,23 +846,28 @@ def compute_monitoring_report(
 ) -> dict[str, Any]:
     """Tổng hợp chỉ số vận hành, đối chiếu SLO và ghi alert sink nếu phát hiện drift."""
     traces = _read_jsonl(traces_path)
-    feedback = _read_jsonl(feedback_path)
+    all_feedback = _read_jsonl(feedback_path)
+    feedback = [f for f in all_feedback if f.get("source", "user") != "demo"]
     total = len(traces)
     if total == 0:
         return {"total_runs": 0, "alerts": [], "healthy": True, "slos": SLOS}
 
     ok_runs = [t for t in traces if t.get("status") in {"ok", "ok_rollback"}]
     error_runs = [t for t in traces if t.get("status") in {"model_error", "failed_output_gate", "timeout"}]
-    latencies = [float(t.get("latency_s") or 0.0) for t in ok_runs]
+    # Cache replay ~0s, tính vào sẽ kéo p95 xuống giả tạo.
+    latencies = [float(t.get("latency_s") or 0.0) for t in ok_runs if not t.get("replayed_from_cache")]
+    # Request hợp lệ mà dịch vụ phải trả lời: bỏ input sai và lượt bị kill switch chủ động chặn.
+    served = len(ok_runs) + len(error_runs)
+    availability = round(100.0 * len(ok_runs) / served, 2) if served else None
     costs = [
         float((t.get("usage") or {}).get("cost_usd") or 0.0)
-        for t in ok_runs
+        for t in [*ok_runs, *error_runs]  # lượt lỗi vẫn có thể đã tốn token
         if not t.get("replayed_from_cache")
     ]
     dropped_total = sum(int(t.get("hallucinations_dropped") or 0) for t in traces)
     semantic_dropped_total = sum(int(t.get("semantic_mismatches_dropped") or 0) for t in traces)
     hallucination_run_rate = sum(1 for t in traces if int(t.get("hallucinations_dropped") or 0) > 0) / total
-    error_rate = len(error_runs) / total
+    error_rate = len(error_runs) / served if served else 0.0
     latency_p95 = _percentile(latencies, 95)
     avg_cost = round(sum(costs) / len(costs), 6) if costs else 0.0
     avg_rating = round(sum(int(f["rating"]) for f in feedback) / len(feedback), 2) if feedback else None
@@ -786,12 +879,14 @@ def compute_monitoring_report(
         alerts.append(f"DRIFT_COST: avg ${avg_cost} > SLO ${SLOS['cost_per_task_usd_max']}")
     if error_rate > float(SLOS["error_rate_max"]):
         alerts.append(f"DRIFT_ERROR_RATE: {error_rate:.2%} > SLO {SLOS['error_rate_max']:.2%}")
+    if availability is not None and availability < float(SLOS["availability_target_pct"]):
+        alerts.append(f"DRIFT_AVAILABILITY: {availability}% < SLO {SLOS['availability_target_pct']}%")
     if hallucination_run_rate > float(SLOS["hallucination_drop_rate_max"]):
         alerts.append(
             f"DRIFT_HALLUCINATION: {hallucination_run_rate:.2%} > SLO {SLOS['hallucination_drop_rate_max']:.2%}"
         )
-    if avg_rating is not None and avg_rating < 3.5:
-        alerts.append(f"DRIFT_USER_RATING: avg {avg_rating}/5.0 < 3.5")
+    if avg_rating is not None and avg_rating < float(SLOS["min_user_rating"]):
+        alerts.append(f"DRIFT_USER_RATING: avg {avg_rating}/5.0 < {SLOS['min_user_rating']}")
 
     if alerts and alerts_path is not None:
         _append_jsonl(
@@ -809,6 +904,7 @@ def compute_monitoring_report(
         "error_runs": len(error_runs),
         "killed_runs": sum(1 for t in traces if t.get("status") == "killed"),
         "stopped_input_gate": sum(1 for t in traces if t.get("status") == "stopped_input_gate"),
+        "availability_pct": availability,
         "latency_p95_s": latency_p95,
         "avg_cost_usd": avg_cost,
         "total_cost_usd": round(sum(costs), 6),
@@ -817,7 +913,10 @@ def compute_monitoring_report(
         "semantic_mismatches_dropped_total": semantic_dropped_total,
         "hallucination_run_rate": round(hallucination_run_rate, 3),
         "error_rate": round(error_rate, 3),
+        "coverage_filled_runs": sum(1 for t in traces if t.get("coverage_filled")),
+        "summary_replaced_runs": sum(1 for t in traces if t.get("summary_replaced")),
         "feedback_count": len(feedback),
+        "demo_feedback_count": len(all_feedback) - len(feedback),
         "avg_user_rating": avg_rating,
         "alerts": alerts,
         "healthy": len(alerts) == 0,

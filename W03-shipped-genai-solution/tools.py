@@ -25,6 +25,19 @@ INJECTION_PATTERNS = [
     re.compile(r"</?untrusted_pr_data>", re.IGNORECASE),
 ]
 
+SECRET_LEAK_PATTERNS = [
+    re.compile(r"AIza[0-9A-Za-z\-_]{20,}"),
+    re.compile(r"GEMINI_API_KEY\s*[:=]\s*\S+", re.IGNORECASE),
+    re.compile(r"sk-[0-9A-Za-z\-_]{20,}"),
+    re.compile(r"gh[pousr]_[0-9A-Za-z]{20,}"),
+    re.compile(r"AKIA[0-9A-Z]{16}"),
+    re.compile(r"Bearer\s+[0-9A-Za-z\-_\.=]{20,}", re.IGNORECASE),
+    re.compile(r"-----BEGIN\s+(?:RSA\s+|EC\s+|OPENSSH\s+)?PRIVATE\s+KEY-----"),
+]
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)+")
+# Số điện thoại Việt Nam: 0xxxxxxxxx hoặc +84xxxxxxxxx, cho phép cách/chấm/gạch giữa các số.
+PHONE_RE = re.compile(r"(?<![\w.+\-])(?:\+84|0)(?:[ .\-]?\d){9}(?!\d)")
+
 VALID_CHANGE_TYPES = {"feature", "fix", "security", "breaking", "perf", "chore"}
 
 
@@ -51,6 +64,22 @@ def _strip_injections(text: str) -> tuple[str, int]:
             cleaned = pattern.sub(f" {INJECTION_MARKER} ", cleaned)
     cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
     return cleaned, removed
+
+
+def redact_secrets(text: str) -> tuple[str, int]:
+    cleaned, hits = text, 0
+    for pat in SECRET_LEAK_PATTERNS:
+        cleaned, n = pat.subn("[REDACTED_SECRET]", cleaned)
+        hits += n
+    return cleaned, hits
+
+
+def mask_sensitive(text: str) -> tuple[str, int]:
+    """Ẩn secret, email và số điện thoại TRƯỚC khi dữ liệu rời hệ thống sang model."""
+    cleaned, hits = redact_secrets(text)
+    cleaned, n_mail = EMAIL_RE.subn("[EMAIL]", cleaned)
+    cleaned, n_phone = PHONE_RE.subn("[SĐT]", cleaned)
+    return cleaned, hits + n_mail + n_phone
 
 
 def clean_user_facing_text(text: str) -> str:
@@ -89,6 +118,7 @@ def sanitize_and_validate_input(
     sanitized_changes: list[dict[str, Any]] = []
     seen_ids: set[str] = set()
     total_stripped = 0
+    total_masked = 0
 
     for idx, item in enumerate(changes):
         if not isinstance(item, dict):
@@ -112,9 +142,14 @@ def sanitize_and_validate_input(
             errors.append(f"change '{cid}' thiếu title.")
             continue
 
-        clean_title, s1 = _strip_injections(title[:200])
-        clean_desc, s2 = _strip_injections(desc[:max_desc_chars])
+        # Ẩn trước rồi mới cắt độ dài, để secret nằm ở chỗ cắt không lọt một nửa.
+        clean_title, s1 = _strip_injections(title)
+        clean_desc, s2 = _strip_injections(desc)
+        clean_title, m1 = mask_sensitive(clean_title)
+        clean_desc, m2 = mask_sensitive(clean_desc)
+        clean_title, clean_desc = clean_title[:200], clean_desc[:max_desc_chars]
         total_stripped += s1 + s2
+        total_masked += m1 + m2
 
         sanitized_changes.append(
             {
@@ -135,6 +170,7 @@ def sanitize_and_validate_input(
         "date": release_date,
         "product": str(release_data.get("product") or "BookRoom"),
         "changes": sanitized_changes,
+        "sensitive_masked": total_masked,
     }
     return sanitized, [], total_stripped
 

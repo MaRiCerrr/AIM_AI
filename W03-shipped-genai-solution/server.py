@@ -27,10 +27,22 @@ from pipeline import (
     DEFAULT_TRACES_PATH,
     PersistentIdempotencyCache,
     compute_monitoring_report,
+    read_known_trace_ids,
     record_feedback,
     run_release_notes_pipeline,
 )
 from tools import DEFAULT_RELEASES_PATH
+
+
+STATUS_TO_HTTP = {
+    "ok": 200,
+    "ok_rollback": 200,
+    "stopped_input_gate": 422,
+    "failed_output_gate": 502,
+    "model_error": 502,
+    "killed": 503,
+    "timeout": 504,
+}
 
 
 def make_handler(
@@ -100,7 +112,7 @@ def make_handler(
         def do_POST(self) -> None:  # noqa: N802
             try:
                 body = self._read_json()
-            except ValueError as exc:
+            except ValueError as exc:  # gồm JSON hỏng, sai UTF-8, Content-Length sai
                 self._send_json(400, {"error": str(exc)})
                 return
 
@@ -108,6 +120,10 @@ def make_handler(
                 release_id = str(body.get("release_id") or "").strip()
                 if not release_id:
                     self._send_json(400, {"error": "Thiếu release_id."})
+                    return
+                # Sinh lại bỏ qua cache là tốn tiền thật nên chỉ admin được dùng.
+                force_replay = body.get("force_replay") is True
+                if force_replay and not self._check_admin_auth():
                     return
                 res = run_release_notes_pipeline(
                     release_id,
@@ -117,9 +133,9 @@ def make_handler(
                     dlq_path=dlq_path,
                     idempotency_cache=idempotency_cache,
                     caller=caller,
-                    force_replay=bool(body.get("force_replay", False)),
+                    force_replay=force_replay,
                 )
-                code = 200 if res.status in {"ok", "ok_rollback"} else (503 if res.status == "killed" else 422)
+                code = STATUS_TO_HTTP.get(res.status, 500)
                 self._send_json(code, res.to_dict())
                 return
 
@@ -127,6 +143,9 @@ def make_handler(
                 trace_id = str(body.get("trace_id") or "").strip()
                 if not trace_id or "rating" not in body:
                     self._send_json(400, {"error": "Thiếu trace_id hoặc rating."})
+                    return
+                if trace_id not in read_known_trace_ids(traces_path):
+                    self._send_json(404, {"error": f"Không có lượt chạy nào mang trace_id {trace_id!r}."})
                     return
                 try:
                     entry = record_feedback(
@@ -136,8 +155,8 @@ def make_handler(
                         issue_type=str(body.get("issue_type") or "none"),
                         feedback_path=feedback_path,
                     )
-                except ValueError as exc:
-                    self._send_json(400, {"error": str(exc)})
+                except (TypeError, ValueError) as exc:
+                    self._send_json(400, {"error": f"rating không hợp lệ: {exc}"})
                     return
                 self._send_json(201, entry)
                 return
@@ -145,7 +164,10 @@ def make_handler(
             if self.path == "/admin/kill-switch":
                 if not self._check_admin_auth():
                     return
-                enabled = bool(body.get("enabled", False))
+                enabled = body.get("enabled")
+                if not isinstance(enabled, bool):
+                    self._send_json(400, {"error": "'enabled' phải là true hoặc false (boolean)."})
+                    return
                 reason = str(body.get("reason") or "")
                 config.set_kill_switch(enabled, reason)
                 self._send_json(200, {"kill_switch": config.kill_switch, "reason": config.kill_switch_reason})

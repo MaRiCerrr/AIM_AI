@@ -121,12 +121,14 @@ def main() -> None:
         rating=5,
         comment="Ghi chú rõ ràng, nêu bật thay đổi breaking và có đầy đủ mã PR tham chiếu.",
         issue_type="none",
+        source="demo",  # do script tạo để thử kênh góp ý, không phải người dùng thật
     )
     fb2 = record_feedback(
         r_v241.trace_id,
         rating=4,
         comment="Đúng trọng tâm, bỏ qua thay đổi chore nội bộ hợp lý.",
         issue_type="none",
+        source="demo",  # do script tạo để thử kênh góp ý, không phải người dùng thật
     )
 
     monitoring = compute_monitoring_report(alerts_path=DEFAULT_ALERTS_PATH)
@@ -179,7 +181,9 @@ def main() -> None:
             f"- **Cost TB / task (không tính cache replay):** `${monitoring['avg_cost_usd']:.6f}` (SLO <= `${SLOS['cost_per_task_usd_max']}`)",
             f"- **Tổng tokens:** `{monitoring['total_tokens']}` | **Tổng chi phí:** `${monitoring['total_cost_usd']:.6f}`",
             f"- **Hallucination run rate:** `{monitoring['hallucination_run_rate']}` (SLO <= `{SLOS['hallucination_drop_rate_max']}`)",
-            f"- **User feedback:** {monitoring['feedback_count']} lượt, điểm TB **`{monitoring['avg_user_rating']}/5.0`**",
+            f"- **Availability:** `{monitoring['availability_pct']}%` (SLO >= `{SLOS['availability_target_pct']}%`, không tính input sai và lượt bị kill switch chặn)",
+            f"- **Change bị model bỏ sót, đã bù:** {monitoring['coverage_filled_runs']} lượt | **Tóm tắt không có căn cứ, đã thay:** {monitoring['summary_replaced_runs']} lượt",
+            f"- **User feedback thật:** {monitoring['feedback_count']} lượt (điểm TB: {monitoring['avg_user_rating'] or 'chưa có'}) | góp ý mẫu do script tạo: {monitoring['demo_feedback_count']} lượt",
             f"- **Mẫu hậu kiểm người thật (`seed=42`):** `{[t['trace_id'] for t in human_sample]}`",
             "",
             "## Output Markdown thực tế — `v2.4.0` (live LLM)",
