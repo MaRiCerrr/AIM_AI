@@ -108,6 +108,9 @@ def build_generator_system(route: str) -> str:
     )
 
 
+NO_USAGE = {"input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "total_tokens": 0}
+
+
 @dataclass
 class StageTrace:
     stage: str
@@ -176,11 +179,12 @@ def validate_classification(data: Any, ticket: dict[str, Any]) -> tuple[bool, li
         return False, ["output phân loại không phải JSON object"]
 
     category = data.get("category")
-    if category not in ALLOWED_CATEGORIES:
+    # Kiểm tra kiểu trước: list/dict không hash được sẽ làm phép `in` văng TypeError.
+    if not isinstance(category, str) or category not in ALLOWED_CATEGORIES:
         errors.append(f"category không hợp lệ: {category!r} (cho phép: {sorted(ALLOWED_CATEGORIES)})")
 
     priority = data.get("priority")
-    if priority not in ALLOWED_PRIORITIES:
+    if not isinstance(priority, str) or priority not in ALLOWED_PRIORITIES:
         errors.append(f"priority không hợp lệ: {priority!r} (cho phép: {sorted(ALLOWED_PRIORITIES)})")
 
     confidence = data.get("confidence")
@@ -288,7 +292,7 @@ def validate_test_suite(data: Any, route: str, ticket: dict[str, Any]) -> tuple[
                 errors.append(f"tests[{idx}] thiếu '{field_name}'")
 
         tc_type = tc.get("type")
-        if tc_type not in ALLOWED_TEST_TYPES:
+        if not isinstance(tc_type, str) or tc_type not in ALLOWED_TEST_TYPES:
             errors.append(f"tests[{idx}] type không hợp lệ: {tc_type!r}")
         elif tc_type in {"security", "negative"}:
             has_security_or_negative = True
@@ -318,9 +322,8 @@ def _default_llm_call(
     *,
     timeout_s: float | None = None,
 ) -> dict[str, Any]:
-    from gemini import CALL_SECONDS
-
-    effective_timeout = CALL_SECONDS if timeout_s is None else max(0.1, min(CALL_SECONDS, timeout_s))
+    # Tổng ngân sách của lượt gọi (gồm cả retry + backoff) = thời gian còn lại của toàn workflow.
+    effective_timeout = RUN_TIMEOUT_S if timeout_s is None else max(0.1, timeout_s)
     return call_model(
         system=system,
         prompt=prompt,
@@ -458,6 +461,7 @@ def run_workflow(
         return _finish("stopped_timeout", dlq_entry=dlq, errors=["vượt RUN_TIMEOUT_S"])
 
     t0 = time.monotonic()
+    usage = dict(NO_USAGE)
     stage_calls.append("classify")
     try:
         raw_cls_resp = _invoke(CLASSIFY_SYSTEM, ticket_prompt, 500)
@@ -488,7 +492,7 @@ def run_workflow(
     except (ValueError, json.JSONDecodeError) as e:
         err = [f"JSON phân loại không hợp lệ: {e}"]
         traces.append(
-            StageTrace(stage="classify", status="fail", duration_s=time.monotonic() - t0, reason=err[0])
+            StageTrace(stage="classify", status="fail", duration_s=time.monotonic() - t0, reason=err[0], **usage)
         )
         dlq = _build_dlq_entry(trace_id, ticket, "gate_1_classification", "stopped_gate_1", err)
         return _finish("stopped_gate_1", dlq_entry=dlq, errors=err)
@@ -539,6 +543,7 @@ def run_workflow(
         )
 
     t0 = time.monotonic()
+    usage = dict(NO_USAGE)
     stage_calls.append("generate_tests")
     gen_system = build_generator_system(routing["route"])
     gen_prompt = (
@@ -551,13 +556,14 @@ def run_workflow(
         usage = extract_usage(raw_gen_resp)
         raw_gen_text = extract_text(raw_gen_resp)
         test_suite = parse_json_object(raw_gen_text)
+        raw_tests = test_suite.get("tests")
         traces.append(
             StageTrace(
                 stage="generate_tests",
                 status="ok",
                 duration_s=time.monotonic() - t0,
                 attempts=int(raw_gen_resp.get("_attempts", 1)),
-                reason=f"Đã sinh {len(test_suite.get('tests') or [])} ca test",
+                reason=f"Đã sinh {len(raw_tests) if isinstance(raw_tests, list) else 0} ca test",
                 input_tokens=usage["input_tokens"],
                 output_tokens=usage["output_tokens"],
                 cached_tokens=usage["cached_tokens"],
@@ -574,7 +580,7 @@ def run_workflow(
     except (ValueError, json.JSONDecodeError) as e:
         err = [f"JSON test suite không hợp lệ: {e}"]
         traces.append(
-            StageTrace(stage="generate_tests", status="fail", duration_s=time.monotonic() - t0, reason=err[0])
+            StageTrace(stage="generate_tests", status="fail", duration_s=time.monotonic() - t0, reason=err[0], **usage)
         )
         dlq = _build_dlq_entry(trace_id, ticket, "gate_2_tests", "stopped_gate_2", err)
         return _finish(

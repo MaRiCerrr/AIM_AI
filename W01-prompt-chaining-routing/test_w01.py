@@ -261,6 +261,64 @@ class TestW01Workflow(unittest.TestCase):
     def test_workflow_stages_are_unique_acyclic(self) -> None:
         self.assertEqual(len(WORKFLOW_STAGES), len(set(WORKFLOW_STAGES)))
 
+    def _run_with(self, cls: Any, suite: Any = None) -> dict[str, Any]:
+        def fake_llm(system: str, prompt: str, max_tokens: int) -> dict[str, Any]:
+            return _fake_resp(cls if "Phân loại ticket" in system else suite)
+
+        return run_workflow(BUG_TICKET, llm_call=fake_llm)
+
+    def test_wrong_types_stop_at_gate_instead_of_crashing(self) -> None:
+        good = {
+            "category": "bug",
+            "priority": "P1",
+            "confidence": 0.9,
+            "rationale": "ok",
+            "citations": ["cả hai đều nhận HTTP 200"],
+        }
+        for bad in ({"category": ["bug"]}, {"priority": {"p": 1}}, {"confidence": "0.9"}, {"citations": "HTTP 200"}):
+            r = self._run_with({**good, **bad})
+            self.assertEqual((r["status"], r["stage_calls"]), ("stopped_gate_1", ["classify"]), bad)
+            self.assertIsNotNone(r["dlq_entry"])
+        case = {
+            "id": "TC-01",
+            "title": "t",
+            "type": "regression",
+            "steps": ["a"],
+            "expected": "e",
+            "citations": ["cả hai đều nhận HTTP 200"],
+        }
+        for tests in (5, None, ["x", "y"], [{**case, "type": ["edge"]}, {**case, "id": "TC-02"}], [case, case]):
+            r = self._run_with(good, {"test_suite_name": "n", "route": "generate_bug_regression_tests", "tests": tests})
+            self.assertEqual((r["status"], r["test_suite"]["tests"]), ("stopped_gate_2", tests))
+            self.assertEqual(r["dlq_entry"]["failed_stage"], "gate_2_tests")
+
+    def test_tokens_are_counted_when_json_is_broken(self) -> None:
+        r = run_workflow(
+            BUG_TICKET,
+            llm_call=lambda s, p, n: {"text": "hỏng", "usage": {"input_tokens": 100, "output_tokens": 50}},
+        )
+        self.assertEqual(r["status"], "stopped_gate_1")
+        self.assertEqual(r["tokens"]["total_tokens"], 150)
+
+    def test_hanging_provider_stops_within_run_timeout(self) -> None:
+        import gemini
+        from unittest import mock
+
+        clock = {"t": 0.0}
+
+        def hang(_req: Any, timeout: float) -> None:
+            clock["t"] += timeout
+            raise TimeoutError("treo")
+
+        with mock.patch.object(gemini.time, "monotonic", lambda: clock["t"]), mock.patch.object(
+            gemini.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + s)
+        ), mock.patch.object(gemini, "_last_call", -100.0), mock.patch.object(
+            gemini, "api_key", lambda: "dummy"
+        ), mock.patch.object(gemini.urllib.request, "urlopen", hang):
+            r = run_workflow(BUG_TICKET, run_timeout_s=120.0)
+        self.assertEqual(r["status"], "dlq_retry_exhausted")
+        self.assertLessEqual(clock["t"], 120.0)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -106,7 +106,10 @@ def call_model(
     timeout: float = CALL_SECONDS,
     max_retries: int = MAX_RETRIES,
 ) -> dict:
+    """Gọi model. `timeout` là TỔNG ngân sách thời gian (chờ nhịp gọi + mọi lần thử + backoff),
+    mỗi lần thử không quá CALL_SECONDS. Hết ngân sách thì dừng, không retry thêm."""
     global _last_call
+    deadline = time.monotonic() + timeout
     payload = {
         "model": model or MODEL,
         "store": False,
@@ -122,6 +125,9 @@ def call_model(
         wait = 4 * (2**attempt) + random.uniform(0, 2)
         with _rate_lock:
             sleep_for = max(0.0, _last_call + GAP_SECONDS - time.monotonic())
+            if time.monotonic() + sleep_for >= deadline:
+                problems.append(f"Hết ngân sách thời gian {timeout:.1f}s")
+                raise ModelError(" | ".join(problems), transient=True)
             if sleep_for > 0:
                 time.sleep(sleep_for)
             _last_call = time.monotonic()
@@ -132,7 +138,7 @@ def call_model(
         )
         t0 = time.monotonic()
         try:
-            with urllib.request.urlopen(request, timeout=timeout) as r:
+            with urllib.request.urlopen(request, timeout=max(0.1, min(CALL_SECONDS, deadline - time.monotonic()))) as r:
                 data = json.load(r)
                 data["_latency_s"] = round(time.monotonic() - t0, 2)
                 data["_attempts"] = attempts
@@ -149,6 +155,9 @@ def call_model(
             problem = f"Lỗi kết nối/đọc JSON: {e}"
         problems.append(problem)
         if attempt == max_retries:
+            break
+        if time.monotonic() + wait >= deadline:
+            problems.append(f"Hết ngân sách thời gian {timeout:.1f}s, không thử lại")
             break
         time.sleep(wait)
     raise ModelError(" | ".join(problems), transient=True)

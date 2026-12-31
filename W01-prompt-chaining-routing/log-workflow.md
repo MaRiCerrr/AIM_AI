@@ -9,17 +9,17 @@
 
 | Ticket | Kịch bản | Trạng thái | Phân loại (conf) | Tuyến (route) | Stage LLM đã gọi | Tokens (cached) | Thời gian (s) | DLQ |
 |---|---|---|---|---|---|---:|---:|---|
-| `TKT-01` | `live` | `completed` | `bug` (0.95) | `generate_bug_regression_tests` | `classify, generate_tests` | 1699 (0) | 6.00 | Không |
-| `TKT-02` | `live` | `completed` | `feature` (1.0) | `generate_feature_acceptance_tests` | `classify, generate_tests` | 1572 (0) | 9.03 | Không |
-| `TKT-03` | `live` | `completed` | `security` (1.0) | `generate_security_tests` | `classify, generate_tests` | 1618 (0) | 9.09 | Không |
-| `TKT-04` | `live` | `escalated_low_confidence` | `ambiguous` (0.9) | `escalate_human` | `classify` | 499 (0) | 4.12 | Không |
-| `TKT-05` | `live` | `escalated_docs_queue` | `docs` (1.0) | `escalate_docs_queue` | `classify` | 527 (0) | 4.42 | Không |
+| `TKT-01` | `live` | `completed` | `bug` (0.95) | `generate_bug_regression_tests` | `classify, generate_tests` | 1737 (0) | 9.48 | Không |
+| `TKT-02` | `live` | `completed` | `feature` (1.0) | `generate_feature_acceptance_tests` | `classify, generate_tests` | 1641 (0) | 6.64 | Không |
+| `TKT-03` | `live` | `completed` | `security` (1.0) | `generate_security_tests` | `classify, generate_tests` | 1658 (0) | 8.95 | Không |
+| `TKT-04` | `live` | `escalated_low_confidence` | `ambiguous` (0.95) | `escalate_human` | `classify` | 482 (0) | 3.62 | Không |
+| `TKT-05` | `live` | `escalated_docs_queue` | `docs` (1.0) | `escalate_docs_queue` | `classify` | 524 (0) | 7.45 | Không |
 | `TKT-01` | `gate1-fail-fast` | `stopped_gate_1` | `database_magic` (1.35) | — | `classify` | 247 (0) | 0.00 | Có (`gate_1_classification`) |
 | `TKT-BAD-INPUT` | `input-gate-fail` | `stopped_input_gate` | — | — | `[]` | 0 (0) | 0.00 | Có (`input_gate`) |
 
 ## 2. Log chi tiết một lần dừng đúng ở bước giữa (`Gate 1` fail-fast)
 
-- **Trace ID:** `wf-90d3298dda`
+- **Trace ID:** `wf-4d864c7ef1`
 - **Ticket:** `TKT-01` — Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc
 - **Trạng thái cuối:** `stopped_gate_1`
 - **Stage LLM đã gọi:** `['classify']` *(xác nhận `generate_tests` KHÔNG được gọi)*
@@ -97,7 +97,7 @@
 - **Bản ghi Dead-Letter Queue (`dlq.jsonl`):**
 ```json
 {
-  "trace_id": "wf-90d3298dda",
+  "trace_id": "wf-4d864c7ef1",
   "ticket_id": "TKT-01",
   "failed_stage": "gate_1_classification",
   "stop_reason": "stopped_gate_1",
@@ -107,24 +107,24 @@
     "confidence ngoài phạm vi [0, 1]: 1.35",
     "citations[0] không khớp nguyên văn với ticket: 'đoạn trích không hề tồn tại trong ticket'"
   ],
-  "timestamp_utc": "2026-12-31T04:39:49Z"
+  "timestamp_utc": "2026-12-31T07:44:43Z"
 }
 ```
 
 ## 3. Log nhánh dự phòng (`escalate_human`) khi router không chắc
 
-- **Trace ID:** `wf-af4a409538` | **Ticket:** `TKT-04` — Màn hình lịch hơi lạ lúc chiều
-- **Phân loại Stage 1:** `ambiguous` (confidence=`0.9`, rationale: *Ticket không cung cấp thông tin cụ thể về lỗi, không rõ tính năng nào bị ảnh hưởng, không có bước tái hiện rõ ràng và người báo cáo cũng không chắc chắn liệu có lỗi xảy ra hay không.*)
+- **Trace ID:** `wf-a8eb6fd60a` | **Ticket:** `TKT-04` — Màn hình lịch hơi lạ lúc chiều
+- **Phân loại Stage 1:** `ambiguous` (confidence=`0.95`, rationale: *Ticket không cung cấp thông tin cụ thể về lỗi, không có bước tái hiện, không rõ tính năng nào bị ảnh hưởng và người dùng đang nghi ngờ do mạng hoặc cache nên cần làm rõ thêm.*)
 - **Quyết định Router:** `escalate_human` — Phân loại 'ambiguous' cần người triage xác nhận trước khi sinh test.
 - **Stage LLM đã gọi:** `['classify']` *(không sinh test đoán mò)*
 
 ## 4. Mẫu kết quả hoàn chỉnh (`TKT-01` — `BookRoom Regression Test Suite - Race Condition Duplicate Booking`)
 
-- **Trace ID:** `wf-1da39f9abb` | **Tuyến:** `generate_bug_regression_tests` | **Tokens:** `1699`
+- **Trace ID:** `wf-3dea6e87fb` | **Tuyến:** `generate_bug_regression_tests` | **Tokens:** `1737`
 
-- **`TC-01` (`regression`)** — Tái hiện lỗi đặt trùng phòng họp khi xác nhận đồng thời
-  - *Kỳ vọng:* Một yêu cầu nhận HTTP 201 thành công, yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt, không tạo 2 bản ghi trùng lịch.
-  - *Trích dẫn gốc:* "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
-- **`TC-02` (`positive`)** — Kiểm chứng trạng thái mong đợi khi có tranh chấp đặt phòng
-  - *Kỳ vọng:* chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt.
-  - *Trích dẫn gốc:* "chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt"
+- **`TC-01` (`concurrency`)** — Tái hiện lỗi đặt trùng phòng họp đồng thời
+  - *Kỳ vọng:* Hệ thống chặn request xung đột, một request nhận HTTP 201 thành công và request còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt, không tạo 2 bản ghi trùng lịch
+  - *Trích dẫn gốc:* "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc"
+- **`TC-02` (`regression`)** — Kiểm chứng trạng thái mong đợi khi có yêu cầu xung đột
+  - *Kỳ vọng:* Chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt
+  - *Trích dẫn gốc:* "Kỳ vọng: chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt."

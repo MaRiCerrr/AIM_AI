@@ -1,6 +1,6 @@
 [
   {
-    "trace_id": "wf-1da39f9abb",
+    "trace_id": "wf-3dea6e87fb",
     "scenario": "live",
     "ticket_id": "TKT-01",
     "ticket_title": "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
@@ -12,18 +12,18 @@
       "classify",
       "generate_tests"
     ],
-    "total_duration_s": 6.0,
+    "total_duration_s": 9.484,
     "tokens": {
-      "input_tokens": 1068,
-      "output_tokens": 631,
+      "input_tokens": 1079,
+      "output_tokens": 658,
       "cached_tokens": 0,
-      "total_tokens": 1699
+      "total_tokens": 1737
     },
     "classification": {
       "category": "bug",
       "priority": "P1",
       "confidence": 0.95,
-      "rationale": "Ticket mô tả lỗi hệ thống cho phép đặt trùng phòng họp khi xảy ra điều kiện tranh chấp thời gian (race condition), vi phạm kỳ vọng nghiệp vụ.",
+      "rationale": "Ticket mô tả rõ lỗi hệ thống cho phép đặt trùng phòng khi có xung đột thời gian (race condition), trả về HTTP 200 cho cả hai thay vì HTTP 409 như kỳ vọng.",
       "citations": [
         "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
         "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
@@ -42,31 +42,30 @@
       "tests": [
         {
           "id": "TC-01",
-          "title": "Tái hiện lỗi đặt trùng phòng họp khi xác nhận đồng thời",
-          "type": "regression",
-          "preconditions": "User A và user B cùng mở phòng P302 khung 14:00-15:00 ngày 2026-12-20",
+          "title": "Tái hiện lỗi đặt trùng phòng họp đồng thời",
+          "type": "concurrency",
+          "preconditions": "User A và User B cùng truy cập phòng P302 khung 14:00-15:00 ngày 2026-12-20",
           "steps": [
-            "User A và user B bấm 'Xác nhận đặt phòng' đồng thời trong vòng 200ms",
-            "Kiểm tra mã phản hồi HTTP trả về cho cả hai yêu cầu",
-            "Kiểm tra số lượng bản ghi được tạo trong bảng bookings"
+            "User A gửi request đặt phòng P302 trong khung giờ 14:00-15:00 ngày 2026-12-20",
+            "User B gửi request đặt chính phòng đó trong cùng khung giờ đồng thời trong vòng 200ms"
           ],
-          "expected": "Một yêu cầu nhận HTTP 201 thành công, yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt, không tạo 2 bản ghi trùng lịch.",
+          "expected": "Hệ thống chặn request xung đột, một request nhận HTTP 201 thành công và request còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt, không tạo 2 bản ghi trùng lịch",
           "citations": [
-            "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
+            "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc"
           ]
         },
         {
           "id": "TC-02",
-          "title": "Kiểm chứng trạng thái mong đợi khi có tranh chấp đặt phòng",
-          "type": "positive",
-          "preconditions": "Phòng P302 chưa được đặt trong khung 14:00-15:00 ngày 2026-12-20",
+          "title": "Kiểm chứng trạng thái mong đợi khi có yêu cầu xung đột",
+          "type": "regression",
+          "preconditions": "Phòng P302 khung 14:00-15:00 ngày 2026-12-20 chưa được đặt",
           "steps": [
-            "Gửi đồng thời các yêu cầu đặt phòng từ nhiều user cho cùng phòng và khung giờ",
-            "Xác nhận kết quả xử lý từ hệ thống"
+            "Thực hiện gửi đồng thời các yêu cầu xác nhận đặt phòng từ nhiều người dùng vào cùng khung giờ",
+            "Kiểm tra mã trạng thái HTTP trả về và số lượng bản ghi được tạo trong bảng bookings"
           ],
-          "expected": "chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt.",
+          "expected": "Chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt",
           "citations": [
-            "chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt"
+            "Kỳ vọng: chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt."
           ]
         }
       ]
@@ -93,21 +92,21 @@
       {
         "stage": "classify",
         "status": "ok",
-        "duration_s": 1.171,
+        "duration_s": 3.703,
         "reason": "Đã phân loại ticket",
         "attempts": 1,
         "tokens": {
           "input_tokens": 419,
-          "output_tokens": 124,
+          "output_tokens": 135,
           "cached_tokens": 0,
-          "total_tokens": 543
+          "total_tokens": 554
         },
         "detail": {
           "raw_output": {
             "category": "bug",
             "priority": "P1",
             "confidence": 0.95,
-            "rationale": "Ticket mô tả lỗi hệ thống cho phép đặt trùng phòng họp khi xảy ra điều kiện tranh chấp thời gian (race condition), vi phạm kỳ vọng nghiệp vụ.",
+            "rationale": "Ticket mô tả rõ lỗi hệ thống cho phép đặt trùng phòng khi có xung đột thời gian (race condition), trả về HTTP 200 cho cả hai thay vì HTTP 409 như kỳ vọng.",
             "citations": [
               "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
               "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
@@ -154,14 +153,14 @@
       {
         "stage": "generate_tests",
         "status": "ok",
-        "duration_s": 4.829,
+        "duration_s": 5.781,
         "reason": "Đã sinh 2 ca test",
         "attempts": 1,
         "tokens": {
-          "input_tokens": 649,
-          "output_tokens": 507,
+          "input_tokens": 660,
+          "output_tokens": 523,
           "cached_tokens": 0,
-          "total_tokens": 1156
+          "total_tokens": 1183
         },
         "detail": {}
       },
@@ -184,7 +183,7 @@
     ]
   },
   {
-    "trace_id": "wf-b4ceb80ed7",
+    "trace_id": "wf-e1036406a0",
     "scenario": "live",
     "ticket_id": "TKT-02",
     "ticket_title": "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
@@ -196,18 +195,18 @@
       "classify",
       "generate_tests"
     ],
-    "total_duration_s": 9.031,
+    "total_duration_s": 6.641,
     "tokens": {
-      "input_tokens": 958,
-      "output_tokens": 614,
+      "input_tokens": 964,
+      "output_tokens": 677,
       "cached_tokens": 0,
-      "total_tokens": 1572
+      "total_tokens": 1641
     },
     "classification": {
       "category": "feature",
       "priority": "P2",
       "confidence": 1.0,
-      "rationale": "Ticket yêu cầu bổ sung một tính năng mới là gửi email nhắc lịch tự động và thêm tùy chọn trong cài đặt cá nhân, không phải là báo lỗi hay vấn đề bảo mật.",
+      "rationale": "Ticket yêu cầu bổ sung tính năng mới là gửi email nhắc lịch tự động trước 24 giờ và thêm tùy chọn trong cài đặt cá nhân, hoàn toàn không phải là báo lỗi hay vấn đề bảo mật.",
       "citations": [
         "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
         "Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân"
@@ -221,36 +220,36 @@
       "threshold": 0.75
     },
     "test_suite": {
-      "test_suite_name": "Acceptance Tests for Automated 24h Reminder Email",
+      "test_suite_name": "Acceptance Tests cho TKT-02: Thêm email nhắc lịch tự động trước 24 giờ",
       "route": "generate_feature_acceptance_tests",
       "tests": [
         {
           "id": "TC-01",
-          "title": "Gửi email nhắc lịch và hiển thị tùy chọn trong cài đặt cá nhân",
+          "title": "Gửi email nhắc lịch tự động trước 24 giờ kèm nút hủy nhanh khi bật tùy chọn mặc định",
           "type": "positive",
-          "preconditions": "Người dùng đã đặt phòng thành công và tùy chọn trong cài đặt cá nhân đang ở trạng thái mặc định.",
+          "preconditions": "Người dùng đã đặt phòng, cài đặt cá nhân có tùy chọn 'Nhận email nhắc trước 24h' đang ở trạng thái mặc định bật, và thời điểm hiện tại cách giờ bắt đầu cuộc họp đúng 24 giờ.",
           "steps": [
-            "Truy cập vào phần cài đặt cá nhân của người dùng",
-            "Kiểm tra trạng thái của tùy chọn 'Nhận email nhắc trước 24h'",
-            "Chờ đến thời điểm trước 24 giờ so với giờ bắt đầu cuộc họp",
-            "Kiểm tra hộp thư đến của người đặt phòng"
+            "Kiểm tra phần cài đặt cá nhân của người dùng để xác nhận tùy chọn 'Nhận email nhắc trước 24h' đang bật.",
+            "Đợi đến mốc thời gian trước 24 giờ so với giờ bắt đầu cuộc họp.",
+            "Hệ thống thực thi tiến trình gửi email nhắc lịch.",
+            "Kiểm tra hộp thư đến của người đặt phòng."
           ],
-          "expected": "Tùy chọn 'Nhận email nhắc trước 24h' được mặc định bật và người dùng nhận được email nhắc lịch kèm nút hủy nhanh trước giờ bắt đầu cuộc họp 24 giờ.",
+          "expected": "Người dùng nhận được email nhắc lịch cuộc họp kèm theo nút hủy nhanh trong nội dung email.",
           "citations": [
-            "Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân"
+            "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng"
           ]
         },
         {
           "id": "TC-02",
-          "title": "Không gửi email nhắc lịch khi cuộc họp đã bị hủy",
+          "title": "Không gửi email nhắc lịch nếu cuộc họp đã bị hủy trước thời điểm gửi",
           "type": "edge",
-          "preconditions": "Người dùng đã đặt phòng và cuộc họp nằm trong khung thời gian sắp đến hạn gửi email nhắc lịch.",
+          "preconditions": "Cuộc họp đã được đặt lịch và tùy chọn 'Nhận email nhắc trước 24h' đang bật, nhưng cuộc họp đã bị hủy trước khi đến thời điểm 24 giờ trước giờ bắt đầu.",
           "steps": [
-            "Thực hiện hủy cuộc họp trước thời điểm hệ thống tiến hành gửi email nhắc lịch 24 giờ",
-            "Chờ qua mốc thời điểm gửi email nhắc lịch",
-            "Kiểm tra hệ thống gửi email hoặc hộp thư của người dùng"
+            "Thực hiện hủy cuộc họp trước thời điểm 24 giờ so với giờ bắt đầu.",
+            "Đến mốc thời gian 24 giờ trước giờ bắt đầu ban đầu của cuộc họp.",
+            "Kiểm tra hệ thống gửi email và hộp thư của người đặt phòng."
           ],
-          "expected": "Hệ thống không gửi email nhắc lịch nếu cuộc họp đã bị hủy trước thời điểm gửi.",
+          "expected": "Hệ thống không gửi email nhắc lịch cho người đặt phòng vì cuộc họp đã bị hủy.",
           "citations": [
             "không gửi email nếu cuộc họp đã bị hủy trước thời điểm gửi"
           ]
@@ -279,21 +278,21 @@
       {
         "stage": "classify",
         "status": "ok",
-        "duration_s": 4.031,
+        "duration_s": 3.86,
         "reason": "Đã phân loại ticket",
         "attempts": 1,
         "tokens": {
           "input_tokens": 362,
-          "output_tokens": 133,
+          "output_tokens": 139,
           "cached_tokens": 0,
-          "total_tokens": 495
+          "total_tokens": 501
         },
         "detail": {
           "raw_output": {
             "category": "feature",
             "priority": "P2",
             "confidence": 1.0,
-            "rationale": "Ticket yêu cầu bổ sung một tính năng mới là gửi email nhắc lịch tự động và thêm tùy chọn trong cài đặt cá nhân, không phải là báo lỗi hay vấn đề bảo mật.",
+            "rationale": "Ticket yêu cầu bổ sung tính năng mới là gửi email nhắc lịch tự động trước 24 giờ và thêm tùy chọn trong cài đặt cá nhân, hoàn toàn không phải là báo lỗi hay vấn đề bảo mật.",
             "citations": [
               "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
               "Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân"
@@ -304,7 +303,7 @@
       {
         "stage": "gate_1_classification",
         "status": "pass",
-        "duration_s": 0.015,
+        "duration_s": 0.0,
         "reason": "Output phân loại hợp lệ và có trích dẫn gốc",
         "attempts": 1,
         "tokens": {
@@ -340,14 +339,14 @@
       {
         "stage": "generate_tests",
         "status": "ok",
-        "duration_s": 4.985,
+        "duration_s": 2.781,
         "reason": "Đã sinh 2 ca test",
         "attempts": 1,
         "tokens": {
-          "input_tokens": 596,
-          "output_tokens": 481,
+          "input_tokens": 602,
+          "output_tokens": 538,
           "cached_tokens": 0,
-          "total_tokens": 1077
+          "total_tokens": 1140
         },
         "detail": {}
       },
@@ -370,7 +369,7 @@
     ]
   },
   {
-    "trace_id": "wf-ab36abd609",
+    "trace_id": "wf-04528eabcf",
     "scenario": "live",
     "ticket_id": "TKT-03",
     "ticket_title": "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
@@ -382,22 +381,22 @@
       "classify",
       "generate_tests"
     ],
-    "total_duration_s": 9.094,
+    "total_duration_s": 8.953,
     "tokens": {
-      "input_tokens": 1061,
-      "output_tokens": 557,
+      "input_tokens": 1059,
+      "output_tokens": 599,
       "cached_tokens": 0,
-      "total_tokens": 1618
+      "total_tokens": 1658
     },
     "classification": {
       "category": "security",
       "priority": "P0",
       "confidence": 1.0,
-      "rationale": "Ticket mô tả rõ ràng một lỗ hổng bảo mật liên quan đến phân quyền (Broken Object Level Authorization), cho phép user thường hủy đặt phòng của phòng ban khác thông qua endpoint DELETE và đưa ra kỳ vọng HTTP 403 cụ thể.",
+      "rationale": "Ticket mô tả rõ ràng lỗ hổng bảo mật liên quan đến phân quyền (IDOR) tại endpoint xóa đặt phòng, cho phép người dùng thường hủy đặt phòng của người khác. Có đầy đủ thông tin về hành vi hiện tại, kỳ vọng và mức độ nghiêm trọng.",
       "citations": [
         "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
-        "Kiểm thử bảo mật phát hiện endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu",
-        "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log."
+        "endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu",
+        "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log"
       ]
     },
     "routing": {
@@ -408,34 +407,35 @@
       "threshold": 0.75
     },
     "test_suite": {
-      "test_suite_name": "Security Tests for Booking Deletion Authorization",
+      "test_suite_name": "Security Test Suite for DELETE Bookings IDOR",
       "route": "generate_security_tests",
       "tests": [
         {
           "id": "TC-SEC-01",
-          "title": "User thường không thể hủy đặt phòng của phòng ban khác",
+          "title": "Kiểm tra user thường không thể hủy đặt phòng của phòng ban khác",
           "type": "security",
-          "preconditions": "User thường A có JWT hợp lệ, và có một booking_id của phòng ban khác do User B tạo.",
+          "preconditions": "User thường A có JWT hợp lệ, tồn tại booking_id của phòng ban khác thuộc sở hữu của user B.",
           "steps": [
-            "Đăng nhập bằng tài khoản của User A để lấy JWT.",
-            "Gửi request DELETE /api/bookings/{id} với id của booking thuộc về User B kèm JWT của User A."
+            "Đăng nhập bằng tài khoản user thường A để lấy JWT.",
+            "Gửi request DELETE /api/bookings/{id} với id của booking thuộc về user B và kèm JWT của user A."
           ],
-          "expected": "Hệ thống từ chối truy cập, trả về HTTP 403 Forbidden và ghi audit log.",
+          "expected": "Hệ thống từ chối truy cập, trả HTTP 403 Forbidden và ghi audit log.",
           "citations": [
-            "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log."
+            "endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu"
           ]
         },
         {
           "id": "TC-SEC-02",
-          "title": "Yêu cầu cung cấp JWT hợp lệ khi gọi API hủy đặt phòng",
+          "title": "Kiểm tra chặn hành vi đoán booking_id tuần tự từ unauthorized user",
           "type": "negative",
-          "preconditions": "Có một booking_id tồn tại trong hệ thống.",
+          "preconditions": "User thường có JWT hợp lệ, thử nghiệm với các chuỗi booking_id dạng số nguyên tuần tự.",
           "steps": [
-            "Gửi request DELETE /api/bookings/{id} mà không cung cấp header Authorization chứa JWT."
+            "Sử dụng token của nhân viên bình thường.",
+            "Gửi request DELETE /api/bookings/{id} với các ID tăng dần liên tiếp."
           ],
-          "expected": "Hệ thống từ chối truy cập do chưa xác thực, trả về HTTP 401 Unauthorized.",
+          "expected": "Các request không có quyền sở hữu đều trả về HTTP 403 Forbidden.",
           "citations": [
-            "endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ"
+            "Bất kỳ nhân viên nào đoán được booking_id dạng số nguyên tuần tự đều có thể hủy phòng họp của team khác."
           ]
         }
       ]
@@ -462,25 +462,25 @@
       {
         "stage": "classify",
         "status": "ok",
-        "duration_s": 4.531,
+        "duration_s": 6.172,
         "reason": "Đã phân loại ticket",
         "attempts": 1,
         "tokens": {
           "input_tokens": 388,
-          "output_tokens": 173,
+          "output_tokens": 172,
           "cached_tokens": 0,
-          "total_tokens": 561
+          "total_tokens": 560
         },
         "detail": {
           "raw_output": {
             "category": "security",
             "priority": "P0",
             "confidence": 1.0,
-            "rationale": "Ticket mô tả rõ ràng một lỗ hổng bảo mật liên quan đến phân quyền (Broken Object Level Authorization), cho phép user thường hủy đặt phòng của phòng ban khác thông qua endpoint DELETE và đưa ra kỳ vọng HTTP 403 cụ thể.",
+            "rationale": "Ticket mô tả rõ ràng lỗ hổng bảo mật liên quan đến phân quyền (IDOR) tại endpoint xóa đặt phòng, cho phép người dùng thường hủy đặt phòng của người khác. Có đầy đủ thông tin về hành vi hiện tại, kỳ vọng và mức độ nghiêm trọng.",
             "citations": [
               "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
-              "Kiểm thử bảo mật phát hiện endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu",
-              "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log."
+              "endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu",
+              "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log"
             ]
           }
         }
@@ -524,14 +524,14 @@
       {
         "stage": "generate_tests",
         "status": "ok",
-        "duration_s": 4.563,
+        "duration_s": 2.781,
         "reason": "Đã sinh 2 ca test",
         "attempts": 1,
         "tokens": {
-          "input_tokens": 673,
-          "output_tokens": 384,
+          "input_tokens": 671,
+          "output_tokens": 427,
           "cached_tokens": 0,
-          "total_tokens": 1057
+          "total_tokens": 1098
         },
         "detail": {}
       },
@@ -554,7 +554,7 @@
     ]
   },
   {
-    "trace_id": "wf-af4a409538",
+    "trace_id": "wf-a8eb6fd60a",
     "scenario": "live",
     "ticket_id": "TKT-04",
     "ticket_title": "Màn hình lịch hơi lạ lúc chiều",
@@ -565,28 +565,29 @@
     "stage_calls": [
       "classify"
     ],
-    "total_duration_s": 4.125,
+    "total_duration_s": 3.625,
     "tokens": {
       "input_tokens": 342,
-      "output_tokens": 157,
+      "output_tokens": 140,
       "cached_tokens": 0,
-      "total_tokens": 499
+      "total_tokens": 482
     },
     "classification": {
       "category": "ambiguous",
       "priority": "P3",
-      "confidence": 0.9,
-      "rationale": "Ticket không cung cấp thông tin cụ thể về lỗi, không rõ tính năng nào bị ảnh hưởng, không có bước tái hiện rõ ràng và người báo cáo cũng không chắc chắn liệu có lỗi xảy ra hay không.",
+      "confidence": 0.95,
+      "rationale": "Ticket không cung cấp thông tin cụ thể về lỗi, không có bước tái hiện, không rõ tính năng nào bị ảnh hưởng và người dùng đang nghi ngờ do mạng hoặc cache nên cần làm rõ thêm.",
       "citations": [
         "Màn hình lịch hơi lạ lúc chiều",
-        "Mình mở web thấy cái gì đó không giống hôm qua lắm, bấm qua lại vài tab rồi quay về thì thấy khác. Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện. Nhờ mọi người xem giúp nhé."
+        "Mình mở web thấy cái gì đó không giống hôm qua lắm",
+        "Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện"
       ]
     },
     "routing": {
       "route": "escalate_human",
       "needs_generator": false,
       "reason": "Phân loại 'ambiguous' cần người triage xác nhận trước khi sinh test.",
-      "confidence": 0.9,
+      "confidence": 0.95,
       "threshold": 0.75
     },
     "test_suite": null,
@@ -612,24 +613,25 @@
       {
         "stage": "classify",
         "status": "ok",
-        "duration_s": 4.125,
+        "duration_s": 3.625,
         "reason": "Đã phân loại ticket",
         "attempts": 1,
         "tokens": {
           "input_tokens": 342,
-          "output_tokens": 157,
+          "output_tokens": 140,
           "cached_tokens": 0,
-          "total_tokens": 499
+          "total_tokens": 482
         },
         "detail": {
           "raw_output": {
             "category": "ambiguous",
             "priority": "P3",
-            "confidence": 0.9,
-            "rationale": "Ticket không cung cấp thông tin cụ thể về lỗi, không rõ tính năng nào bị ảnh hưởng, không có bước tái hiện rõ ràng và người báo cáo cũng không chắc chắn liệu có lỗi xảy ra hay không.",
+            "confidence": 0.95,
+            "rationale": "Ticket không cung cấp thông tin cụ thể về lỗi, không có bước tái hiện, không rõ tính năng nào bị ảnh hưởng và người dùng đang nghi ngờ do mạng hoặc cache nên cần làm rõ thêm.",
             "citations": [
               "Màn hình lịch hơi lạ lúc chiều",
-              "Mình mở web thấy cái gì đó không giống hôm qua lắm, bấm qua lại vài tab rồi quay về thì thấy khác. Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện. Nhờ mọi người xem giúp nhé."
+              "Mình mở web thấy cái gì đó không giống hôm qua lắm",
+              "Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện"
             ]
           }
         }
@@ -666,14 +668,14 @@
           "route": "escalate_human",
           "needs_generator": false,
           "reason": "Phân loại 'ambiguous' cần người triage xác nhận trước khi sinh test.",
-          "confidence": 0.9,
+          "confidence": 0.95,
           "threshold": 0.75
         }
       }
     ]
   },
   {
-    "trace_id": "wf-33dd663e42",
+    "trace_id": "wf-04a1437796",
     "scenario": "live",
     "ticket_id": "TKT-05",
     "ticket_title": "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
@@ -684,18 +686,18 @@
     "stage_calls": [
       "classify"
     ],
-    "total_duration_s": 4.421,
+    "total_duration_s": 7.453,
     "tokens": {
       "input_tokens": 361,
-      "output_tokens": 166,
+      "output_tokens": 163,
       "cached_tokens": 0,
-      "total_tokens": 527
+      "total_tokens": 524
     },
     "classification": {
       "category": "docs",
       "priority": "P3",
       "confidence": 1.0,
-      "rationale": "Ticket yêu cầu cập nhật nội dung tài liệu hướng dẫn sử dụng PDF do sai sót chính tả/quy định thời gian, không có thay đổi về code hay backend.",
+      "rationale": "Ticket yêu cầu cập nhật nội dung tài liệu hướng dẫn PDF do lỗi chính tả/thông tin thời gian, không liên quan đến code hay backend.",
       "citations": [
         "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
         "Trong file hướng dẫn sử dụng BookRoom (trang 4, mục Chính sách hủy phòng) đang ghi 'Vui lòng hủy trước 2 giờ', nhưng quy định hiện hành của công ty là hủy trước 1 giờ. Không có thay đổi code hay backend, chỉ cần cập nhật nội dung tài liệu PDF."
@@ -731,21 +733,21 @@
       {
         "stage": "classify",
         "status": "ok",
-        "duration_s": 4.421,
+        "duration_s": 7.453,
         "reason": "Đã phân loại ticket",
         "attempts": 1,
         "tokens": {
           "input_tokens": 361,
-          "output_tokens": 166,
+          "output_tokens": 163,
           "cached_tokens": 0,
-          "total_tokens": 527
+          "total_tokens": 524
         },
         "detail": {
           "raw_output": {
             "category": "docs",
             "priority": "P3",
             "confidence": 1.0,
-            "rationale": "Ticket yêu cầu cập nhật nội dung tài liệu hướng dẫn sử dụng PDF do sai sót chính tả/quy định thời gian, không có thay đổi về code hay backend.",
+            "rationale": "Ticket yêu cầu cập nhật nội dung tài liệu hướng dẫn PDF do lỗi chính tả/thông tin thời gian, không liên quan đến code hay backend.",
             "citations": [
               "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
               "Trong file hướng dẫn sử dụng BookRoom (trang 4, mục Chính sách hủy phòng) đang ghi 'Vui lòng hủy trước 2 giờ', nhưng quy định hiện hành của công ty là hủy trước 1 giờ. Không có thay đổi code hay backend, chỉ cần cập nhật nội dung tài liệu PDF."
@@ -792,7 +794,7 @@
     ]
   },
   {
-    "trace_id": "wf-90d3298dda",
+    "trace_id": "wf-4d864c7ef1",
     "scenario": "gate1-fail-fast",
     "ticket_id": "TKT-01",
     "ticket_title": "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
@@ -822,7 +824,7 @@
     "routing": null,
     "test_suite": null,
     "dlq_entry": {
-      "trace_id": "wf-90d3298dda",
+      "trace_id": "wf-4d864c7ef1",
       "ticket_id": "TKT-01",
       "failed_stage": "gate_1_classification",
       "stop_reason": "stopped_gate_1",
@@ -832,7 +834,7 @@
         "confidence ngoài phạm vi [0, 1]: 1.35",
         "citations[0] không khớp nguyên văn với ticket: 'đoạn trích không hề tồn tại trong ticket'"
       ],
-      "timestamp_utc": "2026-12-31T04:39:49Z"
+      "timestamp_utc": "2026-12-31T07:44:43Z"
     },
     "errors": [
       "category không hợp lệ: 'database_magic' (cho phép: ['ambiguous', 'bug', 'docs', 'feature', 'security', 'unknown'])",
@@ -905,7 +907,7 @@
     ]
   },
   {
-    "trace_id": "wf-6e3d4c8d03",
+    "trace_id": "wf-b876b666bc",
     "scenario": "input-gate-fail",
     "ticket_id": "TKT-BAD-INPUT",
     "ticket_title": "",
@@ -925,7 +927,7 @@
     "routing": null,
     "test_suite": null,
     "dlq_entry": {
-      "trace_id": "wf-6e3d4c8d03",
+      "trace_id": "wf-b876b666bc",
       "ticket_id": "TKT-BAD-INPUT",
       "failed_stage": "input_gate",
       "stop_reason": "stopped_input_gate",
@@ -933,7 +935,7 @@
         "thiếu hoặc rỗng trường bắt buộc 'title'",
         "thiếu hoặc rỗng trường bắt buộc 'body'"
       ],
-      "timestamp_utc": "2026-12-31T04:39:49Z"
+      "timestamp_utc": "2026-12-31T07:44:43Z"
     },
     "errors": [
       "thiếu hoặc rỗng trường bắt buộc 'title'",
