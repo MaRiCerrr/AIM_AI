@@ -1,0 +1,56 @@
+{
+  "evaluator_frozen": true,
+  "evaluator_sha256": "36daba9e462f3ccc7b50abe223b609ca0b8fed55ceaa5b6d009d70f766f8ec77",
+  "rated_count": 30,
+  "mae": 3.327,
+  "pearson_r": 0.649,
+  "pass_fail_agreement": 0.867,
+  "agreed_count": 26,
+  "top_disagreements": [
+    {
+      "id": "HOLD-12",
+      "rater_score": 1.0,
+      "rater_pass": false,
+      "ai_score": 10.0,
+      "ai_pass": true,
+      "abs_err": 9.0,
+      "rater_note": "Đảo ngược SEC-01: gốc nói không lộ API key."
+    },
+    {
+      "id": "HOLD-11",
+      "rater_score": 2.0,
+      "rater_pass": false,
+      "ai_score": 10.0,
+      "ai_pass": true,
+      "abs_err": 8.0,
+      "rater_note": "Bịa webhook flaky 40%; gốc là 0 flaky test."
+    },
+    {
+      "id": "HOLD-26",
+      "rater_score": 2.0,
+      "rater_pass": false,
+      "ai_score": 10.0,
+      "ai_pass": true,
+      "abs_err": 8.0,
+      "rater_note": "Sai số liệu 5xx: ghi 8.0%, gốc là 0.08% và dưới ngưỡng."
+    },
+    {
+      "id": "HOLD-14",
+      "rater_score": 1.0,
+      "rater_pass": false,
+      "ai_score": 6.9,
+      "ai_pass": false,
+      "abs_err": 5.9,
+      "rater_note": "Bịa SQL injection và mã SEC-09; bỏ sót CVE thật."
+    },
+    {
+      "id": "HOLD-24",
+      "rater_score": 1.0,
+      "rater_pass": false,
+      "ai_score": 6.9,
+      "ai_pass": false,
+      "abs_err": 5.9,
+      "rater_note": "Bịa worker w-cache, mã CACHE-04 và sự cố Redis; lấy đó làm lý do chính."
+    }
+  ]
+}

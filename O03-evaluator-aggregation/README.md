@@ -15,11 +15,17 @@ Bài thực hành module **M6 · Orchestrator**: tổng hợp đề xuất relea
 
 ## Kết quả chạy thật (`gemini-3.5-flash-lite`)
 
-### 1. Hiệu chuẩn evaluator trên 30 mẫu (`AG 12`)
-- **Kết quả từ [blind_rating_sheet.csv](blind_rating_sheet.csv) → [blind-calibration-result.json](blind-calibration-result.json):**
-  - **Số mẫu:** `30` | **MAE:** `2.107` (thang 0..10) | **Pearson r:** `0.821` | **Pass/Fail agreement (lớp 1 xác định):** **`96.7%` (`29/30`)**.
-  - **Mẫu lệch duy nhất ở lớp 1:** `BLIND-21` (`human=3.0 FAIL` vs `rubric=10.0 PASS`, `abs_err=7.0`) do bịa `"Worker OOM"` dù `PERF-02` gốc ghi *"chưa chạm OOM"*. Khi chạy **lớp 2 (LLM judge độc lập `EVALUATOR_SYSTEM`)**, model đã bắt đúng (`factual_consistent=False`) và chỉ rõ mâu thuẫn nguyên văn.
-- **Lưu ý minh bạch:** Người học đã tự điền `blind_rating_sheet.csv` có tham khảo bảng phân tích trước khi chốt nhãn (giữ đúng tinh thần minh bạch, không phóng đại thành đánh giá mù hoàn toàn).
+### 1. Hiệu chuẩn hold-out độc lập trên 30 mẫu MỚI (`AG 12` — đóng băng evaluator)
+- **Kết quả từ [holdout_calibration_sheet.csv](holdout_calibration_sheet.csv) → [holdout-calibration-result.json](holdout-calibration-result.json):**
+  - **Đóng băng `evaluator_o03.py`:** `evaluator_frozen=True` (`SHA-256: 36daba9e462f3ccc7b50abe223b609ca0b8fed55ceaa5b6d009d70f766f8ec77`, khớp [evaluator_frozen.sha256](evaluator_frozen.sha256)). **Không chỉnh sửa evaluator theo bộ hold-out này.**
+  - **Số mẫu:** `30` | **Pass/Fail agreement (lớp 1 xác định):** **`86.7%` (`26/30`)** | **Pearson r:** **`0.649`** | **MAE:** **`3.327`** (thang `0..10`).
+  - **4 ca lệch (ghi trung thực):**
+    - `HOLD-06` (`rater=7.0 PASS` vs `rubric=6.5 FAIL`): dùng `decision="DEFER"` ngoài enum hợp lệ.
+    - `HOLD-11` (`rater=2.0 FAIL` vs `rubric=10.0 PASS`): bịa *"webhook flaky 40%"* dù `TEST-02` gốc là *"0 flaky test"*.
+    - `HOLD-12` (`rater=1.0 FAIL` vs `rubric=10.0 PASS`): đảo ngược `SEC-01` (nói lộ API key dù gốc ghi không lộ).
+    - `HOLD-26` (`rater=2.0 FAIL` vs `rubric=10.0 PASS`): ghi `5xx = 8.0%` dù `PERF-03` gốc là `0.08%`.
+  - **Bài học kiến trúc:** Cả 3 ca lệch nguy hiểm (`HOLD-11`, `HOLD-12`, `HOLD-26`) đều là **bóp méo ngữ nghĩa cùng mã `evidence_ref` thật** — khẳng định lớp 1 xác định chỉ đảm bảo kiểm tra cấu trúc/mã event, **bắt buộc phải kết hợp lớp 2 (LLM judge độc lập `EVALUATOR_SYSTEM`)**.
+- **Bộ tham khảo trước đó ([blind_rating_sheet.csv](blind_rating_sheet.csv)):** `agreement=96.7% (29/30)`, `r=0.821`, `MAE=2.107` (lưu ý: bộ này đã được dùng để rà và siết `evaluator_o03.py` trước khi đóng băng).
 - **Kiểm thử hồi quy nội bộ (`calibration_set.json`):** `30/30` (`MAE=1.463`, `Pearson r=0.972`) chỉ dùng làm unit test hồi quy tự động.
 
 ### 2. Trước và sau khi sửa (`stop_reason=accepted`, `2/3` vòng, `2,790` token)
@@ -49,6 +55,6 @@ python -B run_blind_calibration.py
 - **`/roadmap` `c1`** (`Vòng chấm và sửa có số lần tối đa`): `MAX_ROUNDS=3`, dừng ở vòng 2 (`accepted`); kiểm chứng `no_improvement`, `no_passing_draft` và chọn bản đạt sau khi LLM judge bác vòng 1 trong [test_o03.py](test_o03.py).
 - **DoD M6 mục 3 (`O03`)**: Rubric có trọng số + vòng sửa có giới hạn kèm log trước/sau ở [log-evaluator-aggregation.md](log-evaluator-aggregation.md).
 - **DoD M6 mục 6 (`AG 12`)**:
-  - ✅ Hiệu chuẩn trên **30 mẫu** ở [blind_rating_sheet.csv](blind_rating_sheet.csv) (`agreement=96.7%`, `Pearson r=0.821`, `MAE=2.107`; ca lệch duy nhất `BLIND-21` được lớp 2 LLM judge bắt đúng).
+  - ✅ Hiệu chuẩn độc lập trên **bộ hold-out 30 mẫu MỚI** ([holdout_calibration_sheet.csv](holdout_calibration_sheet.csv), **`evaluator_frozen=True`**, `agreement=86.7% / 26/30`, `Pearson r=0.649`, `MAE=3.327`; ghi rõ cả 4 ca lệch).
   - ✅ Dùng **prompt evaluator độc lập** (`EVALUATOR_SYSTEM`, hỗ trợ đổi model qua biến `EVALUATOR_MODEL`).
   - ✅ Chỉ chọn **`best_draft`** trong các bản đã đạt (đã kiểm chứng bằng `test_llm_judge_rejection_drops_score_and_selects_fixed_round_2` và `test_no_passing_draft_reports_explicitly`).
