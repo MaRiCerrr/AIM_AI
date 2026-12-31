@@ -8,7 +8,7 @@ import time
 import unittest
 from pathlib import Path
 
-from gemini import ModelError
+from gemini import ModelError, get_pricing_info
 from workflow import (
     MAX_EVAL_ITERATIONS,
     are_findings_duplicate,
@@ -23,6 +23,7 @@ from workflow import (
     run_single_pass,
     run_voting_security,
     summarize_quality_vs_cost,
+    summarize_variance,
     validate_findings_output,
 )
 
@@ -612,6 +613,34 @@ class TestW02Workflow(unittest.TestCase):
             self.assertEqual(res.status, "passed_evaluator")
             self.assertEqual(refiner_calls, 1)
             self.assertEqual(judge_calls, 2)
+
+    def test_pricing_info_env_override_and_variance_stats(self):
+        import os
+
+        old_in = os.environ.get("GEMINI_INPUT_PRICE_PER_1M")
+        old_out = os.environ.get("GEMINI_OUTPUT_PRICE_PER_1M")
+        try:
+            os.environ["GEMINI_INPUT_PRICE_PER_1M"] = "0.25"
+            os.environ["GEMINI_OUTPUT_PRICE_PER_1M"] = "1.00"
+            info = get_pricing_info("custom-model")
+            self.assertEqual(info["pricing_source"], "env_override")
+            self.assertEqual(info["input_usd_per_1m"], 0.25)
+        finally:
+            if old_in is None:
+                os.environ.pop("GEMINI_INPUT_PRICE_PER_1M", None)
+            else:
+                os.environ["GEMINI_INPUT_PRICE_PER_1M"] = old_in
+            if old_out is None:
+                os.environ.pop("GEMINI_OUTPUT_PRICE_PER_1M", None)
+            else:
+                os.environ["GEMINI_OUTPUT_PRICE_PER_1M"] = old_out
+
+        r1 = run_single_pass(SAMPLE_PR, caller=lambda **kw: _mock_response([{"category": "security", "severity": "critical", "title": "SQL Injection", "detail": "nối chuỗi SQL", "suggestion": "Dùng parameterized query", "citations": ["SELECT id FROM bookings WHERE room_id = ' + str(room_id)"]}], in_tok=100, out_tok=50), dlq_path=None)
+        r2 = run_single_pass(SAMPLE_PR, caller=lambda **kw: _mock_response([{"category": "security", "severity": "critical", "title": "SQL Injection", "detail": "nối chuỗi SQL", "suggestion": "Dùng parameterized query", "citations": ["SELECT id FROM bookings WHERE room_id = ' + str(room_id)"]}], in_tok=200, out_tok=100), dlq_path=None)
+        stats = summarize_variance([r1, r2])
+        self.assertEqual(len(stats), 1)
+        self.assertEqual(stats[0]["trials"], 2)
+        self.assertGreater(stats[0]["tokens_std"], 0.0)
 
 
 if __name__ == "__main__":

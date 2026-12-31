@@ -17,13 +17,48 @@ URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 TEMPORARY_HTTP_CODES = (429, 500, 502, 503, 504, 529)
 MAX_RETRIES = 3
-GAP_SECONDS = 4.5
+GAP_SECONDS = float(os.environ.get("GEMINI_GAP_SECONDS") or "4.5")
 CALL_SECONDS = 60.0
 
-# Đơn giá ước tính (USD / 1M token) để so sánh chi phí giữa các kiến trúc workflow.
-INPUT_USD_PER_1M = 0.10
-OUTPUT_USD_PER_1M = 0.40
-CACHED_USD_PER_1M = 0.025
+# Bảng đơn giá tham chiếu (USD / 1M token) theo model, có thể ghi đè qua biến môi trường.
+MODEL_PRICING_USD_PER_1M: dict[str, tuple[float, float, float]] = {
+    "gemini-3.5-flash-lite": (0.10, 0.40, 0.025),
+    "gemini-2.5-flash-lite": (0.10, 0.40, 0.025),
+    "gemini-2.5-flash": (0.30, 2.50, 0.075),
+}
+DEFAULT_PRICING_USD_PER_1M = (0.10, 0.40, 0.025)
+
+
+def get_pricing_info(model: str | None = None) -> dict[str, float | str]:
+    target = model or MODEL
+    env_in = os.environ.get("GEMINI_INPUT_PRICE_PER_1M")
+    env_out = os.environ.get("GEMINI_OUTPUT_PRICE_PER_1M")
+    env_cached = os.environ.get("GEMINI_CACHED_PRICE_PER_1M")
+    if env_in and env_out:
+        return {
+            "model": target,
+            "input_usd_per_1m": float(env_in),
+            "output_usd_per_1m": float(env_out),
+            "cached_usd_per_1m": float(env_cached) if env_cached else round(float(env_in) * 0.25, 4),
+            "pricing_source": "env_override",
+        }
+    if target in MODEL_PRICING_USD_PER_1M:
+        i, o, c = MODEL_PRICING_USD_PER_1M[target]
+        return {
+            "model": target,
+            "input_usd_per_1m": i,
+            "output_usd_per_1m": o,
+            "cached_usd_per_1m": c,
+            "pricing_source": "reference_table",
+        }
+    i, o, c = DEFAULT_PRICING_USD_PER_1M
+    return {
+        "model": target,
+        "input_usd_per_1m": i,
+        "output_usd_per_1m": o,
+        "cached_usd_per_1m": c,
+        "pricing_source": "fallback_default",
+    }
 
 _rate_lock = threading.Lock()
 _last_call = -GAP_SECONDS
@@ -49,12 +84,13 @@ def api_key() -> str:
     raise ModelError("Không có GEMINI_API_KEY", transient=False)
 
 
-def estimate_cost_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> float:
+def estimate_cost_usd(input_tokens: int, output_tokens: int, cached_tokens: int = 0, model: str | None = None) -> float:
+    p = get_pricing_info(model)
     billable_input = max(0, input_tokens - cached_tokens)
     cost = (
-        billable_input * INPUT_USD_PER_1M
-        + cached_tokens * CACHED_USD_PER_1M
-        + output_tokens * OUTPUT_USD_PER_1M
+        billable_input * float(p["input_usd_per_1m"])
+        + cached_tokens * float(p["cached_usd_per_1m"])
+        + output_tokens * float(p["output_usd_per_1m"])
     ) / 1_000_000
     return round(cost, 6)
 

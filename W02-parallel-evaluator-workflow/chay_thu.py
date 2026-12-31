@@ -6,7 +6,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from gemini import MODEL
+from gemini import GAP_SECONDS, MODEL, get_pricing_info
 from workflow import (
     DEFAULT_DLQ_PATH,
     MAX_EVAL_ITERATIONS,
@@ -17,6 +17,7 @@ from workflow import (
     run_single_pass,
     run_voting_security,
     summarize_quality_vs_cost,
+    summarize_variance,
 )
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -78,6 +79,8 @@ def _fault_inject_weak_caller(*, system: str, prompt: str, timeout: float) -> di
 def _render_markdown(
     all_results: list,
     summary: list[dict],
+    variance: list[dict],
+    pricing_info: dict,
     judge_comparison: dict,
     voting_result,
     refiner_demo: tuple,
@@ -85,10 +88,10 @@ def _render_markdown(
     ts: str,
 ) -> str:
     lines = [
-        "# Log chạy W02 — Parallel & Evaluator Workflows (bản nâng cấp)",
+        "# Log chạy W02 — Parallel & Evaluator Workflows (bản hoàn thiện)",
         "",
         f"- **Thời điểm:** `{ts}`",
-        f"- **Model:** `{MODEL}`",
+        f"- **Model:** `{MODEL}` | **Pricing source:** `{pricing_info['pricing_source']}` (`${pricing_info['input_usd_per_1m']}/${pricing_info['output_usd_per_1m']}` per 1M tok) | **Client rate-limit gap:** `{GAP_SECONDS}s`",
         f"- **Ngưỡng rubric evaluator:** `{RUBRIC_PASS_THRESHOLD}` | **Giới hạn vòng lặp cứng:** `MAX_EVAL_ITERATIONS = {MAX_EVAL_ITERATIONS}`",
         "",
         "## 1. Bảng so sánh Chất lượng vs Chi phí (live 4 PR)",
@@ -163,7 +166,23 @@ def _render_markdown(
             f"{r.iterations_used} | {r.total_tokens} | {r.api_latency_s}s/{r.wait_s}s | {dlq_flag} |"
         )
 
-    lines.extend(["", "## 6. Ghi nhận DLQ (`dlq.jsonl`)", ""])
+    lines.extend(
+        [
+            "",
+            "## 6. Đo phương sai lặp nhiều lượt (`n = 3` trials trên PR-04)",
+            "",
+            "| PR | Chế độ | Trials | Quality (mean ± std) | Min–Max | Recall (mean ± std) | Tokens (mean ± std) |",
+            "|---|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for v in variance:
+        lines.append(
+            f"| `{v['pr_id']}` | `{v['mode']}` | {v['trials']} | "
+            f"{v['quality_mean']} ± {v['quality_std']} | {v['quality_min']}–{v['quality_max']} | "
+            f"{v['recall_mean']} ± {v['recall_std']} | {v['tokens_mean']} ± {v['tokens_std']} |"
+        )
+
+    lines.extend(["", "## 7. Ghi nhận DLQ (`dlq.jsonl`)", ""])
     if not dlq_lines:
         lines.append("- Không có bản ghi DLQ.")
     else:
@@ -232,6 +251,15 @@ def main() -> None:
     }
     print("  judge:", json.dumps(judge_comparison, ensure_ascii=False))
 
+    # Đo phương sai lặp: thêm 2 lượt trên PR-04 cho single_pass & parallel_sectioning (tổng n=3)
+    variance_results = [by_key[("PR-04", "single_pass")], by_key[("PR-04", "parallel_sectioning")]]
+    for trial in (2, 3):
+        print(f"=== Variance trial {trial}/3 on PR-04 ===")
+        rv_s = run_single_pass(pr4)
+        rv_p = run_parallel_sectioning(pr4)
+        variance_results.extend([rv_s, rv_p])
+        print(f"  single={rv_s.quality.get('composite_quality')} par={rv_p.quality.get('composite_quality')}")
+
     print("=== Guard demo: evaluator_loop_cap (fault-injection) ===")
     r_cap = run_parallel_evaluator(changes[0], caller=_fault_inject_weak_caller, max_iterations=MAX_EVAL_ITERATIONS)
     guard_results.append(r_cap)
@@ -241,7 +269,9 @@ def main() -> None:
     guard_results.append(r_bad)
 
     summary = summarize_quality_vs_cost(live_results)
-    all_results = live_results + guard_results
+    variance = summarize_variance(variance_results)
+    pricing_info = get_pricing_info(MODEL)
+    all_results = live_results + variance_results[2:] + guard_results
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     dlq_lines = []
@@ -255,7 +285,10 @@ def main() -> None:
             {
                 "timestamp": ts,
                 "model": MODEL,
+                "pricing_info": pricing_info,
+                "gap_seconds": GAP_SECONDS,
                 "summary": summary,
+                "variance": variance,
                 "llm_judge": judge_comparison,
                 "results": [r.to_dict() for r in all_results],
             },
@@ -265,7 +298,7 @@ def main() -> None:
         encoding="utf-8",
     )
     LOG_PATH.write_text(
-        _render_markdown(all_results, summary, judge_comparison, r_vote, (base_weak, r_refined), dlq_lines, ts),
+        _render_markdown(all_results, summary, variance, pricing_info, judge_comparison, r_vote, (base_weak, r_refined), dlq_lines, ts),
         encoding="utf-8",
     )
     print(f"\nĐã lưu: {RESULT_PATH.name}, {LOG_PATH.name}, {DEFAULT_DLQ_PATH.name}")

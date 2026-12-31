@@ -2,7 +2,7 @@
 
 Bài thực hành module **M7 · Workflow (`Workflow & RAG`)** theo case study gốc: **Parallel test and security review** (hệ thống đặt phòng họp BookRoom).
 
-- **Trạng thái:** Đã chạy thật với `gemini-3.5-flash-lite` và pass **14/14** unit test offline. **Chưa push & chưa điền form.**
+- **Trạng thái:** Đã chạy thật với `gemini-3.5-flash-lite` và pass **15/15** unit test offline. **Chưa push & chưa điền form.**
 - **Đề bài:** [DE-BAI.md](DE-BAI.md)
 - **Log chạy:** [log-workflow.md](log-workflow.md) | dữ liệu thô: [run-result.json](run-result.json) | DLQ: [dlq.jsonl](dlq.jsonl)
 
@@ -21,47 +21,53 @@ Sectioning (ThreadPoolExecutor, hard cap max_workers = 2)
 Evaluator-Optimizer Loop (hard cap MAX_EVAL_ITERATIONS = 2)
   ├─ evaluate_rubric() thích nghi + tùy chọn LLM-as-a-Judge gate (use_llm_judge_gate=True trên PR-04)
   ├─ đạt chuẩn -> passed_evaluator (thoát sớm)
-  ├─ chưa đạt & iteration < 2 -> Refiner (LLM) nhận feedback -> merge -> re-evaluate
+  ├─ chưa đạt & iteration < 2 -> Refiner (siết prompt + cap max_per_dim = min_per_dim + 1) -> merge -> re-evaluate
   └─ đạt giới hạn 2 vòng vẫn chưa đạt -> max_iterations_reached (ghi DLQ, trả bản tốt nhất)
 ```
 
-Các thành phần kỹ thuật chính trong [workflow.py](workflow.py):
-- **Sectioning vs Voting:** `run_parallel_sectioning()` (`test_review` ∥ `security_review`) và `run_voting_security()` (`k = 3`, `min_votes = 2`, chấm đúng scope `dimensions=("security",)`).
+Các thành phần kỹ thuật chính:
+- **Sectioning vs Voting** ([workflow.py](workflow.py)): `run_parallel_sectioning()` (`test_review` ∥ `security_review`) và `run_voting_security()` (`k = 3`, `min_votes = 2`, chấm đúng scope `dimensions=("security",)`).
 - **4 chiến lược fan-in:** `fan_in_merge()`, `fan_in_rank()`, `fan_in_vote()`, `fan_in_judge()` với khử trùng `are_findings_duplicate()` (giao `citations[]` chuẩn hóa + Jaccard token overlap).
 - **Chấm 1–1 công bằng:** `grade_against_ground_truth()` ghép greedy 1–1 theo số keyword khớp (chặn 1 finding rộng tự thổi phồng `recall`).
-- **Tách bạch độ trễ & chi phí:** tách `api_latency_s`, `wait_s` (do `_rate_lock`), `effective_parallel_latency_s`, cùng `precision_estimate` và `cost_per_defect_usd`.
+- **Đo phương sai lặp:** `summarize_variance()` tính `mean ± std` và `min–max` qua `n = 3` trials trên `PR-04`.
+- **Cấu hình đơn giá & nhịp gọi linh hoạt** ([gemini.py](gemini.py)): `get_pricing_info()` đọc bảng tham chiếu theo model (`MODEL_PRICING_USD_PER_1M`) và cho phép ghi đè qua biến môi trường (`GEMINI_INPUT_PRICE_PER_1M`, `GEMINI_OUTPUT_PRICE_PER_1M`, `GEMINI_GAP_SECONDS`).
 
 ## Kết quả Chất lượng vs Chi phí (live 4 PR, `gemini-3.5-flash-lite`)
 
+- **Pricing source:** `reference_table` (`\$0.1/\$0.4` per 1M tok) | **Client rate-limit gap:** `4.5s`
+
 | Chế độ | Số PR | Chất lượng TB | Recall TB | Precision TB | Rubric TB | Tokens TB | Chi phí TB | Cost/Defect | API Lat TB | Wait TB | Eff. Parallel | Δ chất lượng | Tỉ lệ tok |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `single_pass` | 4 | 63.4 | 0.5 | 0.854 | 0.738 | 1002.2 | \$0.000283 | \$0.000126 | 2.2s | 1.9s | 2.2s | +0.0 | 1.0x |
-| `single_then_evaluator` | 1 | 100.0 | 1.0 | 1.0 | 1.0 | 3163.0 | \$0.000817 | \$0.000204 | 4.75s | 3.31s | 4.75s | +36.6 | 3.16x |
-| `parallel_sectioning` | 4 | 64.5 | 0.5 | 0.838 | 0.778 | 1550.0 | \$0.000342 | \$0.000152 | 2.91s | 6.79s | 1.66s | +1.0 | 1.55x |
-| `parallel_evaluator` | 4 | 80.8 | 0.688 | 0.688 | 0.981 | 3667.0 | \$0.000808 | \$0.000269 | 5.12s | 9.66s | 3.86s | +17.3 | 3.66x |
-| `voting_security` | 1 | 62.5 | 0.5 | 1.0 | 0.7 | 1954.0 | \$0.000403 | \$0.000403 | 3.65s | 10.89s | 1.28s | -0.9 | 1.95x |
+| `single_pass` | 4 | 66.9 | 0.562 | 1.0 | 0.725 | 963.2 | \$0.000267 | \$0.000107 | 3.6s | 1.14s | 3.6s | +0.0 | 1.0x |
+| `single_then_evaluator` | 1 | 100.0 | 1.0 | 1.0 | 1.0 | 3232.0 | \$0.000834 | \$0.000208 | 5.36s | 0.0s | 5.36s | +33.1 | 3.36x |
+| `parallel_sectioning` | 4 | 67.0 | 0.542 | 0.867 | 0.78 | 1496.5 | \$0.000321 | \$0.000128 | 6.91s | 5.71s | 4.73s | +0.1 | 1.55x |
+| `parallel_evaluator` | 4 | 75.3 | 0.604 | 0.646 | 0.963 | 4111.2 | \$0.000887 | \$0.000323 | 9.84s | 6.51s | 7.66s | +8.4 | 4.27x |
+| `voting_security` | 1 | 62.5 | 0.5 | 1.0 | 0.7 | 1893.0 | \$0.000379 | \$0.000379 | 13.69s | 10.69s | 4.64s | -4.4 | 1.97x |
 
-**Điểm nổi bật rút ra từ thực nghiệm:**
-- **Đánh đổi chất lượng vs chi phí rõ rệt:** `parallel_evaluator` nâng chất lượng trung bình từ **`63.4` → `80.8`** (`+17.3` điểm, `recall` `0.5` → `0.688`, `rubric` `0.738` → `0.981`) với chi phí tăng **`3.66x`** (`\$0.000126` → `\$0.000269`/lỗi tìm được).
-- **Live Evaluator-Refiner + LLM Judge gate:**
-  - `PR-01`: `parallel_sectioning` (`43.8`) → `parallel_evaluator` sau `2/2` vòng đạt **`85.0`** (`rubric = 1.0`).
-  - `PR-02`: `parallel_sectioning` (`62.5`) → `parallel_evaluator` sau `1` vòng đạt **`84.0`** (`rubric = 0.962`).
-  - `PR-03`: thoát sớm ở vòng `1` (`84.0`, không gọi thêm Refiner).
-  - `PR-04` (`use_llm_judge_gate=True`): tự động gọi LLM Judge trong vòng lặp và refine đến `iter = 2` (`70.0`, `rubric = 1.0`).
-- **Live `single_then_evaluator` (`PR-01`):** từ `quality = 62.5` (`recall = 0.5`, `rubric = 0.7`, `1034` tok) tăng lên **`100.0`** (`recall = 1.0`, `rubric = 1.0`, `3163` tok) chỉ sau `1` vòng lặp.
-- **Sectioning vs Voting (`PR-02`):** `voting_security (k=3, min_votes=2)` đạt **precision `1.0`**, `security-only recall = 0.5`, `security rubric = 0.7` (chỉ giữ `1` lỗ hổng đồng thuận `3/3`: IDOR).
-- **LLM-as-a-Judge độc lập (`PR-04`):** `single_pass` đạt **`3.7/5.0`** (`test_depth=2`, `security_depth=5`, `actionability=4`), còn `parallel_evaluator` đạt **`4.7/5.0`** (`test_depth=4`, `security_depth=5`, `actionability=5`).
-- **Độ trễ thực khi song song:** `effective_parallel_latency_s` của `parallel_sectioning` là **`1.66s`** (nhanh hơn `single_pass` `2.2s`), sau khi tách phần `wait_s` (`6.79s`) do `_rate_lock`.
-- **Guard chống vòng lặp vô hạn (`dlq.jsonl`):** ca fault-injection `w02-eval-884c26ae` dừng đúng `2/2` vòng (`max_iterations_reached`), ca `w02-single-f2356d6a` bị chặn ngay ở `input_gate`.
+## Đo phương sai lặp nhiều lượt (`n = 3` trials trên `PR-04`)
+
+| PR | Chế độ | Trials | Quality (mean ± std) | Min–Max | Recall (mean ± std) | Tokens (mean ± std) |
+|---|---|---:|---:|---:|---:|---:|
+| `PR-04` | `parallel_sectioning` | 3 | `72.27 ± 6.91` | `62.5–77.5` | `0.61 ± 0.08` | `1722.0 ± 211.7` |
+| `PR-04` | `single_pass` | 3 | `63.33 ± 1.18` | `62.5–65.0` | `0.5 ± 0.0` | `1031.33 ± 54.37` |
+
+**Điểm rút ra từ thực nghiệm:**
+- **Hiệu quả thực tế của song song hóa (`PR-04`, `n = 3`):** `parallel_sectioning` đạt trung bình **`72.27 ± 6.91`** cao hơn rõ so với `single_pass` (**`63.33 ± 1.18`**), đổi lại phương sai lớn hơn do 2 nhánh độc lập cùng dao động.
+- **Vòng Evaluator-Refiner thật & giới hạn cứng (`dlq.jsonl`):**
+  - `single_then_evaluator` (`PR-01`): `62.5` → **`100.0`** (`recall 0.5 → 1.0`, `rubric 0.7 → 1.0`, `iter = 1`).
+  - `parallel_evaluator` trên `PR-01` **chạm thật giới hạn `2/2` vòng lặp** (`w02-eval-47d25079`, `max_iterations_reached`, ghi `dlq.jsonl`).
+  - `PR-02`: `62.5` → **`85.0`** (`iter = 1`, `rubric = 1.0`); `PR-03`: `66.2` → **`70.0`** (`iter = 1`, `rubric = 1.0`); `PR-04` (`use_llm_judge_gate=True`): `76.8` → **`80.0`** (`iter = 2`, `rubric = 1.0`).
+- **Sectioning vs Voting (`PR-02`):** `voting_security (k=3, min_votes=2)` đạt **precision `1.0`**, `security-only recall = 0.5`, `security rubric = 0.7` (`3/3` votes cho lỗi BOLA/IDOR).
+- **LLM-as-a-Judge độc lập (`PR-04`):** `single_pass` = **`4.7/5.0`** (`test_depth=4`), còn `parallel_evaluator` = **`5.0/5.0`** (`test_depth=5`, `security_depth=5`, `actionability=5`).
 
 ## Cách chạy
 ```bash
-# Test offline (14 ca, không gọi API)
+# Test offline (15 ca, không gọi API)
 python -B -m unittest -v test_w02.py
 
-# Chạy live benchmark đầy đủ (4 PR + LLM Judge gate + live Refiner + live Voting + 2 guard demo)
+# Chạy live benchmark đầy đủ (4 PR + LLM Judge gate + live Refiner + live Voting + n=3 variance + 2 guard demo)
 python -B chay_thu.py
 ```
 
 ## Đối chiếu tiêu chí AIM (`W02`)
-- **DoD M7 mục 2 (`met-g7-02`)** (`Builds a parallel or evaluator workflow and measures quality vs cost (W02).`): Phủ đầy đủ *Sectioning*, *Voting*, 4 chiến lược *fan-in* (`merge`/`rank`/`vote`/`judge`), vòng *Evaluator-Refiner* (kèm *LLM-as-a-Judge gate*), chấm 1–1 công bằng, DLQ và bảng đo chất lượng vs chi phí & độ trễ thực.
+- **DoD M7 mục 2 (`met-g7-02`)** (`Builds a parallel or evaluator workflow and measures quality vs cost (W02).`): Phủ đầy đủ *Sectioning*, *Voting*, 4 chiến lược *fan-in* (`merge`/`rank`/`vote`/`judge`), vòng *Evaluator-Refiner* (kèm *LLM-as-a-Judge gate*, `max_per_dim` guard, giới hạn cứng + DLQ), chấm 1–1 công bằng, cấu hình đơn giá theo model/env, và đo **mean ± std** chất lượng vs chi phí.

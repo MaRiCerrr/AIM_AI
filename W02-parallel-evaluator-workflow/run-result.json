@@ -1,22 +1,30 @@
 {
-  "timestamp": "2026-12-31T04:53:17+00:00",
+  "timestamp": "2026-12-31T06:57:52+00:00",
   "model": "gemini-3.5-flash-lite",
+  "pricing_info": {
+    "model": "gemini-3.5-flash-lite",
+    "input_usd_per_1m": 0.1,
+    "output_usd_per_1m": 0.4,
+    "cached_usd_per_1m": 0.025,
+    "pricing_source": "reference_table"
+  },
+  "gap_seconds": 4.5,
   "summary": [
     {
       "mode": "single_pass",
       "runs": 4,
-      "avg_quality": 63.4,
-      "avg_defect_recall": 0.5,
-      "avg_precision": 0.854,
-      "avg_rubric_score": 0.738,
-      "avg_tokens": 1002.2,
-      "avg_cost_usd": 0.000283,
-      "cost_per_defect_usd": 0.000126,
-      "avg_latency_s": 4.1,
-      "avg_api_latency_s": 2.2,
-      "avg_wait_s": 1.9,
-      "avg_effective_parallel_s": 2.2,
-      "quality_per_1k_tokens": 63.28,
+      "avg_quality": 66.9,
+      "avg_defect_recall": 0.562,
+      "avg_precision": 1.0,
+      "avg_rubric_score": 0.725,
+      "avg_tokens": 963.2,
+      "avg_cost_usd": 0.000267,
+      "cost_per_defect_usd": 0.000107,
+      "avg_latency_s": 12.98,
+      "avg_api_latency_s": 3.6,
+      "avg_wait_s": 1.14,
+      "avg_effective_parallel_s": 3.6,
+      "quality_per_1k_tokens": 69.43,
       "quality_delta_vs_baseline": 0.0,
       "token_ratio_vs_baseline": 1.0
     },
@@ -27,52 +35,52 @@
       "avg_defect_recall": 1.0,
       "avg_precision": 1.0,
       "avg_rubric_score": 1.0,
-      "avg_tokens": 3163.0,
-      "avg_cost_usd": 0.000817,
-      "cost_per_defect_usd": 0.000204,
-      "avg_latency_s": 8.06,
-      "avg_api_latency_s": 4.75,
-      "avg_wait_s": 3.31,
-      "avg_effective_parallel_s": 4.75,
-      "quality_per_1k_tokens": 31.62,
-      "quality_delta_vs_baseline": 36.6,
-      "token_ratio_vs_baseline": 3.16
+      "avg_tokens": 3232.0,
+      "avg_cost_usd": 0.000834,
+      "cost_per_defect_usd": 0.000208,
+      "avg_latency_s": 5.36,
+      "avg_api_latency_s": 5.36,
+      "avg_wait_s": 0.0,
+      "avg_effective_parallel_s": 5.36,
+      "quality_per_1k_tokens": 30.94,
+      "quality_delta_vs_baseline": 33.1,
+      "token_ratio_vs_baseline": 3.36
     },
     {
       "mode": "parallel_sectioning",
       "runs": 4,
-      "avg_quality": 64.5,
-      "avg_defect_recall": 0.5,
-      "avg_precision": 0.838,
-      "avg_rubric_score": 0.778,
-      "avg_tokens": 1550.0,
-      "avg_cost_usd": 0.000342,
-      "cost_per_defect_usd": 0.000152,
-      "avg_latency_s": 8.28,
-      "avg_api_latency_s": 2.91,
-      "avg_wait_s": 6.79,
-      "avg_effective_parallel_s": 1.66,
-      "quality_per_1k_tokens": 41.58,
-      "quality_delta_vs_baseline": 1.0,
+      "avg_quality": 67.0,
+      "avg_defect_recall": 0.542,
+      "avg_precision": 0.867,
+      "avg_rubric_score": 0.78,
+      "avg_tokens": 1496.5,
+      "avg_cost_usd": 0.000321,
+      "cost_per_defect_usd": 0.000128,
+      "avg_latency_s": 10.36,
+      "avg_api_latency_s": 6.91,
+      "avg_wait_s": 5.71,
+      "avg_effective_parallel_s": 4.73,
+      "quality_per_1k_tokens": 44.77,
+      "quality_delta_vs_baseline": 0.1,
       "token_ratio_vs_baseline": 1.55
     },
     {
       "mode": "parallel_evaluator",
       "runs": 4,
-      "avg_quality": 80.8,
-      "avg_defect_recall": 0.688,
-      "avg_precision": 0.688,
-      "avg_rubric_score": 0.981,
-      "avg_tokens": 3667.0,
-      "avg_cost_usd": 0.000808,
-      "cost_per_defect_usd": 0.000269,
-      "avg_latency_s": 14.2,
-      "avg_api_latency_s": 5.12,
-      "avg_wait_s": 9.66,
-      "avg_effective_parallel_s": 3.86,
-      "quality_per_1k_tokens": 22.02,
-      "quality_delta_vs_baseline": 17.3,
-      "token_ratio_vs_baseline": 3.66
+      "avg_quality": 75.3,
+      "avg_defect_recall": 0.604,
+      "avg_precision": 0.646,
+      "avg_rubric_score": 0.963,
+      "avg_tokens": 4111.2,
+      "avg_cost_usd": 0.000887,
+      "cost_per_defect_usd": 0.000323,
+      "avg_latency_s": 15.7,
+      "avg_api_latency_s": 9.84,
+      "avg_wait_s": 6.51,
+      "avg_effective_parallel_s": 7.66,
+      "quality_per_1k_tokens": 18.32,
+      "quality_delta_vs_baseline": 8.4,
+      "token_ratio_vs_baseline": 4.27
     },
     {
       "mode": "voting_security",
@@ -81,45 +89,73 @@
       "avg_defect_recall": 0.5,
       "avg_precision": 1.0,
       "avg_rubric_score": 0.7,
-      "avg_tokens": 1954.0,
-      "avg_cost_usd": 0.000403,
-      "cost_per_defect_usd": 0.000403,
-      "avg_latency_s": 12.14,
-      "avg_api_latency_s": 3.65,
-      "avg_wait_s": 10.89,
-      "avg_effective_parallel_s": 1.28,
-      "quality_per_1k_tokens": 31.99,
-      "quality_delta_vs_baseline": -0.9,
-      "token_ratio_vs_baseline": 1.95
+      "avg_tokens": 1893.0,
+      "avg_cost_usd": 0.000379,
+      "cost_per_defect_usd": 0.000379,
+      "avg_latency_s": 15.33,
+      "avg_api_latency_s": 13.69,
+      "avg_wait_s": 10.69,
+      "avg_effective_parallel_s": 4.64,
+      "quality_per_1k_tokens": 33.02,
+      "quality_delta_vs_baseline": -4.4,
+      "token_ratio_vs_baseline": 1.97
+    }
+  ],
+  "variance": [
+    {
+      "pr_id": "PR-04",
+      "mode": "parallel_sectioning",
+      "trials": 3,
+      "quality_mean": 72.27,
+      "quality_std": 6.91,
+      "quality_min": 62.5,
+      "quality_max": 77.5,
+      "recall_mean": 0.61,
+      "recall_std": 0.08,
+      "tokens_mean": 1722.0,
+      "tokens_std": 211.7
+    },
+    {
+      "pr_id": "PR-04",
+      "mode": "single_pass",
+      "trials": 3,
+      "quality_mean": 63.33,
+      "quality_std": 1.18,
+      "quality_min": 62.5,
+      "quality_max": 65.0,
+      "recall_mean": 0.5,
+      "recall_std": 0.0,
+      "tokens_mean": 1031.33,
+      "tokens_std": 54.37
     }
   ],
   "llm_judge": {
     "PR-04 single_pass": {
-      "status": "ok",
-      "test_depth": 2,
-      "security_depth": 5,
-      "actionability": 4,
-      "overall": 3.7,
-      "shallow_findings": [],
-      "rationale": "Bản review phát hiện tốt lỗ hổng bảo mậtcritical SQLi và thiếu signature verification nhưng phần test coverage còn yếu.",
-      "total_tokens": 1093,
-      "cost_usd": 0.00013
-    },
-    "PR-04 parallel_evaluator": {
       "status": "ok",
       "test_depth": 4,
       "security_depth": 5,
       "actionability": 5,
       "overall": 4.7,
       "shallow_findings": [],
-      "rationale": "Bản review phát hiện chính xác lỗ hổng SQL Injection nghiêm trọng, thiếu xác thực chữ ký webhook và thiếu kiểm soát idempotency kèm các test case cụ thể.",
-      "total_tokens": 1364,
-      "cost_usd": 0.000157
+      "rationale": "Bản review xuất sắc, phát hiện chính xác lỗ hổng SQL injection và thiếu bảo mật webhook với trích dẫn mã nguồn chuẩn xác.",
+      "total_tokens": 999,
+      "cost_usd": 0.000121
+    },
+    "PR-04 parallel_evaluator": {
+      "status": "ok",
+      "test_depth": 5,
+      "security_depth": 5,
+      "actionability": 5,
+      "overall": 5.0,
+      "shallow_findings": [],
+      "rationale": "Bản review cực kỳ chi tiết, phát hiện đúng lỗ hổng SQLi, thiếu xác thực webhook và thiếu exception handling, kèm theo test cases đầy đủ.",
+      "total_tokens": 1477,
+      "cost_usd": 0.000175
     }
   },
   "results": [
     {
-      "run_id": "w02-single-cec55946",
+      "run_id": "w02-single-82a7f66b",
       "pr_id": "PR-01",
       "mode": "single_pass",
       "status": "completed",
@@ -129,8 +165,8 @@
           "category": "security",
           "severity": "critical",
           "title": "Lỗ hổng SQL Injection nghiêm trọng trong truy vấn kiểm tra trùng lịch và câu lệnh INSERT",
-          "detail": "Mã nguồn nối chuỗi trực tiếp giá trị `str(room_id)` và `end` vào câu lệnh SQL `SELECT` cũng như sử dụng f-string chứa `room_id`, `current_user.id`, `start`, và `end` trong câu lệnh `INSERT`, cho phép kẻ tấn công thực hiện trích xuất dữ liệu hoặc phá hoại cơ sở dữ liệu qua input độc hại.",
-          "suggestion": "Sử dụng parameterized query (prepared statements) thay vì nối chuỗi trực tiếp. Ví dụ: `db.query('SELECT id FROM bookings WHERE room_id = %s AND start_time < %s', (room_id, end))`. HTTP status code cho lỗi liên quan đến dữ liệu không hợp lệ nếu xảy ra là 400 hoặc 500.",
+          "detail": "Đoạn code sử dụng phương pháp nối chuỗi trực tiếp (`+ str(room_id) +`) và f-string (`f\"INSERT INTO bookings... VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\"`) với dữ liệu đầu vào từ người dùng (`request.json`), cho phép kẻ tấn công thực thi các câu lệnh SQL độc hại.",
+          "suggestion": "Sử dụng truy vấn có tham số (Parameterized Queries / ORM như SQLAlchemy) để ngăn chặn SQL Injection hoàn toàn. Ví dụ: `db.query('SELECT id FROM bookings WHERE room_id = :room_id AND start_time < :end', {'room_id': room_id, 'end': end})`. Trả về HTTP 400 nếu dữ liệu không hợp lệ.",
           "citations": [
             "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)",
             "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
@@ -140,9 +176,9 @@
           "id": "F2",
           "category": "test",
           "severity": "high",
-          "title": "Logic kiểm tra trùng lặp lịch họp chưa đầy đủ và chưa xử lý ngoại lệ dữ liệu thiếu",
-          "detail": "Truy vấn kiểm tra trùng lịch chỉ check điều kiện `start_time < end` mà không kiểm tra khoảng thời gian giao nhau đầy đủ (ví dụ: `start_time < end AND end_time > start`), dẫn đến việc bỏ sót các ca đặt phòng trùng lặp khác. Ngoài ra, việc truy cập trực tiếp `data['room_id']` mà không validate có thể gây lỗi KeyError (500 Internal Server Error) khi request thiếu trường dữ liệu.",
-          "suggestion": "Bổ sung unit test và integration test cho các kịch bản: (1) Trùng một phần thời gian, (2) Trùm hoàn toàn thời gian, (3) Thiếu trường dữ liệu trả về HTTP 400. Viết lại câu lệnh SQL kiểm tra khoảng thời gian giao nhau chính xác.",
+          "title": "Logic kiểm tra trùng lịch (overlapping) chưa chính xác và thiếu validate dữ liệu đầu vào",
+          "detail": "Câu lệnh kiểm tra trùng lịch chỉ check `start_time < end`, điều này bỏ sót các trường hợp chồng chéo thời gian khác (ví dụ: booking mới bao trùm booking cũ, hoặc kết thúc sau nhưng bắt đầu trước). Ngoài ra, code không kiểm tra thiếu trường dữ liệu hoặc định dạng thời gian (`start_time`, `end_time`), có thể gây lỗi hệ thống hoặc lọt lịch họp.",
+          "suggestion": "Viết unit test cho các kịch bản chồng chéo thời gian (overlap). Cải thiện logic kiểm tra trùng lịch theo chuẩn khoảng thời gian: `start_time < end_time AND (start_time < existing_end AND end_time > existing_start)`. Trả về HTTP 400 Bad Request nếu thiếu dữ liệu đầu vào.",
           "citations": [
             "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)"
           ]
@@ -188,34 +224,34 @@
         "grounded_rate": 1.0,
         "rubric_score": 0.7,
         "composite_quality": 62.5,
-        "cost_per_defect_usd": 0.000146
+        "cost_per_defect_usd": 0.000145
       },
       "iterations_used": 0,
       "max_iterations": 0,
-      "total_tokens": 1034,
+      "total_tokens": 1030,
       "input_tokens": 407,
-      "output_tokens": 627,
+      "output_tokens": 623,
       "cached_tokens": 0,
-      "cost_usd": 0.000291,
-      "latency_s": 2.14,
-      "api_latency_s": 2.14,
+      "cost_usd": 0.00029,
+      "latency_s": 2.55,
+      "api_latency_s": 2.55,
       "wait_s": 0.0,
-      "effective_parallel_latency_s": 2.14,
+      "effective_parallel_latency_s": 2.55,
       "traces": [
         {
           "stage": "single_review",
           "branch": "all",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 2.14,
-          "api_latency_s": 2.14,
+          "latency_s": 2.55,
+          "api_latency_s": 2.55,
           "wait_s": 0.0,
           "attempts": 1,
           "input_tokens": 407,
-          "output_tokens": 627,
+          "output_tokens": 623,
           "cached_tokens": 0,
-          "total_tokens": 1034,
-          "cost_usd": 0.000291,
+          "total_tokens": 1030,
+          "cost_usd": 0.00029,
           "error": null
         }
       ],
@@ -223,27 +259,37 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-par-472d90d1",
+      "run_id": "w02-par-651a0c5b",
       "pr_id": "PR-01",
       "mode": "parallel_sectioning",
       "status": "completed",
       "findings": [
         {
+          "id": "S2",
+          "category": "security",
+          "severity": "critical",
+          "title": "SQL Injection trong câu lệnh INSERT",
+          "detail": "Sử dụng f-string để chèn trực tiếp các biến room_id, current_user.id, start, và end vào câu lệnh SQL INSERT tạo ra lỗ hổng SQL Injection nghiêm trọng.",
+          "suggestion": "Sử dụng bind parameters (tham số truyền vào) cho phương thức db.execute thay vì dùng f-string.",
+          "citations": [
+            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
+          ]
+        },
+        {
           "id": "S1",
           "category": "security",
           "severity": "critical",
-          "title": "SQL Injection trong câu lệnh SELECT kiểm tra trùng lịch",
-          "detail": "Biến room_id được nối trực tiếp vào chuỗi truy vấn SQL thông qua hàm str(room_id), cho phép kẻ tấn công chèn mã SQL độc hại.",
-          "suggestion": "Sử dụng truy vấn có tham số (parameterized query) hoặc ORM để truyền giá trị an toàn.",
+          "title": "SQL Injection trong câu lệnh truy vấn kiểm tra trùng lịch",
+          "detail": "Việc nối chuỗi trực tiếp giá trị của room_id và biến end vào câu lệnh SQL cho phép kẻ tấn công thực hiện kỹ thuật SQL Injection để thao túng truy vấn.",
+          "suggestion": "Sử dụng truy vấn tham số hóa (parameterized queries) thay vì nối chuỗi trực tiếp.",
           "citations": [
-            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)",
-            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
+            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)"
           ]
         }
       ],
       "dropped_findings": [],
       "rubric": {
-        "score": 0.55,
+        "score": 0.7,
         "threshold": 0.85,
         "min_per_dim": 2,
         "dimensions": [
@@ -252,14 +298,13 @@
         ],
         "passed": false,
         "test_count": 0,
-        "security_count": 1,
+        "security_count": 2,
         "grounded_rate": 1.0,
         "actionable_rate": 1.0,
         "duplicate_pairs": 0,
         "dropped_count": 0,
         "feedback": [
-          "Thiếu độ phủ kiểm thử: mới có 0/2 test gap cụ thể.",
-          "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
+          "Thiếu độ phủ kiểm thử: mới có 0/2 test gap cụ thể."
         ]
       },
       "quality": {
@@ -268,41 +313,41 @@
           "security"
         ],
         "matched_defects": [
-          "sec_sql_injection"
+          "sec_sql_injection",
+          "sec_input_validation"
         ],
         "missed_defects": [
           "test_race_condition",
-          "test_invalid_time_range",
-          "sec_input_validation"
+          "test_invalid_time_range"
         ],
-        "matched_count": 1,
-        "defect_recall": 0.25,
+        "matched_count": 2,
+        "defect_recall": 0.5,
         "precision_estimate": 1.0,
         "grounded_rate": 1.0,
-        "rubric_score": 0.55,
-        "composite_quality": 43.8,
-        "cost_per_defect_usd": 0.000246
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 0.000124
       },
       "iterations_used": 0,
       "max_iterations": 0,
-      "total_tokens": 1329,
+      "total_tokens": 1336,
       "input_tokens": 954,
-      "output_tokens": 375,
+      "output_tokens": 382,
       "cached_tokens": 0,
-      "cost_usd": 0.000246,
-      "latency_s": 8.44,
-      "api_latency_s": 2.33,
-      "wait_s": 6.83,
-      "effective_parallel_latency_s": 1.58,
+      "cost_usd": 0.000248,
+      "latency_s": 10.81,
+      "api_latency_s": 5.02,
+      "wait_s": 6.44,
+      "effective_parallel_latency_s": 4.36,
       "traces": [
         {
           "stage": "parallel_review",
           "branch": "test_review",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 3.08,
-          "api_latency_s": 0.75,
-          "wait_s": 2.33,
+          "latency_s": 2.6,
+          "api_latency_s": 0.66,
+          "wait_s": 1.94,
           "attempts": 1,
           "input_tokens": 492,
           "output_tokens": 14,
@@ -316,15 +361,15 @@
           "branch": "security_review",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 6.08,
-          "api_latency_s": 1.58,
+          "latency_s": 8.86,
+          "api_latency_s": 4.36,
           "wait_s": 4.5,
           "attempts": 1,
           "input_tokens": 462,
-          "output_tokens": 361,
+          "output_tokens": 368,
           "cached_tokens": 0,
-          "total_tokens": 823,
-          "cost_usd": 0.000191,
+          "total_tokens": 830,
+          "cost_usd": 0.000193,
           "error": null
         }
       ],
@@ -332,8 +377,395 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-eval-09cba1b7",
+      "run_id": "w02-eval-47d25079",
       "pr_id": "PR-01",
+      "mode": "parallel_evaluator",
+      "status": "max_iterations_reached",
+      "findings": [
+        {
+          "id": "S2",
+          "category": "security",
+          "severity": "critical",
+          "title": "SQL Injection trong câu lệnh INSERT",
+          "detail": "Sử dụng f-string để chèn trực tiếp các biến room_id, current_user.id, start, và end vào câu lệnh SQL INSERT tạo ra lỗ hổng SQL Injection nghiêm trọng.",
+          "suggestion": "Sử dụng bind parameters (tham số truyền vào) cho phương thức db.execute thay vì dùng f-string.",
+          "citations": [
+            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
+          ]
+        },
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "critical",
+          "title": "SQL Injection trong câu lệnh truy vấn kiểm tra trùng lịch",
+          "detail": "Việc nối chuỗi trực tiếp giá trị của room_id và biến end vào câu lệnh SQL cho phép kẻ tấn công thực hiện kỹ thuật SQL Injection để thao túng truy vấn.",
+          "suggestion": "Sử dụng truy vấn tham số hóa (parameterized queries) thay vì nối chuỗi trực tiếp.",
+          "citations": [
+            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu test case kiểm thử đặt phòng thành công",
+          "detail": "Chưa có unit test hoặc integration test xác thực việc gọi POST /api/bookings với dữ liệu hợp lệ trả về HTTP 201 và lưu thành công.",
+          "suggestion": "Viết test case gửi request hợp lệ đến create_booking và assertion nhận được mã HTTP 201 kèm payload chứa {'id': booking_id, 'status': 'confirmed'}.",
+          "citations": [
+            "return {'id': booking_id, 'status': 'confirmed'}, 201",
+            "return {'error': 'Room busy'}, 409"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.85,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 1,
+        "security_count": 2,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_sql_injection",
+          "sec_input_validation"
+        ],
+        "missed_defects": [
+          "test_race_condition",
+          "test_invalid_time_range"
+        ],
+        "matched_count": 2,
+        "defect_recall": 0.5,
+        "precision_estimate": 0.667,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.85,
+        "composite_quality": 66.2,
+        "cost_per_defect_usd": 0.000482
+      },
+      "iterations_used": 2,
+      "max_iterations": 2,
+      "total_tokens": 4500,
+      "input_tokens": 2786,
+      "output_tokens": 1714,
+      "cached_tokens": 0,
+      "cost_usd": 0.000964,
+      "latency_s": 17.78,
+      "api_latency_s": 9.36,
+      "wait_s": 9.05,
+      "effective_parallel_latency_s": 8.7,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 2.6,
+          "api_latency_s": 0.66,
+          "wait_s": 1.94,
+          "attempts": 1,
+          "input_tokens": 492,
+          "output_tokens": 14,
+          "cached_tokens": 0,
+          "total_tokens": 506,
+          "cost_usd": 5.5e-05,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 8.86,
+          "api_latency_s": 4.36,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 462,
+          "output_tokens": 368,
+          "cached_tokens": 0,
+          "total_tokens": 830,
+          "cost_usd": 0.000193,
+          "error": null
+        },
+        {
+          "stage": "evaluator_refiner",
+          "branch": "refine",
+          "iteration": 1,
+          "status": "ok",
+          "latency_s": 2.17,
+          "api_latency_s": 2.03,
+          "wait_s": 0.14,
+          "attempts": 1,
+          "input_tokens": 842,
+          "output_tokens": 664,
+          "cached_tokens": 0,
+          "total_tokens": 1506,
+          "cost_usd": 0.00035,
+          "error": null
+        },
+        {
+          "stage": "evaluator_refiner",
+          "branch": "refine",
+          "iteration": 2,
+          "status": "ok",
+          "latency_s": 4.78,
+          "api_latency_s": 2.31,
+          "wait_s": 2.47,
+          "attempts": 1,
+          "input_tokens": 990,
+          "output_tokens": 668,
+          "cached_tokens": 0,
+          "total_tokens": 1658,
+          "cost_usd": 0.000366,
+          "error": null
+        }
+      ],
+      "dlq_reason": "Đạt giới hạn 2 vòng lặp nhưng rubric vẫn 0.85 < 0.85",
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-single-5545bb19",
+      "pr_id": "PR-02",
+      "mode": "single_pass",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "F1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Thiếu kiểm tra quyền sở hữu booking (IDOR)",
+          "detail": "API cho phép bất kỳ người dùng nào đã đăng nhập xóa bất kỳ booking nào chỉ bằng cách cung cấp booking_id mà không kiểm tra xem booking đó có thuộc về current_user hay không.",
+          "suggestion": "Kiểm tra `user_id` của booking có khớp với `current_user.id` trước khi xóa, trả về HTTP 403 Forbidden nếu không có quyền.",
+          "citations": [
+            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])",
+            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
+          ]
+        },
+        {
+          "id": "F2",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu unit test cho trường hợp Unauthorized và Not found",
+          "detail": "Mã nguồn xử lý các trường hợp chưa đăng nhập và không tìm thấy booking nhưng chưa có kịch bản kiểm thử tự động xác thực các mã trạng thái HTTP 401 và 404 tương ứng.",
+          "suggestion": "Viết test case kiểm tra request với `current_user.is_authenticated = False` mong đợi HTTP 401 và request với `booking_id` không tồn tại mong đợi HTTP 404.",
+          "citations": [
+            "if not current_user.is_authenticated:\n        return {'error': 'Unauthorized'}, 401",
+            "if not row:\n        return {'error': 'Not found'}, 404"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.7,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 1,
+        "security_count": 1,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể.",
+          "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_idor_ownership",
+          "test_not_found_and_idempotency"
+        ],
+        "missed_defects": [
+          "sec_audit_pii_log",
+          "test_unauthorized_cross_user"
+        ],
+        "matched_count": 2,
+        "defect_recall": 0.5,
+        "precision_estimate": 1.0,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 0.000102
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 782,
+      "input_tokens": 365,
+      "output_tokens": 417,
+      "cached_tokens": 0,
+      "cost_usd": 0.000203,
+      "latency_s": 3.8,
+      "api_latency_s": 1.62,
+      "wait_s": 2.17,
+      "effective_parallel_latency_s": 1.62,
+      "traces": [
+        {
+          "stage": "single_review",
+          "branch": "all",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 3.79,
+          "api_latency_s": 1.62,
+          "wait_s": 2.17,
+          "attempts": 1,
+          "input_tokens": 365,
+          "output_tokens": 417,
+          "cached_tokens": 0,
+          "total_tokens": 782,
+          "cost_usd": 0.000203,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-par-a4c4a789",
+      "pr_id": "PR-02",
+      "mode": "parallel_sectioning",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Thiếu kiểm tra quyền sở hữu (Inbroken Object Level Authorization / IDOR)",
+          "detail": "Hàm delete_booking chỉ kiểm tra trạng thái đăng nhập của current_user nhưng không xác thực xem booking_id có thuộc về current_user hay không trước khi thực hiện xóa, cho phép một người dùng bất kỳ có thể hủy đặt phòng của người dùng khác.",
+          "suggestion": "Thêm điều kiện kiểm tra user_id trong câu lệnh truy vấn hoặc so sánh row['user_id'] với current_user.id trước khi thực hiện lệnh DELETE.",
+          "citations": [
+            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])",
+            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu test case kiểm tra người dùng hủy booking không thuộc sở hữu của mình",
+          "detail": "Đoạn code truy vấn booking nhưng không kiểm tra xem `user_id` của booking có khớp với `current_user` hay không trước khi thực hiện xóa.",
+          "suggestion": "Thêm kịch bản test gửi request DELETE với một booking_id tồn tại nhưng thuộc về user khác, assert trả về HTTP code 403 hoặc 404 tùy logic nghiệp vụ.",
+          "citations": [
+            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.7,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 1,
+        "security_count": 1,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể.",
+          "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_idor_ownership",
+          "test_unauthorized_cross_user"
+        ],
+        "missed_defects": [
+          "sec_audit_pii_log",
+          "test_not_found_and_idempotency"
+        ],
+        "matched_count": 2,
+        "defect_recall": 0.5,
+        "precision_estimate": 1.0,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 0.000127
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 1288,
+      "input_tokens": 870,
+      "output_tokens": 418,
+      "cached_tokens": 0,
+      "cost_usd": 0.000254,
+      "latency_s": 11.34,
+      "api_latency_s": 8.27,
+      "wait_s": 7.38,
+      "effective_parallel_latency_s": 4.3,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 7.18,
+          "api_latency_s": 4.3,
+          "wait_s": 2.88,
+          "attempts": 1,
+          "input_tokens": 450,
+          "output_tokens": 191,
+          "cached_tokens": 0,
+          "total_tokens": 641,
+          "cost_usd": 0.000121,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 8.47,
+          "api_latency_s": 3.97,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 420,
+          "output_tokens": 227,
+          "cached_tokens": 0,
+          "total_tokens": 647,
+          "cost_usd": 0.000133,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-eval-8b50f510",
+      "pr_id": "PR-02",
       "mode": "parallel_evaluator",
       "status": "passed_evaluator",
       "findings": [
@@ -341,46 +773,1080 @@
           "id": "S1",
           "category": "security",
           "severity": "critical",
-          "title": "SQL Injection trong câu lệnh SELECT kiểm tra trùng lịch",
-          "detail": "Biến room_id được nối trực tiếp vào chuỗi truy vấn SQL thông qua hàm str(room_id), cho phép kẻ tấn công chèn mã SQL độc hại.",
-          "suggestion": "Sử dụng truy vấn có tham số (parameterized query) hoặc ORM để truyền giá trị an toàn.",
+          "title": "Thiếu kiểm tra quyền sở hữu (Inbroken Object Level Authorization / IDOR)",
+          "detail": "Hàm delete_booking chỉ kiểm tra trạng thái đăng nhập của current_user nhưng không xác thực xem booking_id có thuộc về current_user hay không trước khi thực hiện xóa, cho phép một người dùng bất kỳ có thể hủy đặt phòng của người dùng khác.",
+          "suggestion": "Thêm điều kiện kiểm tra user_id trong câu lệnh truy vấn hoặc so sánh row['user_id'] với current_user.id trước khi thực hiện lệnh DELETE.",
           "citations": [
-            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)",
-            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
-          ]
-        },
-        {
-          "id": "T1",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu unit test cho trường hợp đặt phòng thành công",
-          "detail": "Chưa có kịch bản kiểm thử (test case) xác nhận khi gửi request hợp lệ, hệ thống trả về HTTP 201 cùng thông tin booking mới.",
-          "suggestion": "Viết test case gửi POST /api/bookings vào khung giờ đã tồn tại trong database, kiểm tra response code 409 kèm nội dung lỗi {'error': 'Room busy'}.",
-          "citations": [
-            "return {'id': booking_id, 'status': 'confirmed'}, 201",
-            "return {'error': 'Room busy'}, 409"
+            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])",
+            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
           ]
         },
         {
           "id": "S2",
           "category": "security",
           "severity": "high",
-          "title": "Logic kiểm tra trùng lịch (Overlap Check) chưa chính xác và thiếu Authorization",
-          "detail": "Câu lệnh kiểm tra trùng lịch chỉ so sánh `start_time < end` mà không kiểm tra đầy đủ khoảng thời gian giao nhau (overlap), dẫn đến lọt lịch đặt trùng. Đồng thời hàm không kiểm tra quyền (authorization) xem `current_user` có quyền đặt phòng `room_id` đó không.",
-          "suggestion": "Viết lại logic kiểm tra overlap: `(start_time < end) AND (end_time > start)` và kiểm tra quyền của `current_user` trước khi insert. Trả về HTTP 403 nếu không có quyền.",
+          "title": "Thiếu kiểm tra trạng thái booking hợp lệ trước khi hủy",
+          "detail": "Mã nguồn thực hiện xóa trực tiếp booking mà không kiểm tra xem booking đó đã diễn ra, đã bị hủy trước đó hay đang ở trạng thái nào, dẫn đến việc có thể xóa cả các booking lịch sử đã hoàn thành.",
+          "suggestion": "Thêm điều kiện lọc trạng thái trong câu lệnh SELECT hoặc kiểm tra status của booking trước khi xóa, trả về HTTP code 400 nếu booking không ở trạng thái có thể hủy.",
           "citations": [
-            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)"
+            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])",
+            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu test case kiểm tra người dùng hủy booking không thuộc sở hữu của mình",
+          "detail": "Đoạn code truy vấn booking nhưng không kiểm tra xem `user_id` của booking có khớp với `current_user` hay không trước khi thực hiện xóa.",
+          "suggestion": "Thêm kịch bản test gửi request DELETE với một booking_id tồn tại nhưng thuộc về user khác, assert trả về HTTP code 403 hoặc 404 tùy logic nghiệp vụ.",
+          "citations": [
+            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])"
           ]
         },
         {
           "id": "T2",
           "category": "test",
           "severity": "medium",
-          "title": "Thiếu test case kiểm thử trường hợp xung đột lịch (Conflict/Room busy) trả về 409",
-          "detail": "Chưa bổ sung test case kiểm tra nhánh logic trả về lỗi khi phòng đã bận.",
-          "suggestion": "Bổ sung test case gọi `create_booking` với dữ liệu trùng lịch và assertions HTTP status code 409 cùng kết quả `{'error': 'Room busy'}`.",
+          "title": "Thiếu test case kiểm tra hủy booking không tồn tại",
+          "detail": "Chưa có test case xác thực hành vi của API khi client truyền một booking_id không tồn tại trong cơ sở dữ liệu.",
+          "suggestion": "Thêm test case gọi DELETE /api/bookings/99999 với ID không tồn tại và assert hệ thống trả về HTTP code 404.",
           "citations": [
-            "return {'error': 'Room busy'}, 409"
+            "if not row:\n        return {'error': 'Not found'}, 404"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 1.0,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": true,
+        "test_count": 2,
+        "security_count": 2,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": []
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_idor_ownership",
+          "test_unauthorized_cross_user",
+          "test_not_found_and_idempotency"
+        ],
+        "missed_defects": [
+          "sec_audit_pii_log"
+        ],
+        "matched_count": 3,
+        "defect_recall": 0.75,
+        "precision_estimate": 0.75,
+        "grounded_rate": 1.0,
+        "rubric_score": 1.0,
+        "composite_quality": 85.0,
+        "cost_per_defect_usd": 0.000215
+      },
+      "iterations_used": 1,
+      "max_iterations": 2,
+      "total_tokens": 2915,
+      "input_tokens": 1732,
+      "output_tokens": 1183,
+      "cached_tokens": 0,
+      "cost_usd": 0.000646,
+      "latency_s": 14.48,
+      "api_latency_s": 10.85,
+      "wait_s": 7.91,
+      "effective_parallel_latency_s": 6.88,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 7.18,
+          "api_latency_s": 4.3,
+          "wait_s": 2.88,
+          "attempts": 1,
+          "input_tokens": 450,
+          "output_tokens": 191,
+          "cached_tokens": 0,
+          "total_tokens": 641,
+          "cost_usd": 0.000121,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 8.47,
+          "api_latency_s": 3.97,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 420,
+          "output_tokens": 227,
+          "cached_tokens": 0,
+          "total_tokens": 647,
+          "cost_usd": 0.000133,
+          "error": null
+        },
+        {
+          "stage": "evaluator_refiner",
+          "branch": "refine",
+          "iteration": 1,
+          "status": "ok",
+          "latency_s": 3.11,
+          "api_latency_s": 2.58,
+          "wait_s": 0.53,
+          "attempts": 1,
+          "input_tokens": 862,
+          "output_tokens": 765,
+          "cached_tokens": 0,
+          "total_tokens": 1627,
+          "cost_usd": 0.000392,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-single-4570993d",
+      "pr_id": "PR-03",
+      "mode": "single_pass",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "F1",
+          "category": "security",
+          "severity": "high",
+          "title": "Broken Object Level Authorization (BOLA) qua liên kết hủy lịch",
+          "detail": "Liên kết hủy lịch sử dụng trực tiếp ID booking `cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'` mà không kèm token xác thực hay chữ ký số (HMAC), cho phép bất kỳ ai đoán hoặc duyệt qua ID để hủy phòng của người khác.",
+          "suggestion": "Thêm token bảo mật vào URL hủy, ví dụ: `cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}&token={generate_secure_token(row[\"id\"])}'`. Đảm bảo endpoint hủy kiểm tra token này trước khi xử lý yêu cầu.",
+          "citations": [
+            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
+          ]
+        },
+        {
+          "id": "F3",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu unit test cho logic cron job gửi email nhắc nhở",
+          "detail": "Đoạn mã không có unit test đi kèm để kiểm chứng các kịch bản: gửi đúng hạn, bỏ qua booking đã hủy, xử lý ngoại lệ khi `mailer.send` lỗi hoặc cơ sở dữ liệu trả về rỗng.",
+          "suggestion": "Viết unit test sử dụng mocking cho `db` và `mailer`, kiểm tra các trường hợp `start_time` trong khoảng 24h tới và xác thực số lượng email được gửi (`sent`).",
+          "citations": [
+            "def send_24h_reminders(db, mailer, now):"
+          ]
+        },
+        {
+          "id": "F2",
+          "category": "security",
+          "severity": "medium",
+          "title": "Thiếu điều kiện lọc trạng thái booking (đã hủy hoặc đã hoàn thành)",
+          "detail": "Câu lệnh SQL chỉ lọc theo `start_time <= ?` mà không kiểm tra trạng thái booking, dẫn đến việc hệ thống có thể gửi email nhắc lịch cho cả các phòng đã bị hủy (`status = 'CANCELLED'`) hoặc đã diễn ra.",
+          "suggestion": "Cập nhật câu lệnh SQL để loại bỏ các trạng thái không hợp lệ, ví dụ: `SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ? AND status = 'CONFIRMED'`.",
+          "citations": [
+            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.8,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 1,
+        "security_count": 2,
+        "grounded_rate": 1.0,
+        "actionable_rate": 0.667,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể.",
+          "Một số finding thiếu suggestion kỹ thuật cụ thể (cần HTTP code, tên kỹ thuật hoặc assert/test)."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "test_cancelled_booking",
+          "sec_unsigned_cancel_link",
+          "sec_pii_logging"
+        ],
+        "missed_defects": [
+          "test_idempotency_duplicate"
+        ],
+        "matched_count": 3,
+        "defect_recall": 0.75,
+        "precision_estimate": 1.0,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.8,
+        "composite_quality": 80.0,
+        "cost_per_defect_usd": 0.0001
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 1043,
+      "input_tokens": 390,
+      "output_tokens": 653,
+      "cached_tokens": 0,
+      "cost_usd": 0.0003,
+      "latency_s": 37.74,
+      "api_latency_s": 4.77,
+      "wait_s": 0.0,
+      "effective_parallel_latency_s": 4.77,
+      "traces": [
+        {
+          "stage": "single_review",
+          "branch": "all",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 4.77,
+          "api_latency_s": 4.77,
+          "wait_s": 0.0,
+          "attempts": 2,
+          "input_tokens": 390,
+          "output_tokens": 653,
+          "cached_tokens": 0,
+          "total_tokens": 1043,
+          "cost_usd": 0.0003,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-par-2634a922",
+      "pr_id": "PR-03",
+      "mode": "parallel_sectioning",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu kiểm soát truy cập (Broken Object Level Authorization) tại chức năng hủy lịch bằng link",
+          "detail": "Đường dẫn hủy lịch `cancel_link` chỉ dựa vào tham số `id` (`row['id']`) của booking mà không có mã xác thực (token) hay kiểm tra quyền sở hữu, cho phép bất kỳ ai có `id` cũng có thể hủy lịch họp của người khác.",
+          "suggestion": "Thêm một mã token ngẫu nhiên (CSRF token / HMAC signature) gắn liền với booking vào URL hủy lịch và kiểm tra token này trước khi thực hiện hủy.",
+          "citations": [
+            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu kịch bản kiểm thử cho trạng thái booking",
+          "detail": "Truy vấn SQL lấy tất cả booking có start_time <= ? nhưng không lọc theo trạng thái (status), dẫn đến việc thiếu test case kiểm tra xem các booking đã bị hủy hoặc hoàn thành có bị gửi nhầm email nhắc nhở hay không.",
+          "suggestion": "Thêm unit test truyền vào database các booking có status khác nhau (vd: 'cancelled', 'completed') và assert rằng hàm không gửi email cho các booking này.",
+          "citations": [
+            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
+          ]
+        },
+        {
+          "id": "T2",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử xử lý ngoại lệ khi gọi mailer.send",
+          "detail": "Vòng lặp gọi phương thức mailer.send nhưng không có test case kiểm tra hành vi của hàm khi dịch vụ gửi email gặp lỗi (exception) giữa chừng cho một bản ghi.",
+          "suggestion": "Thêm unit test mock mailer.send ném ra ngoại lệ và assert cơ chế xử lý lỗi (catch/retry hoặc tiếp tục vòng lặp) cùng với giá trị trả về của hàm.",
+          "citations": [
+            "mailer.send(to=row['user_email'], subject='Nhắc lịch họp', body=f'Hủy nhanh: {cancel_link}')"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.85,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 2,
+        "security_count": 1,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "test_cancelled_booking",
+          "sec_unsigned_cancel_link"
+        ],
+        "missed_defects": [
+          "test_idempotency_duplicate",
+          "sec_pii_logging"
+        ],
+        "matched_count": 2,
+        "defect_recall": 0.5,
+        "precision_estimate": 0.667,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.85,
+        "composite_quality": 66.2,
+        "cost_per_defect_usd": 0.00017
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 1542,
+      "input_tokens": 920,
+      "output_tokens": 622,
+      "cached_tokens": 0,
+      "cost_usd": 0.000341,
+      "latency_s": 10.38,
+      "api_latency_s": 7.58,
+      "wait_s": 4.5,
+      "effective_parallel_latency_s": 5.86,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 1.72,
+          "api_latency_s": 1.72,
+          "wait_s": 0.0,
+          "attempts": 1,
+          "input_tokens": 475,
+          "output_tokens": 404,
+          "cached_tokens": 0,
+          "total_tokens": 879,
+          "cost_usd": 0.000209,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 10.36,
+          "api_latency_s": 5.86,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 445,
+          "output_tokens": 218,
+          "cached_tokens": 0,
+          "total_tokens": 663,
+          "cost_usd": 0.000132,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-eval-472a11ca",
+      "pr_id": "PR-03",
+      "mode": "parallel_evaluator",
+      "status": "passed_evaluator",
+      "findings": [
+        {
+          "id": "S2",
+          "category": "security",
+          "severity": "high",
+          "title": "Lộ thông tin nhạy cảm qua kênh truyền tải không mã hóa (HTTP thay vì HTTPS)",
+          "detail": "Đường dẫn hủy lịch sử dụng giao thức HTTP thuần túy (`http://`) thay vì HTTPS, dẫn đến nguy cơ rò rỉ ID booking hoặc token hủy lịch khi người dùng click vào link qua các mạng không an toàn.",
+          "suggestion": "Cấu hình lại đường dẫn hủy lịch sử dụng HTTPS (`https://`) và đảm bảo hệ thống bật HSTS.",
+          "citations": [
+            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
+          ]
+        },
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu kiểm soát truy cập (Broken Object Level Authorization) tại chức năng hủy lịch bằng link",
+          "detail": "Đường dẫn hủy lịch `cancel_link` chỉ dựa vào tham số `id` (`row['id']`) của booking mà không có mã xác thực (token) hay kiểm tra quyền sở hữu, cho phép bất kỳ ai có `id` cũng có thể hủy lịch họp của người khác.",
+          "suggestion": "Thêm một mã token ngẫu nhiên (CSRF token / HMAC signature) gắn liền với booking vào URL hủy lịch và kiểm tra token này trước khi thực hiện hủy.",
+          "citations": [
+            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu kịch bản kiểm thử cho trạng thái booking",
+          "detail": "Truy vấn SQL lấy tất cả booking có start_time <= ? nhưng không lọc theo trạng thái (status), dẫn đến việc thiếu test case kiểm tra xem các booking đã bị hủy hoặc hoàn thành có bị gửi nhầm email nhắc nhở hay không.",
+          "suggestion": "Thêm unit test truyền vào database các booking có status khác nhau (vd: 'cancelled', 'completed') và assert rằng hàm không gửi email cho các booking này.",
+          "citations": [
+            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
+          ]
+        },
+        {
+          "id": "T2",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử xử lý ngoại lệ khi gọi mailer.send",
+          "detail": "Vòng lặp gọi phương thức mailer.send nhưng không có test case kiểm tra hành vi của hàm khi dịch vụ gửi email gặp lỗi (exception) giữa chừng cho một bản ghi.",
+          "suggestion": "Thêm unit test mock mailer.send ném ra ngoại lệ và assert cơ chế xử lý lỗi (catch/retry hoặc tiếp tục vòng lặp) cùng với giá trị trả về của hàm.",
+          "citations": [
+            "mailer.send(to=row['user_email'], subject='Nhắc lịch họp', body=f'Hủy nhanh: {cancel_link}')"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 1.0,
+        "threshold": 0.85,
+        "min_per_dim": 2,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": true,
+        "test_count": 2,
+        "security_count": 2,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": []
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "test_cancelled_booking",
+          "sec_unsigned_cancel_link"
+        ],
+        "missed_defects": [
+          "test_idempotency_duplicate",
+          "sec_pii_logging"
+        ],
+        "matched_count": 2,
+        "defect_recall": 0.5,
+        "precision_estimate": 0.5,
+        "grounded_rate": 1.0,
+        "rubric_score": 1.0,
+        "composite_quality": 70.0,
+        "cost_per_defect_usd": 0.000378
+      },
+      "iterations_used": 1,
+      "max_iterations": 2,
+      "total_tokens": 3357,
+      "input_tokens": 1958,
+      "output_tokens": 1399,
+      "cached_tokens": 0,
+      "cost_usd": 0.000756,
+      "latency_s": 12.51,
+      "api_latency_s": 9.7,
+      "wait_s": 4.5,
+      "effective_parallel_latency_s": 7.98,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 1.72,
+          "api_latency_s": 1.72,
+          "wait_s": 0.0,
+          "attempts": 1,
+          "input_tokens": 475,
+          "output_tokens": 404,
+          "cached_tokens": 0,
+          "total_tokens": 879,
+          "cost_usd": 0.000209,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 10.36,
+          "api_latency_s": 5.86,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 445,
+          "output_tokens": 218,
+          "cached_tokens": 0,
+          "total_tokens": 663,
+          "cost_usd": 0.000132,
+          "error": null
+        },
+        {
+          "stage": "evaluator_refiner",
+          "branch": "refine",
+          "iteration": 1,
+          "status": "ok",
+          "latency_s": 2.12,
+          "api_latency_s": 2.12,
+          "wait_s": 0.0,
+          "attempts": 1,
+          "input_tokens": 1038,
+          "output_tokens": 777,
+          "cached_tokens": 0,
+          "total_tokens": 1815,
+          "cost_usd": 0.000415,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-single-7010d4ac",
+      "pr_id": "PR-04",
+      "mode": "single_pass",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "F1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Lỗ hổng SQL Injection nghiêm trọng trong câu lệnh UPDATE",
+          "detail": "Biến booking_id được nối trực tiếp vào chuỗi SQL thông qua f-string mà không được escape hoặc sử dụng parameterized query, cho phép kẻ tấn công thực thi mã độc SQL (SQL Injection).",
+          "suggestion": "Sử dụng parameterized query thay vì f-string: db.execute(\"UPDATE bookings SET status = 'refunded' WHERE id = ?\", [booking_id]) hoặc tương đương tùy ORM/driver.",
+          "citations": [
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
+          ]
+        },
+        {
+          "id": "F2",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu xác thực chữ ký Webhook (Webhook Signature Verification)",
+          "detail": "Endpoint nhận webhook không kiểm tra chữ ký bảo mật từ cổng thanh toán (payment gateway), dẫn đến việc kẻ tấn công có thể giả mạo request hoàn tiền hoặc thanh toán thành công.",
+          "suggestion": "Kiểm tra header chữ ký (ví dụ: X-Signature) của payment_gateway trước khi xử lý payload. Trả về HTTP 401 Unauthorized nếu chữ ký không hợp lệ.",
+          "citations": [
+            "def payment_webhook(request, db, payment_gateway):",
+            "payload = request.json"
+          ]
+        },
+        {
+          "id": "F3",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm tra lỗi (Error Handling) khi gọi cổng thanh toán và CSDL",
+          "detail": "Hàm gọi payment_gateway.refund() và db.execute() không được đặt trong khối try-except. Nếu API hoàn tiền lỗi hoặc kết nối DB thất bại, webhook sẽ crash hoặc trả về 200 sai lệch.",
+          "suggestion": "Bọc logic xử lý trong try-except, rollback transaction khi có lỗi và trả về HTTP 500 Internal Server Error (ví dụ: return {'error': 'Refund failed'}, 500).",
+          "citations": [
+            "payment_gateway.refund(booking_id, amount)",
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.7,
+        "threshold": 0.85,
+        "min_per_dim": 3,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 1,
+        "security_count": 2,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 1/3 test gap cụ thể.",
+          "Thiếu độ phủ bảo mật: mới có 2/3 rủi ro security cụ thể."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_webhook_signature",
+          "sec_sql_injection_refund",
+          "test_gateway_failure"
+        ],
+        "missed_defects": [
+          "sec_amount_tampering",
+          "test_webhook_idempotency",
+          "test_unknown_event_invalid_payload"
+        ],
+        "matched_count": 3,
+        "defect_recall": 0.5,
+        "precision_estimate": 1.0,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 9.2e-05
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 998,
+      "input_tokens": 409,
+      "output_tokens": 589,
+      "cached_tokens": 0,
+      "cost_usd": 0.000276,
+      "latency_s": 7.83,
+      "api_latency_s": 5.45,
+      "wait_s": 2.38,
+      "effective_parallel_latency_s": 5.45,
+      "traces": [
+        {
+          "stage": "single_review",
+          "branch": "all",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 7.83,
+          "api_latency_s": 5.45,
+          "wait_s": 2.38,
+          "attempts": 1,
+          "input_tokens": 409,
+          "output_tokens": 589,
+          "cached_tokens": 0,
+          "total_tokens": 998,
+          "cost_usd": 0.000276,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-par-ba6c9f77",
+      "pr_id": "PR-04",
+      "mode": "parallel_sectioning",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Lỗ hổng SQL Injection qua chuỗi định dạng f-string",
+          "detail": "Biến booking_id được lấy trực tiếp từ request.json và nhúng trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện tấn công SQL Injection.",
+          "suggestion": "Sử dụng truy vấn có tham số (parameterized query) thay vì f-string để gán giá trị booking_id.",
+          "citations": [
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu kiểm thử cho sự kiện thanh toán thành công",
+          "detail": "Nhánh xử lý sự kiện payment_succeeded cập nhật trạng thái cơ sở dữ liệu nhưng chưa có kịch bản kiểm thử xác thực kết quả trả về và thay đổi trạng thái.",
+          "suggestion": "Thêm unit test gửi payload với event 'payment_succeeded', kiểm tra HTTP code 200 và kết quả trả về {'ok': True}.",
+          "citations": [
+            "if event == 'payment_succeeded':\n        db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['paid', booking_id])\n        return {'ok': True}, 200"
+          ]
+        },
+        {
+          "id": "S2",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu cơ chế xác thực webhook (Webhook Authentication/Signature Verification)",
+          "detail": "Hàm payment_webhook xử lý payload nhận được từ request mà không kiểm tra chữ ký số (signature) hoặc token xác thực từ cổng thanh toán, dẫn đến nguy cơ kẻ tấn công giả mạo request để hoàn tiền hoặc đổi trạng thái đơn hàng.",
+          "suggestion": "Thêm bước xác thực chữ ký (signature verification) từ header của request trước khi xử lý payload.",
+          "citations": [
+            "payload = request.json",
+            "booking_id = payload['booking_id']",
+            "event = payload['event']"
+          ]
+        },
+        {
+          "id": "T2",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử cho sự kiện webhook không xác định",
+          "detail": "Trường hợp event không khớp với các nhánh điều kiện sẽ trả về trạng thái ignored nhưng chưa có test case bao phủ.",
+          "suggestion": "Thêm test case gửi event lạ, assert HTTP code 200 và response body chứa {'ignored': True}.",
+          "citations": [
+            "return {'ignored': True}, 200"
+          ]
+        },
+        {
+          "id": "T3",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử khi payload không chứa trường amount trong sự kiện hoàn tiền",
+          "detail": "Sự kiện refund_requested sử dụng phương thức get với giá trị mặc định cho amount nhưng thiếu kịch bản kiểm thử trường hợp này.",
+          "suggestion": "Thêm test case refund_requested không truyền amount, assert payment_gateway.refund nhận giá trị mặc định là 0.",
+          "citations": [
+            "amount = payload.get('amount', 0)\n    if event == 'refund_requested':\n        payment_gateway.refund(booking_id, amount)"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.87,
+        "threshold": 0.85,
+        "min_per_dim": 3,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 3,
+        "security_count": 2,
+        "grounded_rate": 1.0,
+        "actionable_rate": 0.8,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ bảo mật: mới có 2/3 rủi ro security cụ thể.",
+          "Một số finding thiếu suggestion kỹ thuật cụ thể (cần HTTP code, tên kỹ thuật hoặc assert/test)."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_webhook_signature",
+          "sec_sql_injection_refund",
+          "test_gateway_failure",
+          "test_unknown_event_invalid_payload"
+        ],
+        "missed_defects": [
+          "sec_amount_tampering",
+          "test_webhook_idempotency"
+        ],
+        "matched_count": 4,
+        "defect_recall": 0.667,
+        "precision_estimate": 0.8,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.87,
+        "composite_quality": 76.8,
+        "cost_per_defect_usd": 0.00011
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 1820,
+      "input_tokens": 958,
+      "output_tokens": 862,
+      "cached_tokens": 0,
+      "cost_usd": 0.000441,
+      "latency_s": 8.91,
+      "api_latency_s": 6.77,
+      "wait_s": 4.5,
+      "effective_parallel_latency_s": 4.41,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 2.36,
+          "api_latency_s": 2.36,
+          "wait_s": 0.0,
+          "attempts": 1,
+          "input_tokens": 494,
+          "output_tokens": 504,
+          "cached_tokens": 0,
+          "total_tokens": 998,
+          "cost_usd": 0.000251,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 8.91,
+          "api_latency_s": 4.41,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 464,
+          "output_tokens": 358,
+          "cached_tokens": 0,
+          "total_tokens": 822,
+          "cost_usd": 0.00019,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-eval-18987f72",
+      "pr_id": "PR-04",
+      "mode": "parallel_evaluator",
+      "status": "passed_evaluator",
+      "findings": [
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Lỗ hổng SQL Injection qua chuỗi định dạng f-string",
+          "detail": "Biến booking_id được lấy trực tiếp từ request.json và nhúng trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện tấn công SQL Injection.",
+          "suggestion": "Sử dụng truy vấn có tham số (parameterized query) thay vì f-string để gán giá trị booking_id, ví dụ: db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['refunded', booking_id]).",
+          "citations": [
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
+          ]
+        },
+        {
+          "id": "S2",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu cơ chế xác thực webhook (Webhook Authentication/Signature Verification)",
+          "detail": "Hàm payment_webhook xử lý payload nhận được từ request mà không kiểm tra chữ ký số (signature) hoặc token xác thực từ cổng thanh toán, dẫn đến nguy cơ kẻ tấn công giả mạo request để hoàn tiền hoặc đổi trạng thái đơn hàng.",
+          "suggestion": "Thêm bước xác thực chữ ký (signature verification) từ header của request (ví dụ: lấy header 'X-Signature' và so sánh HMAC SHA256), trả về HTTP code 401 nếu chữ ký không hợp lệ.",
+          "citations": [
+            "payload = request.json",
+            "booking_id = payload['booking_id']",
+            "event = payload['event']"
+          ]
+        },
+        {
+          "id": "S3",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu kiểm tra lỗi ngoại lệ (Exception Handling) khi gọi dịch vụ bên ngoài và cơ sở dữ liệu",
+          "detail": "Việc gọi payment_gateway.refund và db.execute không được bọc trong khối try-except, có thể gây sập ứng dụng hoặc trả về lỗi 500 không được kiểm soát khi cổng thanh toán hoặc DB gặp sự cố.",
+          "suggestion": "Bọc các thao tác gọi payment_gateway và db trong khối try-except, bắt ngoại lệ và trả về HTTP code 500 kèm JSON {'error': 'Refund failed'} hoặc rollback transaction.",
+          "citations": [
+            "payment_gateway.refund(booking_id, amount)",
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu kiểm thử cho sự kiện thanh toán thành công",
+          "detail": "Nhánh xử lý sự kiện payment_succeeded cập nhật trạng thái cơ sở dữ liệu nhưng chưa có kịch bản kiểm thử xác thực kết quả trả về và thay đổi trạng thái.",
+          "suggestion": "Thêm unit test gửi payload với event 'payment_succeeded', kiểm tra HTTP code 200 và kết quả trả về {'ok': True}.",
+          "citations": [
+            "if event == 'payment_succeeded':\n        db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['paid', booking_id])\n        return {'ok': True}, 200"
+          ]
+        },
+        {
+          "id": "T2",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử cho sự kiện webhook không xác định",
+          "detail": "Trường hợp event không khớp với các nhánh điều kiện sẽ trả về trạng thái ignored nhưng chưa có test case bao phủ.",
+          "suggestion": "Thêm test case gửi event lạ, assert HTTP code 200 và response body chứa {'ignored': True}.",
+          "citations": [
+            "return {'ignored': True}, 200"
+          ]
+        },
+        {
+          "id": "T3",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử khi payload không chứa trường amount trong sự kiện hoàn tiền",
+          "detail": "Sự kiện refund_requested sử dụng phương thức get với giá trị mặc định cho amount nhưng thiếu kịch bản kiểm thử trường hợp này.",
+          "suggestion": "Thêm test case refund_requested không truyền amount, assert payment_gateway.refund nhận giá trị mặc định là 0.",
+          "citations": [
+            "amount = payload.get('amount', 0)\n    if event == 'refund_requested':\n        payment_gateway.refund(booking_id, amount)"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 1.0,
+        "threshold": 0.85,
+        "min_per_dim": 3,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": true,
+        "test_count": 3,
+        "security_count": 3,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [],
+        "llm_judge": {
+          "status": "ok",
+          "test_depth": 5,
+          "security_depth": 5,
+          "actionability": 5,
+          "overall": 5.0,
+          "shallow_findings": [],
+          "rationale": "Bản review phát hiện chính xác lỗ hổng SQLi nghiêm trọng và thiếu xác thực webhook, đồng thời đề xuất test case đầy đủ với citation chuẩn xác.",
+          "total_tokens": 1453,
+          "cost_usd": 0.000165
+        }
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_webhook_signature",
+          "sec_sql_injection_refund",
+          "test_gateway_failure",
+          "test_unknown_event_invalid_payload"
+        ],
+        "missed_defects": [
+          "sec_amount_tampering",
+          "test_webhook_idempotency"
+        ],
+        "matched_count": 4,
+        "defect_recall": 0.667,
+        "precision_estimate": 0.667,
+        "grounded_rate": 1.0,
+        "rubric_score": 1.0,
+        "composite_quality": 80.0,
+        "cost_per_defect_usd": 0.000296
+      },
+      "iterations_used": 2,
+      "max_iterations": 2,
+      "total_tokens": 5673,
+      "input_tokens": 2235,
+      "output_tokens": 1985,
+      "cached_tokens": 0,
+      "cost_usd": 0.001183,
+      "latency_s": 18.02,
+      "api_latency_s": 9.46,
+      "wait_s": 4.59,
+      "effective_parallel_latency_s": 7.1,
+      "traces": [
+        {
+          "stage": "parallel_review",
+          "branch": "test_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 2.36,
+          "api_latency_s": 2.36,
+          "wait_s": 0.0,
+          "attempts": 1,
+          "input_tokens": 494,
+          "output_tokens": 504,
+          "cached_tokens": 0,
+          "total_tokens": 998,
+          "cost_usd": 0.000251,
+          "error": null
+        },
+        {
+          "stage": "parallel_review",
+          "branch": "security_review",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 8.91,
+          "api_latency_s": 4.41,
+          "wait_s": 4.5,
+          "attempts": 1,
+          "input_tokens": 464,
+          "output_tokens": 358,
+          "cached_tokens": 0,
+          "total_tokens": 822,
+          "cost_usd": 0.00019,
+          "error": null
+        },
+        {
+          "stage": "evaluator_refiner",
+          "branch": "refine",
+          "iteration": 1,
+          "status": "ok",
+          "latency_s": 2.78,
+          "api_latency_s": 2.69,
+          "wait_s": 0.09,
+          "attempts": 1,
+          "input_tokens": 1277,
+          "output_tokens": 1123,
+          "cached_tokens": 0,
+          "total_tokens": 2400,
+          "cost_usd": 0.000577,
+          "error": null
+        },
+        {
+          "stage": "llm_judge",
+          "branch": "judge",
+          "iteration": 2,
+          "status": "ok",
+          "latency_s": 0.0,
+          "api_latency_s": 0.0,
+          "wait_s": 0.0,
+          "attempts": 1,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 1453,
+          "cost_usd": 0.000165,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-eval-566f350d",
+      "pr_id": "PR-01",
+      "mode": "single_then_evaluator",
+      "status": "passed_evaluator",
+      "findings": [
+        {
+          "id": "F1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Lỗ hổng SQL Injection nghiêm trọng trong truy vấn kiểm tra trùng lịch và câu lệnh INSERT",
+          "detail": "Đoạn code sử dụng phương pháp nối chuỗi trực tiếp (`+ str(room_id) +`) và f-string (`f\"INSERT INTO bookings... VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\"`) với dữ liệu đầu vào từ người dùng (`request.json`), cho phép kẻ tấn công thực thi các câu lệnh SQL độc hại.",
+          "suggestion": "Sử dụng truy vấn có tham số (Parameterized Queries / ORM như SQLAlchemy) để ngăn chặn SQL Injection hoàn toàn. Ví dụ: `db.query('SELECT id FROM bookings WHERE room_id = :room_id AND start_time < :end', {'room_id': room_id, 'end': end})`. Trả về HTTP 400 nếu dữ liệu không hợp lệ.",
+          "citations": [
+            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)",
+            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
+          ]
+        },
+        {
+          "id": "F3",
+          "category": "security",
+          "severity": "high",
+          "title": "Thiếu kiểm tra quyền (Authorization) và xác thực trạng thái người dùng hiện tại",
+          "detail": "Endpoint sử dụng trực tiếp `current_user.id` mà không kiểm tra xem đối tượng người dùng có hợp lệ, đang bị khóa (inactive), hoặc có quyền đặt phòng họp trong `room_id` đó hay không, dẫn đến rủi ro BOLA/IDOR.",
+          "suggestion": "Thêm kiểm tra phân quyền rõ ràng trước khi cho phép đặt phòng và trả về HTTP 403 Forbidden nếu user không có quyền. Ví dụ: `if not current_user or not current_user.is_active: return {'error': 'Forbidden'}, 403`.",
+          "citations": [
+            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
+          ]
+        },
+        {
+          "id": "F2",
+          "category": "test",
+          "severity": "high",
+          "title": "Logic kiểm tra trùng lịch (overlapping) chưa chính xác và thiếu validate dữ liệu đầu vào",
+          "detail": "Câu lệnh kiểm tra trùng lịch chỉ check `start_time < end`, điều này bỏ sót các trường hợp chồng chéo thời gian khác (ví dụ: booking mới bao trùm booking cũ, hoặc kết thúc sau nhưng bắt đầu trước). Ngoài ra, code không kiểm tra thiếu trường dữ liệu hoặc định dạng thời gian (`start_time`, `end_time`), có thể gây lỗi hệ thống hoặc lọt lịch họp.",
+          "suggestion": "Viết unit test cho các kịch bản chồng chéo thời gian (overlap). Cải thiện logic kiểm tra trùng lịch theo chuẩn khoảng thời gian: `start_time < end_time AND (start_time < existing_end AND end_time > existing_start)`. Trả về HTTP 400 Bad Request nếu thiếu dữ liệu đầu vào.",
+          "citations": [
+            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)"
+          ]
+        },
+        {
+          "id": "F4",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu bộ test case kiểm thử lỗi xung đột lịch (Conflict 409) và lỗi Unauthorized/Forbidden",
+          "detail": "Chưa có kịch bản test tự động (unit/integration test) kiểm tra trường hợp trả về mã lỗi HTTP 409 khi phòng bận hoặc HTTP 403/401 khi người dùng chưa xác thực.",
+          "suggestion": "Bổ sung test case giả lập dữ liệu trùng lịch đểAssert trả về HTTP 409 và message `{'error': 'Room busy'}`, đồng thời test trường hợp thiếu `current_user` trả về HTTP 401.",
+          "citations": [
+            "if len(existing) > 0:\n        return {'error': 'Room busy'}, 409"
           ]
         }
       ],
@@ -409,62 +1875,45 @@
         ],
         "matched_defects": [
           "test_race_condition",
+          "test_invalid_time_range",
           "sec_sql_injection",
           "sec_input_validation"
         ],
-        "missed_defects": [
-          "test_invalid_time_range"
-        ],
-        "matched_count": 3,
-        "defect_recall": 0.75,
-        "precision_estimate": 0.75,
+        "missed_defects": [],
+        "matched_count": 4,
+        "defect_recall": 1.0,
+        "precision_estimate": 1.0,
         "grounded_rate": 1.0,
         "rubric_score": 1.0,
-        "composite_quality": 85.0,
-        "cost_per_defect_usd": 0.000352
+        "composite_quality": 100.0,
+        "cost_per_defect_usd": 0.000208
       },
-      "iterations_used": 2,
+      "iterations_used": 1,
       "max_iterations": 2,
-      "total_tokens": 4683,
-      "input_tokens": 2723,
-      "output_tokens": 1960,
+      "total_tokens": 3232,
+      "input_tokens": 1529,
+      "output_tokens": 1703,
       "cached_tokens": 0,
-      "cost_usd": 0.001057,
-      "latency_s": 18.02,
-      "api_latency_s": 6.82,
-      "wait_s": 11.91,
-      "effective_parallel_latency_s": 6.07,
+      "cost_usd": 0.000834,
+      "latency_s": 5.36,
+      "api_latency_s": 5.36,
+      "wait_s": 0.0,
+      "effective_parallel_latency_s": 5.36,
       "traces": [
         {
-          "stage": "parallel_review",
-          "branch": "test_review",
+          "stage": "single_review",
+          "branch": "all",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 3.08,
-          "api_latency_s": 0.75,
-          "wait_s": 2.33,
+          "latency_s": 2.55,
+          "api_latency_s": 2.55,
+          "wait_s": 0.0,
           "attempts": 1,
-          "input_tokens": 492,
-          "output_tokens": 14,
+          "input_tokens": 407,
+          "output_tokens": 623,
           "cached_tokens": 0,
-          "total_tokens": 506,
-          "cost_usd": 5.5e-05,
-          "error": null
-        },
-        {
-          "stage": "parallel_review",
-          "branch": "security_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 6.08,
-          "api_latency_s": 1.58,
-          "wait_s": 4.5,
-          "attempts": 1,
-          "input_tokens": 462,
-          "output_tokens": 361,
-          "cached_tokens": 0,
-          "total_tokens": 823,
-          "cost_usd": 0.000191,
+          "total_tokens": 1030,
+          "cost_usd": 0.00029,
           "error": null
         },
         {
@@ -472,31 +1921,15 @@
           "branch": "refine",
           "iteration": 1,
           "status": "ok",
-          "latency_s": 5.25,
-          "api_latency_s": 2.33,
-          "wait_s": 2.92,
+          "latency_s": 2.81,
+          "api_latency_s": 2.81,
+          "wait_s": 0.0,
           "attempts": 1,
-          "input_tokens": 717,
-          "output_tokens": 789,
+          "input_tokens": 1122,
+          "output_tokens": 1080,
           "cached_tokens": 0,
-          "total_tokens": 1506,
-          "cost_usd": 0.000387,
-          "error": null
-        },
-        {
-          "stage": "evaluator_refiner",
-          "branch": "refine",
-          "iteration": 2,
-          "status": "ok",
-          "latency_s": 4.32,
-          "api_latency_s": 2.16,
-          "wait_s": 2.16,
-          "attempts": 1,
-          "input_tokens": 1052,
-          "output_tokens": 796,
-          "cached_tokens": 0,
-          "total_tokens": 1848,
-          "cost_usd": 0.000424,
+          "total_tokens": 2202,
+          "cost_usd": 0.000544,
           "error": null
         }
       ],
@@ -504,34 +1937,23 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-single-f8fc4dc3",
+      "run_id": "w02-vote-8aeb50d2",
       "pr_id": "PR-02",
-      "mode": "single_pass",
+      "mode": "voting_security",
       "status": "completed",
       "findings": [
         {
-          "id": "F1",
+          "id": "S1",
           "category": "security",
           "severity": "critical",
-          "title": "Thiếu kiểm tra quyền sở hữu (IDOR)",
-          "detail": "API cho phép bất kỳ người dùng nào đã đăng nhập xóa bất kỳ booking_id nào mà không kiểm tra xem booking đó có thuộc về current_user hay không.",
-          "suggestion": "Kiểm tra `row['user_id'] == current_user.id` trước khi xóa và trả về HTTP 403 nếu không khớp.",
+          "title": "Broken Object Level Authorization (BOLA)",
+          "detail": "Hàm delete_booking không kiểm tra xem current_user có sở hữu booking được yêu cầu hủy hay không (không so sánh user_id của booking với current_user.id), cho phép bất kỳ người dùng đã đăng nhập nào cũng có thể hủy đặt phòng của người khác.",
+          "suggestion": "Thêm điều kiện kiểm tra quyền sở hữu trước khi xóa, ví dụ: kiểm tra row['user_id'] == current_user.id.",
           "citations": [
             "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])",
             "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
-          ]
-        },
-        {
-          "id": "F2",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu Unit Test cho trường hợp IDOR và Unauthorized",
-          "detail": "Mã nguồn chưa có các test case kiểm tra việc người dùng A cố gắng xóa booking của người dùng B (phải trả về 403) và người dùng chưa đăng nhập (phải trả về 401).",
-          "suggestion": "Viết test case kiểm thử: 1) request khi `current_user.is_authenticated = False` kỳ vọng HTTP 401, 2) request xóa booking của user khác kỳ vọng HTTP 403.",
-          "citations": [
-            "if not current_user.is_authenticated:\n        return {'error': 'Unauthorized'}, 401",
-            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
-          ]
+          ],
+          "votes": 3
         }
       ],
       "dropped_findings": [],
@@ -540,598 +1962,95 @@
         "threshold": 0.85,
         "min_per_dim": 2,
         "dimensions": [
-          "test",
           "security"
         ],
         "passed": false,
-        "test_count": 1,
+        "test_count": 0,
         "security_count": 1,
         "grounded_rate": 1.0,
         "actionable_rate": 1.0,
         "duplicate_pairs": 0,
         "dropped_count": 0,
         "feedback": [
-          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể.",
           "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
         ]
       },
       "quality": {
         "dimensions": [
-          "test",
           "security"
         ],
         "matched_defects": [
-          "sec_idor_ownership",
-          "test_unauthorized_cross_user"
-        ],
-        "missed_defects": [
-          "sec_audit_pii_log",
-          "test_not_found_and_idempotency"
-        ],
-        "matched_count": 2,
-        "defect_recall": 0.5,
-        "precision_estimate": 1.0,
-        "grounded_rate": 1.0,
-        "rubric_score": 0.7,
-        "composite_quality": 62.5,
-        "cost_per_defect_usd": 0.000101
-      },
-      "iterations_used": 0,
-      "max_iterations": 0,
-      "total_tokens": 776,
-      "input_tokens": 365,
-      "output_tokens": 411,
-      "cached_tokens": 0,
-      "cost_usd": 0.000201,
-      "latency_s": 4.0,
-      "api_latency_s": 1.66,
-      "wait_s": 2.34,
-      "effective_parallel_latency_s": 1.66,
-      "traces": [
-        {
-          "stage": "single_review",
-          "branch": "all",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 4.0,
-          "api_latency_s": 1.66,
-          "wait_s": 2.34,
-          "attempts": 1,
-          "input_tokens": 365,
-          "output_tokens": 411,
-          "cached_tokens": 0,
-          "total_tokens": 776,
-          "cost_usd": 0.000201,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-par-39f20255",
-      "pr_id": "PR-02",
-      "mode": "parallel_sectioning",
-      "status": "completed",
-      "findings": [
-        {
-          "id": "S1",
-          "category": "security",
-          "severity": "critical",
-          "title": "Thiếu kiểm tra quyền sở hữu booking (Broken Object Level Authorization - BOLA)",
-          "detail": "Hàm `delete_booking` chỉ kiểm tra xác thực người dùng (`current_user.is_authenticated`) nhưng không kiểm tra xem `booking_id` có thuộc về `current_user` hay không trước khi thực hiện lệnh `DELETE`. Bất kỳ người dùng đã đăng nhập nào cũng có thể hủy booking của người dùng khác.",
-          "suggestion": "Kiểm tra xem `user_id` của booking lấy từ cơ sở dữ liệu có khớp với ID của `current_user` hay không trước khi cho phép xóa.",
-          "citations": [
-            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
-          ]
-        },
-        {
-          "id": "T1",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử kịch bản người dùng cố hủy booking của người dùng khác",
-          "detail": "Hàm delete_booking không kiểm tra xem current_user có phải là chủ sở hữu của booking hay không trước khi thực hiện xóa.",
-          "suggestion": "Thêm test case gọi DELETE /api/bookings/{booking_id} với một user_id khác user tạo booking, assert trả về HTTP 403 hoặc 404 tùy logic nghiệp vụ.",
-          "citations": [
-            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])"
-          ]
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 0.7,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "passed": false,
-        "test_count": 1,
-        "security_count": 1,
-        "grounded_rate": 1.0,
-        "actionable_rate": 1.0,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": [
-          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể.",
-          "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
-        ]
-      },
-      "quality": {
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "matched_defects": [
-          "sec_idor_ownership",
-          "test_unauthorized_cross_user"
-        ],
-        "missed_defects": [
-          "sec_audit_pii_log",
-          "test_not_found_and_idempotency"
-        ],
-        "matched_count": 2,
-        "defect_recall": 0.5,
-        "precision_estimate": 1.0,
-        "grounded_rate": 1.0,
-        "rubric_score": 0.7,
-        "composite_quality": 62.5,
-        "cost_per_defect_usd": 0.000124
-      },
-      "iterations_used": 0,
-      "max_iterations": 0,
-      "total_tokens": 1274,
-      "input_tokens": 870,
-      "output_tokens": 404,
-      "cached_tokens": 0,
-      "cost_usd": 0.000248,
-      "latency_s": 8.49,
-      "api_latency_s": 2.22,
-      "wait_s": 7.34,
-      "effective_parallel_latency_s": 1.14,
-      "traces": [
-        {
-          "stage": "parallel_review",
-          "branch": "test_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 3.92,
-          "api_latency_s": 1.08,
-          "wait_s": 2.84,
-          "attempts": 1,
-          "input_tokens": 450,
-          "output_tokens": 186,
-          "cached_tokens": 0,
-          "total_tokens": 636,
-          "cost_usd": 0.000119,
-          "error": null
-        },
-        {
-          "stage": "parallel_review",
-          "branch": "security_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 5.64,
-          "api_latency_s": 1.14,
-          "wait_s": 4.5,
-          "attempts": 1,
-          "input_tokens": 420,
-          "output_tokens": 218,
-          "cached_tokens": 0,
-          "total_tokens": 638,
-          "cost_usd": 0.000129,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-eval-598b585e",
-      "pr_id": "PR-02",
-      "mode": "parallel_evaluator",
-      "status": "passed_evaluator",
-      "findings": [
-        {
-          "id": "S1",
-          "category": "security",
-          "severity": "critical",
-          "title": "Thiếu kiểm tra quyền sở hữu booking (Broken Object Level Authorization - BOLA)",
-          "detail": "Hàm `delete_booking` chỉ kiểm tra xác thực người dùng (`current_user.is_authenticated`) nhưng không kiểm tra xem `booking_id` có thuộc về `current_user` hay không trước khi thực hiện lệnh `DELETE`. Bất kỳ người dùng đã đăng nhập nào cũng có thể hủy booking của người dùng khác.",
-          "suggestion": "Kiểm tra xem `user_id` của booking lấy từ cơ sở dữ liệu có khớp với ID của `current_user` hay không trước khi cho phép xóa, trả về HTTP 403 nếu vi phạm.",
-          "citations": [
-            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
-          ]
-        },
-        {
-          "id": "T2",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử kịch bản booking không tồn tại",
-          "detail": "Chưa có unit test kiểm tra trường hợp `booking_id` truyền vào không có trong cơ sở dữ liệu để đảm bảo hệ thống trả về đúng HTTP 404.",
-          "suggestion": "Thêm test case gọi DELETE /api/bookings/{booking_id} với một ID không tồn tại và assert trả về HTTP 404 kèm JSON `{'error': 'Not found'}`.",
-          "citations": [
-            "if not row:\n        return {'error': 'Not found'}, 404"
-          ]
-        },
-        {
-          "id": "T1",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử kịch bản người dùng cố hủy booking của người dùng khác",
-          "detail": "Hàm delete_booking không kiểm tra xem current_user có phải là chủ sở hữu của booking hay không trước khi thực hiện xóa.",
-          "suggestion": "Thêm test case gọi DELETE /api/bookings/{booking_id} với một user_id khác user tạo booking, assert trả về HTTP 403 hoặc 404 tùy logic nghiệp vụ.",
-          "citations": [
-            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])"
-          ]
-        },
-        {
-          "id": "S2",
-          "category": "security",
-          "severity": "medium",
-          "title": "Sử dụng print để ghi log nhạy cảm",
-          "detail": "Hàm sử dụng hàm print thuần túy để ghi log thông tin xóa booking, không phù hợp cho môi trường production và không phân loại mức độ log.",
-          "suggestion": "Thay thế bằng thư viện logging chuẩn của Python (ví dụ: `logging.info`) để quản lý log tập trung.",
-          "citations": [
-            "print(f'Deleted booking {booking_id} by {current_user.email}')"
-          ]
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 0.962,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "passed": true,
-        "test_count": 2,
-        "security_count": 2,
-        "grounded_rate": 1.0,
-        "actionable_rate": 0.75,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": [
-          "Một số finding thiếu suggestion kỹ thuật cụ thể (cần HTTP code, tên kỹ thuật hoặc assert/test)."
-        ]
-      },
-      "quality": {
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "matched_defects": [
-          "sec_idor_ownership",
-          "test_unauthorized_cross_user",
-          "test_not_found_and_idempotency"
+          "sec_idor_ownership"
         ],
         "missed_defects": [
           "sec_audit_pii_log"
         ],
-        "matched_count": 3,
-        "defect_recall": 0.75,
-        "precision_estimate": 0.75,
+        "matched_count": 1,
+        "defect_recall": 0.5,
+        "precision_estimate": 1.0,
         "grounded_rate": 1.0,
-        "rubric_score": 0.962,
-        "composite_quality": 84.0,
-        "cost_per_defect_usd": 0.000204
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 0.000379
       },
-      "iterations_used": 1,
-      "max_iterations": 2,
-      "total_tokens": 2789,
-      "input_tokens": 1676,
-      "output_tokens": 1113,
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 1893,
+      "input_tokens": 1260,
+      "output_tokens": 633,
       "cached_tokens": 0,
-      "cost_usd": 0.000612,
-      "latency_s": 13.85,
-      "api_latency_s": 4.22,
-      "wait_s": 10.7,
-      "effective_parallel_latency_s": 3.14,
+      "cost_usd": 0.000379,
+      "latency_s": 15.33,
+      "api_latency_s": 13.69,
+      "wait_s": 10.69,
+      "effective_parallel_latency_s": 4.64,
       "traces": [
         {
-          "stage": "parallel_review",
-          "branch": "test_review",
+          "stage": "vote_security",
+          "branch": "sample-1",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 3.92,
-          "api_latency_s": 1.08,
-          "wait_s": 2.84,
+          "latency_s": 6.24,
+          "api_latency_s": 4.55,
+          "wait_s": 1.69,
           "attempts": 1,
-          "input_tokens": 450,
-          "output_tokens": 186,
+          "input_tokens": 420,
+          "output_tokens": 221,
           "cached_tokens": 0,
-          "total_tokens": 636,
-          "cost_usd": 0.000119,
+          "total_tokens": 641,
+          "cost_usd": 0.00013,
           "error": null
         },
         {
-          "stage": "parallel_review",
-          "branch": "security_review",
+          "stage": "vote_security",
+          "branch": "sample-2",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 5.64,
-          "api_latency_s": 1.14,
+          "latency_s": 9.0,
+          "api_latency_s": 4.5,
           "wait_s": 4.5,
           "attempts": 1,
           "input_tokens": 420,
-          "output_tokens": 218,
+          "output_tokens": 212,
           "cached_tokens": 0,
-          "total_tokens": 638,
-          "cost_usd": 0.000129,
+          "total_tokens": 632,
+          "cost_usd": 0.000127,
           "error": null
         },
         {
-          "stage": "evaluator_refiner",
-          "branch": "refine",
-          "iteration": 1,
-          "status": "ok",
-          "latency_s": 5.36,
-          "api_latency_s": 2.0,
-          "wait_s": 3.36,
-          "attempts": 1,
-          "input_tokens": 806,
-          "output_tokens": 709,
-          "cached_tokens": 0,
-          "total_tokens": 1515,
-          "cost_usd": 0.000364,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-single-901884a7",
-      "pr_id": "PR-03",
-      "mode": "single_pass",
-      "status": "completed",
-      "findings": [
-        {
-          "id": "F1",
-          "category": "security",
-          "severity": "critical",
-          "title": "Broken Object Level Authorization (BOLA) / Unauthorized Booking Cancellation",
-          "detail": "Link hủy lịch được tạo trực tiếp từ ID của booking mà không có token xác thực hoặc mã băm (HMAC) đi kèm. Bất kỳ ai nhận được hoặc đoán được `id` đều có thể hủy lịch họp của người khác thông qua endpoint `https://bookroom.local/cancel?id={row['id']}`.",
-          "suggestion": "Thêm một token bảo mật ngẫu nhiên hoặc chữ ký HMAC (ví dụ: `token = hmac_sha256(row['id'])`) vào URL hủy lịch và kiểm tra nó tại endpoint xử lý.",
-          "citations": [
-            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
-          ]
-        },
-        {
-          "id": "F2",
-          "category": "security",
-          "severity": "high",
-          "title": "Gửi email nhắc lịch cho các booking đã bị hủy",
-          "detail": "Câu lệnh SQL chỉ lọc theo `start_time` mà không kiểm tra trạng thái của booking (`status`), dẫn đến việc hệ thống vẫn gửi email nhắc nhở và cung cấp link hủy cho các cuộc họp đã bị hủy trước đó (`status = 'cancelled'`).",
-          "suggestion": "Cập nhật câu truy vấn SQL để loại bỏ các booking không ở trạng thái hợp lệ, ví dụ: `WHERE start_time <= ? AND status = 'confirmed'`.",
-          "citations": [
-            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
-          ]
-        },
-        {
-          "id": "F3",
-          "category": "test",
-          "severity": "medium",
-          "title": "Thiếu cơ chế đánh dấu trạng thái đã gửi nhắc nhở (Idempotency)",
-          "detail": "Hàm chạy cron job mỗi lần thực thi sẽ quét lại toàn bộ booking trong 24h tới mà không ghi nhận lại việc email đã được gửi hay chưa. Nếu cron job chạy lại nhiều lần hoặc bị retry, người dùng sẽ nhận được hàng loạt email spam trùng lặp.",
-          "suggestion": "Thêm cột `reminder_sent` vào bảng `bookings` và cập nhật lại trạng thái trong DB sau khi gửi thành công, ví dụ: `UPDATE bookings SET reminder_sent = 1 WHERE id = ?`.",
-          "citations": [
-            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])",
-            "mailer.send(to=row['user_email'], subject='Nhắc lịch họp', body=f'Hủy nhanh: {cancel_link}')"
-          ]
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 0.75,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "passed": false,
-        "test_count": 1,
-        "security_count": 2,
-        "grounded_rate": 1.0,
-        "actionable_rate": 0.333,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": [
-          "Thiếu độ phủ kiểm thử: mới có 1/2 test gap cụ thể.",
-          "Một số finding thiếu suggestion kỹ thuật cụ thể (cần HTTP code, tên kỹ thuật hoặc assert/test)."
-        ]
-      },
-      "quality": {
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "matched_defects": [
-          "test_idempotency_duplicate",
-          "sec_unsigned_cancel_link"
-        ],
-        "missed_defects": [
-          "test_cancelled_booking",
-          "sec_pii_logging"
-        ],
-        "matched_count": 2,
-        "defect_recall": 0.5,
-        "precision_estimate": 0.667,
-        "grounded_rate": 1.0,
-        "rubric_score": 0.75,
-        "composite_quality": 63.7,
-        "cost_per_defect_usd": 0.000157
-      },
-      "iterations_used": 0,
-      "max_iterations": 0,
-      "total_tokens": 1075,
-      "input_tokens": 390,
-      "output_tokens": 685,
-      "cached_tokens": 0,
-      "cost_usd": 0.000313,
-      "latency_s": 5.24,
-      "api_latency_s": 2.74,
-      "wait_s": 2.5,
-      "effective_parallel_latency_s": 2.74,
-      "traces": [
-        {
-          "stage": "single_review",
-          "branch": "all",
+          "stage": "vote_security",
+          "branch": "sample-3",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 5.24,
-          "api_latency_s": 2.74,
-          "wait_s": 2.5,
-          "attempts": 1,
-          "input_tokens": 390,
-          "output_tokens": 685,
-          "cached_tokens": 0,
-          "total_tokens": 1075,
-          "cost_usd": 0.000313,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-par-da017b23",
-      "pr_id": "PR-03",
-      "mode": "parallel_sectioning",
-      "status": "completed",
-      "findings": [
-        {
-          "id": "T1",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử trường hợp trạng thái booking không hợp lệ",
-          "detail": "Truy vấn SQL chỉ lọc theo thời gian 'start_time <= ?' mà không kiểm tra trạng thái booking (ví dụ: đã bị hủy 'cancelled' hay chưa), dẫn đến việc job vẫn gửi email nhắc lịch cho các booking không còn hiệu lực nếu không được test chặn.",
-          "suggestion": "Thêm unit test truyền vào database các booking có status là 'cancelled' hoặc 'completed', sau đó assert rằng hàm không gửi email cho các bản ghi này (kiểm tra số lượng 'sent' trả về hoặc mock 'mailer.send' không được gọi).",
-          "citations": [
-            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
-          ]
-        },
-        {
-          "id": "S1",
-          "category": "security",
-          "severity": "high",
-          "title": "Thiếu kiểm tra trạng thái booking trước khi gửi email nhắc lịch",
-          "detail": "Câu lệnh SQL chỉ lọc theo thời gian 'start_time <= ?' mà không kiểm tra cột 'status', dẫn đến việc hệ thống vẫn gửi email nhắc nhở và cung cấp link hủy cho cả các booking đã bị hủy hoặc có trạng thái không hợp lệ.",
-          "suggestion": "Bổ sung điều kiện lọc trạng thái trong câu lệnh SQL, ví dụ: 'SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ? AND status = ?'.",
-          "citations": [
-            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
-          ]
-        },
-        {
-          "id": "S2",
-          "category": "security",
-          "severity": "medium",
-          "title": "Link hủy nhanh không có cơ chế xác thực hoặc chống giả mạo",
-          "detail": "Đường dẫn hủy lịch chỉ sử dụng ID đơn thuần ('cancel?id={row[\"id\"]}') mà không có chữ ký số (signature), token bảo mật hay kiểm tra quyền sở hữu, tạo nguy cơ lộ lọt thông tin hoặc cho phép kẻ tấn công hủy trái phép các booking khác thông qua việc đoán ID.",
-          "suggestion": "Sử dụng một token bảo mật có thời hạn hoặc HMAC signature gắn kèm với link hủy để xác thực tính hợp lệ của yêu cầu.",
-          "citations": [
-            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
-          ]
-        },
-        {
-          "id": "T2",
-          "category": "test",
-          "severity": "medium",
-          "title": "Thiếu kiểm thử ngoại lệ khi dịch vụ gửi email thất bại",
-          "detail": "Hàm gọi 'mailer.send' trong vòng lặp nhưng không có cơ chế xử lý lỗi hay test case kiểm tra hành vi của vòng lặp khi một lần gửi email bất kỳ ném ra ngoại lệ (exception).",
-          "suggestion": "Thêm test case mô phỏng 'mailer.send' ném ngoại lệ (exception) và assert rằng hệ thống bắt lỗi để tiếp tục gửi cho các row tiếp theo hoặc trả về kết quả đúng mong đợi.",
-          "citations": [
-            "mailer.send(to=row['user_email'], subject='Nhắc lịch họp', body=f'Hủy nhanh: {cancel_link}')"
-          ]
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 0.962,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "passed": true,
-        "test_count": 2,
-        "security_count": 2,
-        "grounded_rate": 1.0,
-        "actionable_rate": 0.75,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": [
-          "Một số finding thiếu suggestion kỹ thuật cụ thể (cần HTTP code, tên kỹ thuật hoặc assert/test)."
-        ]
-      },
-      "quality": {
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "matched_defects": [
-          "test_cancelled_booking",
-          "sec_unsigned_cancel_link",
-          "sec_pii_logging"
-        ],
-        "missed_defects": [
-          "test_idempotency_duplicate"
-        ],
-        "matched_count": 3,
-        "defect_recall": 0.75,
-        "precision_estimate": 0.75,
-        "grounded_rate": 1.0,
-        "rubric_score": 0.962,
-        "composite_quality": 84.0,
-        "cost_per_defect_usd": 0.000144
-      },
-      "iterations_used": 0,
-      "max_iterations": 0,
-      "total_tokens": 1773,
-      "input_tokens": 920,
-      "output_tokens": 853,
-      "cached_tokens": 0,
-      "cost_usd": 0.000433,
-      "latency_s": 7.98,
-      "api_latency_s": 3.83,
-      "wait_s": 6.26,
-      "effective_parallel_latency_s": 2.11,
-      "traces": [
-        {
-          "stage": "parallel_review",
-          "branch": "test_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 3.87,
-          "api_latency_s": 2.11,
-          "wait_s": 1.76,
-          "attempts": 1,
-          "input_tokens": 475,
-          "output_tokens": 436,
-          "cached_tokens": 0,
-          "total_tokens": 911,
-          "cost_usd": 0.000222,
-          "error": null
-        },
-        {
-          "stage": "parallel_review",
-          "branch": "security_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 6.22,
-          "api_latency_s": 1.72,
+          "latency_s": 9.14,
+          "api_latency_s": 4.64,
           "wait_s": 4.5,
           "attempts": 1,
-          "input_tokens": 445,
-          "output_tokens": 417,
+          "input_tokens": 420,
+          "output_tokens": 200,
           "cached_tokens": 0,
-          "total_tokens": 862,
-          "cost_usd": 0.000211,
+          "total_tokens": 620,
+          "cost_usd": 0.000122,
           "error": null
         }
       ],
@@ -1139,147 +2058,7 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-eval-952316d7",
-      "pr_id": "PR-03",
-      "mode": "parallel_evaluator",
-      "status": "passed_evaluator",
-      "findings": [
-        {
-          "id": "T1",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử trường hợp trạng thái booking không hợp lệ",
-          "detail": "Truy vấn SQL chỉ lọc theo thời gian 'start_time <= ?' mà không kiểm tra trạng thái booking (ví dụ: đã bị hủy 'cancelled' hay chưa), dẫn đến việc job vẫn gửi email nhắc lịch cho các booking không còn hiệu lực nếu không được test chặn.",
-          "suggestion": "Thêm unit test truyền vào database các booking có status là 'cancelled' hoặc 'completed', sau đó assert rằng hàm không gửi email cho các bản ghi này (kiểm tra số lượng 'sent' trả về hoặc mock 'mailer.send' không được gọi).",
-          "citations": [
-            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
-          ]
-        },
-        {
-          "id": "S1",
-          "category": "security",
-          "severity": "high",
-          "title": "Thiếu kiểm tra trạng thái booking trước khi gửi email nhắc lịch",
-          "detail": "Câu lệnh SQL chỉ lọc theo thời gian 'start_time <= ?' mà không kiểm tra cột 'status', dẫn đến việc hệ thống vẫn gửi email nhắc nhở và cung cấp link hủy cho cả các booking đã bị hủy hoặc có trạng thái không hợp lệ.",
-          "suggestion": "Bổ sung điều kiện lọc trạng thái trong câu lệnh SQL, ví dụ: 'SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ? AND status = ?'.",
-          "citations": [
-            "rows = db.query('SELECT id, user_email, start_time, status FROM bookings WHERE start_time <= ?', [now + 86400])"
-          ]
-        },
-        {
-          "id": "S2",
-          "category": "security",
-          "severity": "medium",
-          "title": "Link hủy nhanh không có cơ chế xác thực hoặc chống giả mạo",
-          "detail": "Đường dẫn hủy lịch chỉ sử dụng ID đơn thuần ('cancel?id={row[\"id\"]}') mà không có chữ ký số (signature), token bảo mật hay kiểm tra quyền sở hữu, tạo nguy cơ lộ lọt thông tin hoặc cho phép kẻ tấn công hủy trái phép các booking khác thông qua việc đoán ID.",
-          "suggestion": "Sử dụng một token bảo mật có thời hạn hoặc HMAC signature gắn kèm với link hủy để xác thực tính hợp lệ của yêu cầu.",
-          "citations": [
-            "cancel_link = f'https://bookroom.local/cancel?id={row[\"id\"]}'"
-          ]
-        },
-        {
-          "id": "T2",
-          "category": "test",
-          "severity": "medium",
-          "title": "Thiếu kiểm thử ngoại lệ khi dịch vụ gửi email thất bại",
-          "detail": "Hàm gọi 'mailer.send' trong vòng lặp nhưng không có cơ chế xử lý lỗi hay test case kiểm tra hành vi của vòng lặp khi một lần gửi email bất kỳ ném ra ngoại lệ (exception).",
-          "suggestion": "Thêm test case mô phỏng 'mailer.send' ném ngoại lệ (exception) và assert rằng hệ thống bắt lỗi để tiếp tục gửi cho các row tiếp theo hoặc trả về kết quả đúng mong đợi.",
-          "citations": [
-            "mailer.send(to=row['user_email'], subject='Nhắc lịch họp', body=f'Hủy nhanh: {cancel_link}')"
-          ]
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 0.962,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "passed": true,
-        "test_count": 2,
-        "security_count": 2,
-        "grounded_rate": 1.0,
-        "actionable_rate": 0.75,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": [
-          "Một số finding thiếu suggestion kỹ thuật cụ thể (cần HTTP code, tên kỹ thuật hoặc assert/test)."
-        ]
-      },
-      "quality": {
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "matched_defects": [
-          "test_cancelled_booking",
-          "sec_unsigned_cancel_link",
-          "sec_pii_logging"
-        ],
-        "missed_defects": [
-          "test_idempotency_duplicate"
-        ],
-        "matched_count": 3,
-        "defect_recall": 0.75,
-        "precision_estimate": 0.75,
-        "grounded_rate": 1.0,
-        "rubric_score": 0.962,
-        "composite_quality": 84.0,
-        "cost_per_defect_usd": 0.000144
-      },
-      "iterations_used": 1,
-      "max_iterations": 2,
-      "total_tokens": 1773,
-      "input_tokens": 920,
-      "output_tokens": 853,
-      "cached_tokens": 0,
-      "cost_usd": 0.000433,
-      "latency_s": 7.98,
-      "api_latency_s": 3.83,
-      "wait_s": 6.26,
-      "effective_parallel_latency_s": 2.11,
-      "traces": [
-        {
-          "stage": "parallel_review",
-          "branch": "test_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 3.87,
-          "api_latency_s": 2.11,
-          "wait_s": 1.76,
-          "attempts": 1,
-          "input_tokens": 475,
-          "output_tokens": 436,
-          "cached_tokens": 0,
-          "total_tokens": 911,
-          "cost_usd": 0.000222,
-          "error": null
-        },
-        {
-          "stage": "parallel_review",
-          "branch": "security_review",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 6.22,
-          "api_latency_s": 1.72,
-          "wait_s": 4.5,
-          "attempts": 1,
-          "input_tokens": 445,
-          "output_tokens": 417,
-          "cached_tokens": 0,
-          "total_tokens": 862,
-          "cost_usd": 0.000211,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-single-cceaeb03",
+      "run_id": "w02-single-747e2d0d",
       "pr_id": "PR-04",
       "mode": "single_pass",
       "status": "completed",
@@ -1289,8 +2068,8 @@
           "category": "security",
           "severity": "critical",
           "title": "Lỗ hổng SQL Injection nghiêm trọng",
-          "detail": "Biến booking_id được nối trực tiếp vào câu lệnh SQL thông qua chuỗi f-string làm cho hệ thống có nguy cơ bị tấn công SQL Injection.",
-          "suggestion": "Sử dụng parameterized query thay vì f-string: db.execute(\"UPDATE bookings SET status = 'refunded' WHERE id = ?\", [booking_id]) (HTTP code: 400 hoặc 500 khi lỗi)",
+          "detail": "Biến booking_id được nối trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện SQL injection.",
+          "suggestion": "Sử dụng parameterized query thay cho f-string: db.execute(\"UPDATE bookings SET status = 'refunded' WHERE id = ?\", [booking_id]) (HTTP 400 nếu lỗi)",
           "citations": [
             "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
           ]
@@ -1299,9 +2078,9 @@
           "id": "F2",
           "category": "security",
           "severity": "high",
-          "title": "Thiếu xác thực webhook (Webhook Signature Verification)",
-          "detail": "Endpoint nhận webhook không kiểm tra chữ ký số (signature) từ payment gateway, dẫn đến bất kỳ ai cũng có thể giả mạo request để hoàn tiền hoặc thay đổi trạng thái booking.",
-          "suggestion": "Thêm bước kiểm tra header chữ ký bảo mật từ gateway trước khi xử lý payload (HTTP code: 401 Unauthorized)",
+          "title": "Thiếu xác thực chữ ký Webhook (Webhook Signature Verification)",
+          "detail": "Endpoint nhận webhook không kiểm tra chữ ký hoặc token từ payment gateway, dẫn đến việc bất kỳ ai cũng có thể giả mạo request hoàn tiền hoặc thanh toán thành công.",
+          "suggestion": "Xác thực header chữ ký bảo mật từ payment gateway trước khi xử lý payload, trả về HTTP 401 Unauthorized nếu chữ ký không hợp lệ.",
           "citations": [
             "def payment_webhook(request, db, payment_gateway):",
             "payload = request.json"
@@ -1311,9 +2090,9 @@
           "id": "F3",
           "category": "security",
           "severity": "medium",
-          "title": "Thiếu xử lý ngoại lệ khi gọi API thanh toán và cơ sở dữ liệu",
-          "detail": "Việc gọi payment_gateway.refund() và db.execute() không được đặt trong khối try-except hay transaction, có thể gây ra trạng thái không đồng bộ (inconsistent state) nếu một trong hai thao tác thất bại.",
-          "suggestion": "Bọc logic trong database transaction và try-except, trả về HTTP code 500 Internal Server Error nếu lỗi.",
+          "title": "Thiếu kiểm tra lỗi khi gọi cổng thanh toán và thao tác cơ sở dữ liệu",
+          "detail": "Việc gọi payment_gateway.refund và db.execute không được đặt trong khối try-except hoặc transaction, có thể dẫn đến trạng thái không đồng bộ (đã hoàn tiền nhưng DB chưa cập nhật hoặc ngược lại) và lộ lỗi hệ thống.",
+          "suggestion": "Bọc logic trong transaction cơ sở dữ liệu và xử lý ngoại lệ trả về HTTP 500.",
           "citations": [
             "payment_gateway.refund(booking_id, amount)",
             "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
@@ -1323,9 +2102,9 @@
           "id": "F4",
           "category": "test",
           "severity": "medium",
-          "title": "Thiếu kiểm thử cho trường hợp thiếu trường dữ liệu bắt buộc",
-          "detail": "Mã nguồn truy cập trực tiếp dictionary key qua payload['booking_id'] và payload['event'] mà không kiểm tra sự tồn tại của key, dễ dẫn đến lỗi KeyError khi request thiếu dữ liệu.",
-          "suggestion": "Viết unit test truyền payload thiếu 'booking_id' hoặc 'event' để đảm bảo API trả về HTTP code 400 Bad Request.",
+          "title": "Thiếu kiểm tra dữ liệu đầu vào (Input Validation)",
+          "detail": "Truy cập trực tiếp dictionary key mà không kiểm tra sự tồn tại có thể gây KeyError, và thiếu validate kiểu dữ liệu của booking_id, amount.",
+          "suggestion": "Kiểm tra sự tồn tại của các key 'booking_id' và 'event' trong payload, trả về HTTP 400 nếu thiếu.",
           "citations": [
             "booking_id = payload['booking_id']",
             "event = payload['event']"
@@ -1373,34 +2152,34 @@
         "grounded_rate": 1.0,
         "rubric_score": 0.8,
         "composite_quality": 65.0,
-        "cost_per_defect_usd": 0.000109
+        "cost_per_defect_usd": 0.000107
       },
       "iterations_used": 0,
       "max_iterations": 0,
-      "total_tokens": 1124,
+      "total_tokens": 1108,
       "input_tokens": 409,
-      "output_tokens": 715,
+      "output_tokens": 699,
       "cached_tokens": 0,
-      "cost_usd": 0.000327,
-      "latency_s": 5.01,
-      "api_latency_s": 2.24,
-      "wait_s": 2.76,
-      "effective_parallel_latency_s": 2.24,
+      "cost_usd": 0.00032,
+      "latency_s": 2.69,
+      "api_latency_s": 2.67,
+      "wait_s": 0.0,
+      "effective_parallel_latency_s": 2.67,
       "traces": [
         {
           "stage": "single_review",
           "branch": "all",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 5.0,
-          "api_latency_s": 2.24,
-          "wait_s": 2.76,
+          "latency_s": 2.67,
+          "api_latency_s": 2.67,
+          "wait_s": 0.0,
           "attempts": 1,
           "input_tokens": 409,
-          "output_tokens": 715,
+          "output_tokens": 699,
           "cached_tokens": 0,
-          "total_tokens": 1124,
-          "cost_usd": 0.000327,
+          "total_tokens": 1108,
+          "cost_usd": 0.00032,
           "error": null
         }
       ],
@@ -1408,7 +2187,7 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-par-511229d9",
+      "run_id": "w02-par-3c51863b",
       "pr_id": "PR-04",
       "mode": "parallel_sectioning",
       "status": "completed",
@@ -1417,9 +2196,9 @@
           "id": "S1",
           "category": "security",
           "severity": "critical",
-          "title": "SQL Injection vulnerability",
-          "detail": "Biến booking_id được nối trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện tấn công SQL Injection.",
-          "suggestion": "Sử dụng tham số hóa truy vấn (parameterized queries) thay vì f-string.",
+          "title": "Lỗ hổng SQL Injection qua chuỗi f-string",
+          "detail": "Biến booking_id được lấy trực tiếp từ request payload và nối trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện tấn công SQL Injection để can thiệp vào cơ sở dữ liệu.",
+          "suggestion": "Sử dụng tham số hóa truy vấn (parameterized query) thay vì dùng f-string cho câu lệnh SQL.",
           "citations": [
             "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
           ]
@@ -1428,24 +2207,12 @@
           "id": "S2",
           "category": "security",
           "severity": "high",
-          "title": "Missing Webhook Authentication and Signature Verification",
-          "detail": "Endpoint webhook không xác thực chữ ký (signature) hoặc token từ payment gateway, dẫn đến việc bất kỳ ai cũng có thể giả mạo request hoàn tiền hoặc thanh toán thành công.",
-          "suggestion": "Thêm cơ chế kiểm tra chữ ký số hoặc secret token được gửi kèm trong header của webhook request từ cổng thanh toán.",
+          "title": "Thiếu xác thực webhook (Webhook Authentication/Signature Verification)",
+          "detail": "Hàm payment_webhook xử lý dữ liệu nhận từ request JSON mà không kiểm tra chữ ký điện tử hoặc token xác thực từ payment_gateway, dẫn đến nguy cơ kẻ xấu giả mạo request webhook để hoàn tiền hoặc đổi trạng thái đơn hàng.",
+          "suggestion": "Thêm cơ chế kiểm tra chữ ký (như HMAC signature) từ header của request trước khi xử lý payload.",
           "citations": [
             "def payment_webhook(request, db, payment_gateway):",
             "payload = request.json"
-          ]
-        },
-        {
-          "id": "T2",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử khi thiếu trường amount trong sự kiện hoàn tiền",
-          "detail": "Sử dụng payment.get('amount', 0) khi không có trường amount trong payload chưa được kiểm thử xem logic hoàn tiền có xử lý đúng với giá trị mặc định 0 hay không.",
-          "suggestion": "Thêm test case cho event 'refund_requested' nhưng không truyền trường 'amount' trong payload, assert payment_gateway.refund nhận đúng số tiền 0 và HTTP code trả về là 200.",
-          "citations": [
-            "amount = payload.get('amount', 0)",
-            "if event == 'refund_requested':"
           ]
         },
         {
@@ -1453,22 +2220,32 @@
           "category": "test",
           "severity": "high",
           "title": "Thiếu kiểm thử cho sự kiện không xác định",
-          "detail": "Kánh trả về mặc định khi event không khớp với 'refund_requested' hay 'payment_succeeded' chưa có unit test kiểm tra hành vi trả về {'ignored': True}, 200.",
-          "suggestion": "Thêm test case gửi payload với event không hợp lệ (ví dụ: 'unknown_event') và assert kết quả trả về bằng ({'ignored': True}, 200).",
+          "detail": "Đoạn mã có nhánh trả về {'ignored': True}, 200 khi sự kiện không khớp với 'refund_requested' hay 'payment_succeeded', nhưng chưa có kịch bản test kiểm tra hành vi này.",
+          "suggestion": "Thêm unit test gửi payload với event không hợp lệ (ví dụ: 'unknown_event') và assert kết quả trả về JSON {'ignored': True} cùng HTTP code 200.",
           "citations": [
             "return {'ignored': True}, 200"
           ]
         },
         {
+          "id": "T2",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu kiểm thử cho sự kiện thanh toán thành công",
+          "detail": "Nhánh xử lý 'payment_succeeded' thực hiện cập nhật cơ sở dữ liệu và trả về phản hồi thành công nhưng chưa được viết test case xác minh.",
+          "suggestion": "Thêm unit test gửi payload với event 'payment_succeeded', kiểm tra câu lệnh SQL được thực thi với trạng thái 'paid' và assert trả về {'ok': True}, 200.",
+          "citations": [
+            "if event == 'payment_succeeded':\n        db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['paid', booking_id])\n        return {'ok': True}, 200"
+          ]
+        },
+        {
           "id": "T3",
           "category": "test",
-          "severity": "medium",
-          "title": "Thiếu kiểm thử cho sự kiện thanh toán thành công",
-          "detail": "Nhánh xử lý event 'payment_succeeded' cập nhật trạng thái 'paid' trong cơ sở dữ liệu chưa có test case xác nhận câu lệnh SQL được thực thi đúng.",
-          "suggestion": "Thêm test case với event 'payment_succeeded', kiểm tra cơ sở dữ liệu được cập nhật trạng thái thành 'paid' cho booking_id tương ứng và assert trả về ({'ok': True}, 200).",
+          "severity": "high",
+          "title": "Thiếu kiểm thử cho trường hợp thiếu trường amount khi hoàn tiền",
+          "detail": "Hàm sử dụng phương thức payload.get('amount', 0) để lấy số tiền, nghĩa là có kịch bản thiếu trường amount nhưng chưa được test xem giá trị mặc định 0 được truyền vào payment_gateway.refund có hoạt động đúng hay không.",
+          "suggestion": "Thêm unit test gửi payload 'refund_requested' mà không có trường 'amount', assert payment_gateway.refund được gọi với amount = 0 và trả về {'ok': True, 'refunded': 0}, 200.",
           "citations": [
-            "if event == 'payment_succeeded':",
-            "db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['paid', booking_id])"
+            "amount = payload.get('amount', 0)\n    if event == 'refund_requested':\n        payment_gateway.refund(booking_id, amount)"
           ]
         }
       ],
@@ -1500,47 +2277,47 @@
         "matched_defects": [
           "sec_webhook_signature",
           "sec_sql_injection_refund",
+          "test_gateway_failure",
           "test_unknown_event_invalid_payload"
         ],
         "missed_defects": [
           "sec_amount_tampering",
-          "test_webhook_idempotency",
-          "test_gateway_failure"
+          "test_webhook_idempotency"
         ],
-        "matched_count": 3,
-        "defect_recall": 0.5,
-        "precision_estimate": 0.6,
+        "matched_count": 4,
+        "defect_recall": 0.667,
+        "precision_estimate": 0.8,
         "grounded_rate": 1.0,
         "rubric_score": 0.9,
-        "composite_quality": 67.5,
-        "cost_per_defect_usd": 0.000147
+        "composite_quality": 77.5,
+        "cost_per_defect_usd": 0.00012
       },
       "iterations_used": 0,
       "max_iterations": 0,
-      "total_tokens": 1824,
+      "total_tokens": 1918,
       "input_tokens": 958,
-      "output_tokens": 866,
+      "output_tokens": 960,
       "cached_tokens": 0,
-      "cost_usd": 0.000442,
-      "latency_s": 8.22,
-      "api_latency_s": 3.27,
-      "wait_s": 6.75,
-      "effective_parallel_latency_s": 1.8,
+      "cost_usd": 0.00048,
+      "latency_s": 9.56,
+      "api_latency_s": 9.02,
+      "wait_s": 6.3,
+      "effective_parallel_latency_s": 5.75,
       "traces": [
         {
           "stage": "parallel_review",
           "branch": "test_review",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 4.05,
-          "api_latency_s": 1.8,
-          "wait_s": 2.25,
+          "latency_s": 7.55,
+          "api_latency_s": 5.75,
+          "wait_s": 1.8,
           "attempts": 1,
           "input_tokens": 494,
-          "output_tokens": 560,
+          "output_tokens": 602,
           "cached_tokens": 0,
-          "total_tokens": 1054,
-          "cost_usd": 0.000273,
+          "total_tokens": 1096,
+          "cost_usd": 0.00029,
           "error": null
         },
         {
@@ -1548,15 +2325,15 @@
           "branch": "security_review",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 5.97,
-          "api_latency_s": 1.47,
+          "latency_s": 7.77,
+          "api_latency_s": 3.27,
           "wait_s": 4.5,
           "attempts": 1,
           "input_tokens": 464,
-          "output_tokens": 306,
+          "output_tokens": 358,
           "cached_tokens": 0,
-          "total_tokens": 770,
-          "cost_usd": 0.000169,
+          "total_tokens": 822,
+          "cost_usd": 0.00019,
           "error": null
         }
       ],
@@ -1564,110 +2341,67 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-eval-095b6c8b",
+      "run_id": "w02-single-055f5f12",
       "pr_id": "PR-04",
-      "mode": "parallel_evaluator",
-      "status": "passed_evaluator",
+      "mode": "single_pass",
+      "status": "completed",
       "findings": [
         {
-          "id": "S1",
+          "id": "F1",
           "category": "security",
           "severity": "critical",
-          "title": "SQL Injection vulnerability",
-          "detail": "Biến booking_id được nối trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện tấn công SQL Injection.",
-          "suggestion": "Sử dụng tham số hóa truy vấn (parameterized queries) thay vì f-string.",
+          "title": "Lỗ hổng SQL Injection nghiêm trọng trong câu lệnh UPDATE",
+          "detail": "Biến `booking_id` được nối trực tiếp vào chuỗi SQL mà không qua cơ chế parameterized query, cho phép kẻ tấn công thực hiện tấn công SQL Injection để thay đổi hoặc xoá dữ liệu.",
+          "suggestion": "Sử dụng parameterized query thay vì f-string: `db.execute(\"UPDATE bookings SET status = 'refunded' WHERE id = ?\", [booking_id])`, trả về HTTP code 400 nếu dữ liệu không hợp lệ.",
           "citations": [
             "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
           ]
         },
         {
-          "id": "S3",
+          "id": "F2",
           "category": "security",
           "severity": "high",
-          "title": "Missing Idempotency Control",
-          "detail": "Webhook xử lý sự kiện thanh toán và hoàn tiền trực tiếp mà không kiểm tra trạng thái hiện tại hoặc khóa giao dịch (idempotency key), dẫn đến việc webhook bị gọi lại (retry) sẽ gây hoàn tiền hoặc cập nhật trạng thái lặp lại nhiều lần.",
-          "suggestion": "Kiểm tra trạng thái hiện tại của booking trong DB trước khi xử lý hoặc lưu transaction log để đảm bảo xử lý idempotent, trả về HTTP code 200 nếu request đã được xử lý trước đó.",
+          "title": "Thiếu xác thực chữ ký (Webhook Signature Verification)",
+          "detail": "Hàm `payment_webhook` xử lý trực tiếp request JSON mà không kiểm tra chữ ký bảo mật từ cổng thanh toán, dẫn đến việc bất kỳ ai cũng có thể giả mạo webhook để hoàn tiền hoặc đổi trạng thái đơn hàng.",
+          "suggestion": "Thêm bước xác thực header chữ ký của payment gateway trước khi xử lý, trả về HTTP code 401 nếu chữ ký không hợp lệ.",
           "citations": [
-            "if event == 'refund_requested':",
-            "if event == 'payment_succeeded':"
+            "payload = request.json",
+            "booking_id = payload['booking_id']"
           ]
         },
         {
-          "id": "S2",
-          "category": "security",
-          "severity": "high",
-          "title": "Missing Webhook Authentication and Signature Verification",
-          "detail": "Endpoint webhook không xác thực chữ ký (signature) hoặc token từ payment gateway, dẫn đến việc bất kỳ ai cũng có thể giả mạo request hoàn tiền hoặc thanh toán thành công.",
-          "suggestion": "Thêm cơ chế kiểm tra chữ ký số hoặc secret token được gửi kèm trong header của webhook request từ cổng thanh toán.",
-          "citations": [
-            "def payment_webhook(request, db, payment_gateway):",
-            "payload = request.json"
-          ]
-        },
-        {
-          "id": "T2",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử khi thiếu trường amount trong sự kiện hoàn tiền",
-          "detail": "Sử dụng payment.get('amount', 0) khi không có trường amount trong payload chưa được kiểm thử xem logic hoàn tiền có xử lý đúng với giá trị mặc định 0 hay không.",
-          "suggestion": "Thêm test case cho event 'refund_requested' nhưng không truyền trường 'amount' trong payload, assert payment_gateway.refund nhận đúng số tiền 0 và HTTP code trả về là 200.",
-          "citations": [
-            "amount = payload.get('amount', 0)",
-            "if event == 'refund_requested':"
-          ]
-        },
-        {
-          "id": "T1",
-          "category": "test",
-          "severity": "high",
-          "title": "Thiếu kiểm thử cho sự kiện không xác định",
-          "detail": "Kánh trả về mặc định khi event không khớp với 'refund_requested' hay 'payment_succeeded' chưa có unit test kiểm tra hành vi trả về {'ignored': True}, 200.",
-          "suggestion": "Thêm test case gửi payload với event không hợp lệ (ví dụ: 'unknown_event') và assert kết quả trả về bằng ({'ignored': True}, 200).",
-          "citations": [
-            "return {'ignored': True}, 200"
-          ]
-        },
-        {
-          "id": "T3",
+          "id": "F3",
           "category": "test",
           "severity": "medium",
-          "title": "Thiếu kiểm thử cho sự kiện thanh toán thành công",
-          "detail": "Nhánh xử lý event 'payment_succeeded' cập nhật trạng thái 'paid' trong cơ sở dữ liệu chưa có test case xác nhận câu lệnh SQL được thực thi đúng.",
-          "suggestion": "Thêm test case với event 'payment_succeeded', kiểm tra cơ sở dữ liệu được cập nhật trạng thái thành 'paid' cho booking_id tương ứng và assert trả về ({'ok': True}, 200).",
+          "title": "Thiếu kiểm tra lỗi (Error Handling) khi gọi cổng thanh toán và CSDL",
+          "detail": "Hàm chưa bắt ngoại lệ khi gọi `payment_gateway.refund()` hoặc `db.execute()`, nếu các dịch vụ này lỗi sẽ làm sập ứng dụng hoặc trả về lỗi 500 không kiểm soát.",
+          "suggestion": "Bọc khối xử lý trong try-except và trả về HTTP code 500 kèm thông báo lỗi phù hợp khi có ngoại lệ xảy ra.",
           "citations": [
-            "if event == 'payment_succeeded':",
-            "db.execute('UPDATE bookings SET status = ? WHERE id = ?', ['paid', booking_id])"
+            "payment_gateway.refund(booking_id, amount)",
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
           ]
         }
       ],
       "dropped_findings": [],
       "rubric": {
-        "score": 1.0,
+        "score": 0.7,
         "threshold": 0.85,
         "min_per_dim": 3,
         "dimensions": [
           "test",
           "security"
         ],
-        "passed": true,
-        "test_count": 3,
-        "security_count": 3,
+        "passed": false,
+        "test_count": 1,
+        "security_count": 2,
         "grounded_rate": 1.0,
         "actionable_rate": 1.0,
         "duplicate_pairs": 0,
         "dropped_count": 0,
-        "feedback": [],
-        "llm_judge": {
-          "status": "ok",
-          "test_depth": 4,
-          "security_depth": 5,
-          "actionability": 5,
-          "overall": 4.7,
-          "shallow_findings": [],
-          "rationale": "Bản review phát hiện chính xác lỗ hổng SQL injection và các thiếu sót quan trọng về bảo mật lẫn test case.",
-          "total_tokens": 1355,
-          "cost_usd": 0.000153
-        }
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 1/3 test gap cụ thể.",
+          "Thiếu độ phủ bảo mật: mới có 2/3 rủi ro security cụ thể."
+        ]
       },
       "quality": {
         "dimensions": [
@@ -1677,47 +2411,163 @@
         "matched_defects": [
           "sec_webhook_signature",
           "sec_sql_injection_refund",
-          "test_unknown_event_invalid_payload"
+          "test_gateway_failure"
         ],
         "missed_defects": [
           "sec_amount_tampering",
           "test_webhook_idempotency",
-          "test_gateway_failure"
+          "test_unknown_event_invalid_payload"
         ],
         "matched_count": 3,
         "defect_recall": 0.5,
-        "precision_estimate": 0.5,
+        "precision_estimate": 1.0,
         "grounded_rate": 1.0,
-        "rubric_score": 1.0,
-        "composite_quality": 70.0,
-        "cost_per_defect_usd": 0.000377
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 9.1e-05
       },
-      "iterations_used": 2,
-      "max_iterations": 2,
-      "total_tokens": 5423,
-      "input_tokens": 2166,
-      "output_tokens": 1902,
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 988,
+      "input_tokens": 409,
+      "output_tokens": 579,
       "cached_tokens": 0,
-      "cost_usd": 0.00113,
-      "latency_s": 16.94,
-      "api_latency_s": 5.6,
-      "wait_s": 9.78,
-      "effective_parallel_latency_s": 4.13,
+      "cost_usd": 0.000273,
+      "latency_s": 3.42,
+      "api_latency_s": 2.19,
+      "wait_s": 1.23,
+      "effective_parallel_latency_s": 2.19,
+      "traces": [
+        {
+          "stage": "single_review",
+          "branch": "all",
+          "iteration": 0,
+          "status": "ok",
+          "latency_s": 3.42,
+          "api_latency_s": 2.19,
+          "wait_s": 1.23,
+          "attempts": 1,
+          "input_tokens": 409,
+          "output_tokens": 579,
+          "cached_tokens": 0,
+          "total_tokens": 988,
+          "cost_usd": 0.000273,
+          "error": null
+        }
+      ],
+      "dlq_reason": null,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "run_id": "w02-par-57cadd0f",
+      "pr_id": "PR-04",
+      "mode": "parallel_sectioning",
+      "status": "completed",
+      "findings": [
+        {
+          "id": "S1",
+          "category": "security",
+          "severity": "critical",
+          "title": "Lỗ hổng SQL Injection qua chuỗi f-string",
+          "detail": "Biến booking_id được lấy trực tiếp từ request.json và nhúng trực tiếp vào câu lệnh SQL thông qua f-string, cho phép kẻ tấn công thực hiện các truy vấn SQL độc hại.",
+          "suggestion": "Sử dụng truy vấn có tham số (parameterized query) thay vì f-string để ngăn chặn SQL Injection.",
+          "citations": [
+            "db.execute(f\"UPDATE bookings SET status = 'refunded' WHERE id = {booking_id}\")"
+          ]
+        },
+        {
+          "id": "T1",
+          "category": "test",
+          "severity": "high",
+          "title": "Thiếu kiểm thử cho sự kiện không khớp (unhandled event)",
+          "detail": "Kánh trả về khi event không nằm trong các giá trị được xử lý chưa được kiểm thử.",
+          "suggestion": "Thêm test case gửi event lạ, kiểm tra kết quả trả về là {'ignored': True} và HTTP code 200.",
+          "citations": [
+            "return {'ignored': True}, 200"
+          ]
+        },
+        {
+          "id": "T2",
+          "category": "test",
+          "severity": "medium",
+          "title": "Thiếu kiểm thử khi thiếu trường amount trong sự kiện hoàn tiền",
+          "detail": "Sử dụng giá trị mặc định 0 khi thiếu amount chưa được kiểm thử kịch bản truyền vào.",
+          "suggestion": "Thêm test case gửi 'refund_requested' không kèm 'amount', assert payment_gateway.refund được gọi với amount = 0.",
+          "citations": [
+            "amount = payload.get('amount', 0)"
+          ]
+        }
+      ],
+      "dropped_findings": [],
+      "rubric": {
+        "score": 0.7,
+        "threshold": 0.85,
+        "min_per_dim": 3,
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "passed": false,
+        "test_count": 2,
+        "security_count": 1,
+        "grounded_rate": 1.0,
+        "actionable_rate": 1.0,
+        "duplicate_pairs": 0,
+        "dropped_count": 0,
+        "feedback": [
+          "Thiếu độ phủ kiểm thử: mới có 2/3 test gap cụ thể.",
+          "Thiếu độ phủ bảo mật: mới có 1/3 rủi ro security cụ thể."
+        ]
+      },
+      "quality": {
+        "dimensions": [
+          "test",
+          "security"
+        ],
+        "matched_defects": [
+          "sec_sql_injection_refund",
+          "test_gateway_failure",
+          "test_unknown_event_invalid_payload"
+        ],
+        "missed_defects": [
+          "sec_webhook_signature",
+          "sec_amount_tampering",
+          "test_webhook_idempotency"
+        ],
+        "matched_count": 3,
+        "defect_recall": 0.5,
+        "precision_estimate": 1.0,
+        "grounded_rate": 1.0,
+        "rubric_score": 0.7,
+        "composite_quality": 62.5,
+        "cost_per_defect_usd": 9.5e-05
+      },
+      "iterations_used": 0,
+      "max_iterations": 0,
+      "total_tokens": 1428,
+      "input_tokens": 958,
+      "output_tokens": 470,
+      "cached_tokens": 0,
+      "cost_usd": 0.000284,
+      "latency_s": 10.83,
+      "api_latency_s": 8.83,
+      "wait_s": 6.81,
+      "effective_parallel_latency_s": 4.81,
       "traces": [
         {
           "stage": "parallel_review",
           "branch": "test_review",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 4.05,
-          "api_latency_s": 1.8,
-          "wait_s": 2.25,
+          "latency_s": 7.12,
+          "api_latency_s": 4.81,
+          "wait_s": 2.31,
           "attempts": 1,
           "input_tokens": 494,
-          "output_tokens": 560,
+          "output_tokens": 288,
           "cached_tokens": 0,
-          "total_tokens": 1054,
-          "cost_usd": 0.000273,
+          "total_tokens": 782,
+          "cost_usd": 0.000165,
           "error": null
         },
         {
@@ -1725,307 +2575,15 @@
           "branch": "security_review",
           "iteration": 0,
           "status": "ok",
-          "latency_s": 5.97,
-          "api_latency_s": 1.47,
+          "latency_s": 8.52,
+          "api_latency_s": 4.02,
           "wait_s": 4.5,
           "attempts": 1,
           "input_tokens": 464,
-          "output_tokens": 306,
-          "cached_tokens": 0,
-          "total_tokens": 770,
-          "cost_usd": 0.000169,
-          "error": null
-        },
-        {
-          "stage": "evaluator_refiner",
-          "branch": "refine",
-          "iteration": 1,
-          "status": "ok",
-          "latency_s": 5.36,
-          "api_latency_s": 2.33,
-          "wait_s": 3.03,
-          "attempts": 1,
-          "input_tokens": 1208,
-          "output_tokens": 1036,
-          "cached_tokens": 0,
-          "total_tokens": 2244,
-          "cost_usd": 0.000535,
-          "error": null
-        },
-        {
-          "stage": "llm_judge",
-          "branch": "judge",
-          "iteration": 2,
-          "status": "ok",
-          "latency_s": 0.0,
-          "api_latency_s": 0.0,
-          "wait_s": 0.0,
-          "attempts": 1,
-          "input_tokens": 0,
-          "output_tokens": 0,
-          "cached_tokens": 0,
-          "total_tokens": 1355,
-          "cost_usd": 0.000153,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-eval-32e98f44",
-      "pr_id": "PR-01",
-      "mode": "single_then_evaluator",
-      "status": "passed_evaluator",
-      "findings": [
-        {
-          "id": "F1",
-          "category": "security",
-          "severity": "critical",
-          "title": "Lỗ hổng SQL Injection nghiêm trọng trong truy vấn kiểm tra trùng lịch và câu lệnh INSERT",
-          "detail": "Mã nguồn nối chuỗi trực tiếp giá trị `str(room_id)` và `end` vào câu lệnh SQL `SELECT` cũng như sử dụng f-string chứa `room_id`, `current_user.id`, `start`, và `end` trong câu lệnh `INSERT`, cho phép kẻ tấn công thực hiện trích xuất dữ liệu hoặc phá hoại cơ sở dữ liệu qua input độc hại.",
-          "suggestion": "Sử dụng parameterized query (prepared statements) thay vì nối chuỗi trực tiếp. Ví dụ: `db.query('SELECT id FROM bookings WHERE room_id = %s AND start_time < %s', (room_id, end))`. HTTP status code cho lỗi liên quan đến dữ liệu không hợp lệ nếu xảy ra là 400 hoặc 500.",
-          "citations": [
-            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)",
-            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
-          ]
-        },
-        {
-          "id": "F2",
-          "category": "test",
-          "severity": "high",
-          "title": "Logic kiểm tra trùng lặp lịch họp chưa đầy đủ và chưa xử lý ngoại lệ dữ liệu thiếu",
-          "detail": "Truy vấn kiểm tra trùng lịch chỉ check điều kiện `start_time < end` mà không kiểm tra khoảng thời gian giao nhau đầy đủ (ví dụ: `start_time < end AND end_time > start`), dẫn đến việc bỏ sót các ca đặt phòng trùng lặp khác. Ngoài ra, việc truy cập trực tiếp `data['room_id']` mà không validate có thể gây lỗi KeyError (500 Internal Server Error) khi request thiếu trường dữ liệu.",
-          "suggestion": "Bổ sung unit test và integration test cho các kịch bản: (1) Trùng một phần thời gian, (2) Trùm hoàn toàn thời gian, (3) Thiếu trường dữ liệu trả về HTTP 400. Viết lại câu lệnh SQL kiểm tra khoảng thời gian giao nhau chính xác.",
-          "citations": [
-            "existing = db.query('SELECT id FROM bookings WHERE room_id = ' + str(room_id) + ' AND start_time < ' + end)"
-          ]
-        },
-        {
-          "id": "F4",
-          "category": "test",
-          "severity": "medium",
-          "title": "Thiếu kịch bản kiểm thử biên cho thời gian bắt đầu và kết thúc (Boundary Test Gap)",
-          "detail": "Chưa có kiểm thử cho trường hợp thời điểm bắt đầu (`start_time`) bằng hoặc sau thời điểm kết thúc (`end_time`), hoặc đặt phòng với khoảng thời gian âm / bằng 0.",
-          "suggestion": "Bổ sung test case kiểm tra dữ liệu thời gian không hợp lệ (ví dụ: start_time >= end_time) và bổ sung validation trả về HTTP 400 Bad Request trong code xử lý.",
-          "citations": [
-            "start = data['start_time']",
-            "end = data['end_time']"
-          ]
-        },
-        {
-          "id": "F3",
-          "category": "security",
-          "severity": "medium",
-          "title": "Thiếu kiểm tra quyền sở hữu hoặc phân quyền (Broken Object Level Authorization / Unauthorized Booking)",
-          "detail": "Endpoint nhận `current_user` nhưng trong câu lệnh `INSERT` lại sử dụng trực tiếp `current_user.id` mà không xác thực xem người dùng này có quyền đặt phòng cho `room_id` đó hay không hoặc có bị ràng buộc tenant/chi nhánh không.",
-          "suggestion": "Bổ sung kiểm tra phân quyền người dùng đối với phòng họp trước khi cho phép insert. Trả về HTTP 403 Forbidden nếu user không có quyền đặt phòng này.",
-          "citations": [
-            "booking_id = db.execute(f\"INSERT INTO bookings(room_id, user_id, start_time, end_time) VALUES ({room_id}, {current_user.id}, '{start}', '{end}')\")"
-          ]
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 1.0,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "passed": true,
-        "test_count": 2,
-        "security_count": 2,
-        "grounded_rate": 1.0,
-        "actionable_rate": 1.0,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": []
-      },
-      "quality": {
-        "dimensions": [
-          "test",
-          "security"
-        ],
-        "matched_defects": [
-          "test_race_condition",
-          "test_invalid_time_range",
-          "sec_sql_injection",
-          "sec_input_validation"
-        ],
-        "missed_defects": [],
-        "matched_count": 4,
-        "defect_recall": 1.0,
-        "precision_estimate": 1.0,
-        "grounded_rate": 1.0,
-        "rubric_score": 1.0,
-        "composite_quality": 100.0,
-        "cost_per_defect_usd": 0.000204
-      },
-      "iterations_used": 1,
-      "max_iterations": 2,
-      "total_tokens": 3163,
-      "input_tokens": 1494,
-      "output_tokens": 1669,
-      "cached_tokens": 0,
-      "cost_usd": 0.000817,
-      "latency_s": 8.06,
-      "api_latency_s": 4.75,
-      "wait_s": 3.31,
-      "effective_parallel_latency_s": 4.75,
-      "traces": [
-        {
-          "stage": "single_review",
-          "branch": "all",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 2.14,
-          "api_latency_s": 2.14,
-          "wait_s": 0.0,
-          "attempts": 1,
-          "input_tokens": 407,
-          "output_tokens": 627,
-          "cached_tokens": 0,
-          "total_tokens": 1034,
-          "cost_usd": 0.000291,
-          "error": null
-        },
-        {
-          "stage": "evaluator_refiner",
-          "branch": "refine",
-          "iteration": 1,
-          "status": "ok",
-          "latency_s": 5.92,
-          "api_latency_s": 2.61,
-          "wait_s": 3.31,
-          "attempts": 1,
-          "input_tokens": 1087,
-          "output_tokens": 1042,
-          "cached_tokens": 0,
-          "total_tokens": 2129,
-          "cost_usd": 0.000526,
-          "error": null
-        }
-      ],
-      "dlq_reason": null,
-      "model": "gemini-3.5-flash-lite"
-    },
-    {
-      "run_id": "w02-vote-caf8b21b",
-      "pr_id": "PR-02",
-      "mode": "voting_security",
-      "status": "completed",
-      "findings": [
-        {
-          "id": "S1",
-          "category": "security",
-          "severity": "critical",
-          "title": "Thiếu kiểm tra quyền sở hữu booking (Insecure Direct Object Reference - IDOR)",
-          "detail": "Hàm `delete_booking` không kiểm tra xem `current_user.id` có khớp với `user_id` của booking chuẩn bị bị xóa hay không, cho phép bất kỳ người dùng đã xác thực nào cũng có thể xóa đặt phòng của người dùng khác.",
-          "suggestion": "Thêm điều kiện kiểm tra `row['user_id'] == current_user.id` trước khi thực hiện câu lệnh xóa trong cơ sở dữ liệu.",
-          "citations": [
-            "row = db.query('SELECT id, user_id FROM bookings WHERE id = ?', [booking_id])",
-            "db.execute('DELETE FROM bookings WHERE id = ?', [booking_id])"
-          ],
-          "votes": 3
-        }
-      ],
-      "dropped_findings": [],
-      "rubric": {
-        "score": 0.7,
-        "threshold": 0.85,
-        "min_per_dim": 2,
-        "dimensions": [
-          "security"
-        ],
-        "passed": false,
-        "test_count": 0,
-        "security_count": 1,
-        "grounded_rate": 1.0,
-        "actionable_rate": 1.0,
-        "duplicate_pairs": 0,
-        "dropped_count": 0,
-        "feedback": [
-          "Thiếu độ phủ bảo mật: mới có 1/2 rủi ro security cụ thể."
-        ]
-      },
-      "quality": {
-        "dimensions": [
-          "security"
-        ],
-        "matched_defects": [
-          "sec_idor_ownership"
-        ],
-        "missed_defects": [
-          "sec_audit_pii_log"
-        ],
-        "matched_count": 1,
-        "defect_recall": 0.5,
-        "precision_estimate": 1.0,
-        "grounded_rate": 1.0,
-        "rubric_score": 0.7,
-        "composite_quality": 62.5,
-        "cost_per_defect_usd": 0.000403
-      },
-      "iterations_used": 0,
-      "max_iterations": 0,
-      "total_tokens": 1954,
-      "input_tokens": 1260,
-      "output_tokens": 694,
-      "cached_tokens": 0,
-      "cost_usd": 0.000403,
-      "latency_s": 12.14,
-      "api_latency_s": 3.65,
-      "wait_s": 10.89,
-      "effective_parallel_latency_s": 1.28,
-      "traces": [
-        {
-          "stage": "vote_security",
-          "branch": "sample-1",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 3.01,
-          "api_latency_s": 1.12,
-          "wait_s": 1.89,
-          "attempts": 1,
-          "input_tokens": 420,
-          "output_tokens": 226,
+          "output_tokens": 182,
           "cached_tokens": 0,
           "total_tokens": 646,
-          "cost_usd": 0.000132,
-          "error": null
-        },
-        {
-          "stage": "vote_security",
-          "branch": "sample-2",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 5.78,
-          "api_latency_s": 1.28,
-          "wait_s": 4.5,
-          "attempts": 1,
-          "input_tokens": 420,
-          "output_tokens": 195,
-          "cached_tokens": 0,
-          "total_tokens": 615,
-          "cost_usd": 0.00012,
-          "error": null
-        },
-        {
-          "stage": "vote_security",
-          "branch": "sample-3",
-          "iteration": 0,
-          "status": "ok",
-          "latency_s": 5.75,
-          "api_latency_s": 1.25,
-          "wait_s": 4.5,
-          "attempts": 1,
-          "input_tokens": 420,
-          "output_tokens": 273,
-          "cached_tokens": 0,
-          "total_tokens": 693,
-          "cost_usd": 0.000151,
+          "cost_usd": 0.000119,
           "error": null
         }
       ],
@@ -2033,7 +2591,7 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-eval-884c26ae",
+      "run_id": "w02-eval-30489964",
       "pr_id": "PR-01",
       "mode": "parallel_evaluator",
       "status": "max_iterations_reached",
@@ -2110,7 +2668,7 @@
       "output_tokens": 360,
       "cached_tokens": 0,
       "cost_usd": 0.000216,
-      "latency_s": 0.02,
+      "latency_s": 0.0,
       "api_latency_s": 0.0,
       "wait_s": 0.0,
       "effective_parallel_latency_s": 0.0,
@@ -2184,7 +2742,7 @@
       "model": "gemini-3.5-flash-lite"
     },
     {
-      "run_id": "w02-single-f2356d6a",
+      "run_id": "w02-single-384f3646",
       "pr_id": "PR-BAD",
       "mode": "single_pass",
       "status": "stopped_input_gate",

@@ -14,6 +14,7 @@ Các cải tiến hoàn chỉnh:
 from __future__ import annotations
 
 import json
+import math
 import re
 import time
 import uuid
@@ -85,7 +86,8 @@ SECURITY_BRANCH_INSTRUCTIONS = (
 
 REFINER_INSTRUCTIONS = (
     "Bạn là bước tinh chỉnh (Refiner) sau khi Evaluator chấm rubric chưa đạt. "
-    "Hãy giữ lại các finding hợp lệ đã có và BỔ SUNG đúng những khoảng trống được nêu trong feedback. "
+    "Hãy giữ lại các finding hợp lệ đã có và CHỈ bổ sung đúng những lỗ hổng trọng tâm còn thiếu được nêu trong feedback. "
+    "KHÔNG lặp lại ý cũ, KHÔNG xẻ nhỏ một lỗi thành nhiều finding, KHÔNG thêm nhận xét phụ không có bằng chứng trực tiếp trong code. "
     "Mọi finding phải có citations nguyên văn từ code và suggestion kỹ thuật cụ thể. "
     "Trả về JSON theo schema: "
     '{"findings":[{"id":"F1","category":"test|security","severity":"critical|high|medium|low",'
@@ -873,7 +875,16 @@ def run_parallel_evaluator(
             append_dlq({"run_id": run_id, "pr_id": res.pr_id, "mode": res.mode, "stage": "evaluator_refiner", "iteration": iteration, "error": trace.error}, dlq_path)
             break
 
-        candidate_merged = fan_in_rank(fan_in_merge([best_findings, kept]))
+        merged_raw = fan_in_rank(fan_in_merge([best_findings, kept]))
+        # Giới hạn số finding/nhánh để Refiner tập trung lỗi cốt lõi, tránh giảm precision do sinh thêm ý phụ.
+        max_per_dim = min_per_dim + 1
+        dim_counts: dict[str, int] = {}
+        candidate_merged: list[dict] = []
+        for f in merged_raw:
+            cat = str(f.get("category") or "")
+            if dim_counts.get(cat, 0) < max_per_dim:
+                candidate_merged.append(f)
+                dim_counts[cat] = dim_counts.get(cat, 0) + 1
         candidate_rubric = evaluate_rubric(candidate_merged, pr["code"], len(dropped), min_per_dim=min_per_dim)
         if candidate_rubric["score"] >= best_rubric.get("score", 0.0):
             best_findings = candidate_merged
@@ -885,7 +896,8 @@ def run_parallel_evaluator(
             break
     else:
         res.status = "max_iterations_reached"
-        res.dlq_reason = f"Đạt giới hạn {cap} vòng lặp nhưng rubric vẫn {best_rubric.get('score')} < {RUBRIC_PASS_THRESHOLD}"
+        detail_msg = "; ".join(best_rubric.get("feedback") or []) or f"score={best_rubric.get('score')} < {RUBRIC_PASS_THRESHOLD}"
+        res.dlq_reason = f"Đạt giới hạn {cap} vòng lặp nhưng chưa đạt điều kiện rubric ({detail_msg})"
         append_dlq(
             {
                 "run_id": run_id,
@@ -1024,3 +1036,43 @@ def summarize_quality_vs_cost(results: list[WorkflowResult]) -> list[dict]:
             }
         )
     return summary
+
+
+def summarize_variance(results: list[WorkflowResult]) -> list[dict]:
+    """Tính mean / std / min / max trên các lượt chạy lặp cùng (pr_id, mode) để đo phương sai."""
+    groups: dict[tuple[str, str], list[WorkflowResult]] = {}
+    for r in results:
+        groups.setdefault((r.pr_id, r.mode), []).append(r)
+
+    stats: list[dict] = []
+    for (pr_id, mode), items in sorted(groups.items()):
+        if len(items) < 2:
+            continue
+        quals = [float(i.quality.get("composite_quality", 0.0)) for i in items]
+        recs = [float(i.quality.get("defect_recall", 0.0)) for i in items]
+        toks = [float(i.total_tokens) for i in items]
+
+        def _ms(vals: list[float]) -> tuple[float, float]:
+            mean = sum(vals) / len(vals)
+            var = sum((x - mean) ** 2 for x in vals) / len(vals)
+            return round(mean, 2), round(math.sqrt(var), 2)
+
+        q_mean, q_std = _ms(quals)
+        r_mean, r_std = _ms(recs)
+        t_mean, t_std = _ms(toks)
+        stats.append(
+            {
+                "pr_id": pr_id,
+                "mode": mode,
+                "trials": len(items),
+                "quality_mean": q_mean,
+                "quality_std": q_std,
+                "quality_min": round(min(quals), 1),
+                "quality_max": round(max(quals), 1),
+                "recall_mean": r_mean,
+                "recall_std": r_std,
+                "tokens_mean": t_mean,
+                "tokens_std": t_std,
+            }
+        )
+    return stats
