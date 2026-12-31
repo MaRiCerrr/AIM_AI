@@ -64,6 +64,17 @@ flowchart TD
 | Harness kiểm soát gì? | Quyền/sandbox, `hooks.PreToolUse`, context repo, skill, vòng lặp tool | Danh sách tool cố định, xác thực Jira/Splunk, retry/budget, format báo cáo và trace nội bộ |
 | Khi nào chọn? | Mặc định cho công việc dev hằng ngày | Khi cần tích hợp hệ thống nội bộ và ràng buộc nghiệp vụ riêng |
 
+### 5.1. So sánh vòng lặp tự viết vs framework có sẵn (`AG 18`)
+
+| Tiêu chí | Vòng lặp tự viết ([harness.py](harness.py)) | Framework có sẵn (Claude Agent SDK / LangGraph / Codex CLI) |
+|---|---|---|
+| **Persistence (lưu trạng thái)** | Tự viết checkpoint JSON đơn giản ([checkpoint-live.json](checkpoint-live.json)); tự lo khôi phục/khoá đồng thời khi mở rộng | Có sẵn thread/checkpointer bền vững (SQLite/Postgres), resume/fork phiên trực tiếp |
+| **Approvals (phê duyệt HITL)** | Tự cài `ask` gate + mã xác nhận (`approved_calls`); đơn giản, dễ kiểm soát nhưng không có UI sẵn | Hỗ trợ `interrupt` / approval flow, `permission_mode`, hook `PreToolUse` chuẩn |
+| **Tracing (ghi vết)** | Tự ghi JSONL ([trace-demo.jsonl](trace-demo.jsonl), [trace-live.jsonl](trace-live.jsonl)); gọn, không phụ thuộc ngoài | Có sẵn trace có cấu trúc, OpenTelemetry/LangSmith, thống kê `usage` & `cached_tokens` |
+| **Sandbox (cô lập thực thi)** | Chưa có cô lập cấp OS; mới chặn bằng danh sách `allow`/`deny` và kiểm tra path trong Python | Có sẵn sandbox cấp hệ điều hành (như `--sandbox read-only` của `codex-cli`, container/microVM) |
+
+**Lý do chọn:** Trong bài học và các luồng nghiệp vụ nhỏ/minh bạch (như triage log CI của BookRoom), vòng lặp Python tự viết (~350 dòng) giúp nắm rõ 100% cơ chế 8 thành phần và không phụ thuộc SDK nặng. Khi chạy **production** cần bền vững trạng thái dài ngày, HITL chuẩn, trace tập trung hoặc **sandbox cấp OS** cho lệnh shell/code không tin cậy, nên chọn framework có sẵn (Claude Agent SDK, LangGraph hoặc Codex CLI).
+
 ## 6. Kết quả kiểm thử
 
 ### 6.1. Harness có sẵn — Codex CLI (`--sandbox read-only` → [log-codex-cli.md](log-codex-cli.md))

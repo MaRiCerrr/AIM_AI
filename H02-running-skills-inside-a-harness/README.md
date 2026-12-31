@@ -6,6 +6,7 @@
 Một **skill** chỉ là các file thụ động (`SKILL.md`, tài liệu tham khảo, script). **Harness** là bên biến chúng thành năng lực thực sự: quét thư mục lúc khởi động, hiển thị mô tả ngắn cho model, nạp hướng dẫn khi được chọn và cung cấp tool để đọc file/chạy script trong phạm vi quyền cho phép.
 
 - **Nguyên tắc cốt lõi:** Skill **không bao giờ** làm được nhiều hơn những gì tool và quyền của harness cho phép.
+- **Khi nào nên đóng gói thành skill chạy trong harness?** Khi quy trình của team lặp lại nhiều lần (triage bug, thiết kế test case, viết release note), cần tái sử dụng cho nhiều agent và muốn tách hướng dẫn/script khỏi prompt hệ thống để chỉ nạp khi cần.
 
 ## 2. Ba mức nạp skill (`c0`)
 
