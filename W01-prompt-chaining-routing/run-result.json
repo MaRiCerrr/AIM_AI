@@ -1,0 +1,964 @@
+[
+  {
+    "trace_id": "wf-1da39f9abb",
+    "scenario": "live",
+    "ticket_id": "TKT-01",
+    "ticket_title": "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
+    "model": "gemini-3.5-flash-lite",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "completed",
+    "stage_calls": [
+      "classify",
+      "generate_tests"
+    ],
+    "total_duration_s": 6.0,
+    "tokens": {
+      "input_tokens": 1068,
+      "output_tokens": 631,
+      "cached_tokens": 0,
+      "total_tokens": 1699
+    },
+    "classification": {
+      "category": "bug",
+      "priority": "P1",
+      "confidence": 0.95,
+      "rationale": "Ticket mô tả lỗi hệ thống cho phép đặt trùng phòng họp khi xảy ra điều kiện tranh chấp thời gian (race condition), vi phạm kỳ vọng nghiệp vụ.",
+      "citations": [
+        "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
+        "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
+      ]
+    },
+    "routing": {
+      "route": "generate_bug_regression_tests",
+      "needs_generator": true,
+      "reason": "Đủ ngưỡng tin cậy (0.95 >= 0.75) — chuyển nhánh generate_bug_regression_tests.",
+      "confidence": 0.95,
+      "threshold": 0.75
+    },
+    "test_suite": {
+      "test_suite_name": "BookRoom Regression Test Suite - Race Condition Duplicate Booking",
+      "route": "generate_bug_regression_tests",
+      "tests": [
+        {
+          "id": "TC-01",
+          "title": "Tái hiện lỗi đặt trùng phòng họp khi xác nhận đồng thời",
+          "type": "regression",
+          "preconditions": "User A và user B cùng mở phòng P302 khung 14:00-15:00 ngày 2026-12-20",
+          "steps": [
+            "User A và user B bấm 'Xác nhận đặt phòng' đồng thời trong vòng 200ms",
+            "Kiểm tra mã phản hồi HTTP trả về cho cả hai yêu cầu",
+            "Kiểm tra số lượng bản ghi được tạo trong bảng bookings"
+          ],
+          "expected": "Một yêu cầu nhận HTTP 201 thành công, yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt, không tạo 2 bản ghi trùng lịch.",
+          "citations": [
+            "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
+          ]
+        },
+        {
+          "id": "TC-02",
+          "title": "Kiểm chứng trạng thái mong đợi khi có tranh chấp đặt phòng",
+          "type": "positive",
+          "preconditions": "Phòng P302 chưa được đặt trong khung 14:00-15:00 ngày 2026-12-20",
+          "steps": [
+            "Gửi đồng thời các yêu cầu đặt phòng từ nhiều user cho cùng phòng và khung giờ",
+            "Xác nhận kết quả xử lý từ hệ thống"
+          ],
+          "expected": "chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt.",
+          "citations": [
+            "chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt"
+          ]
+        }
+      ]
+    },
+    "dlq_entry": null,
+    "errors": [],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Đủ trường bắt buộc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "classify",
+        "status": "ok",
+        "duration_s": 1.171,
+        "reason": "Đã phân loại ticket",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 419,
+          "output_tokens": 124,
+          "cached_tokens": 0,
+          "total_tokens": 543
+        },
+        "detail": {
+          "raw_output": {
+            "category": "bug",
+            "priority": "P1",
+            "confidence": 0.95,
+            "rationale": "Ticket mô tả lỗi hệ thống cho phép đặt trùng phòng họp khi xảy ra điều kiện tranh chấp thời gian (race condition), vi phạm kỳ vọng nghiệp vụ.",
+            "citations": [
+              "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
+              "hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings"
+            ]
+          }
+        }
+      },
+      {
+        "stage": "gate_1_classification",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Output phân loại hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "route",
+        "status": "ok",
+        "duration_s": 0.0,
+        "reason": "Đủ ngưỡng tin cậy (0.95 >= 0.75) — chuyển nhánh generate_bug_regression_tests.",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "route": "generate_bug_regression_tests",
+          "needs_generator": true,
+          "reason": "Đủ ngưỡng tin cậy (0.95 >= 0.75) — chuyển nhánh generate_bug_regression_tests.",
+          "confidence": 0.95,
+          "threshold": 0.75
+        }
+      },
+      {
+        "stage": "generate_tests",
+        "status": "ok",
+        "duration_s": 4.829,
+        "reason": "Đã sinh 2 ca test",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 649,
+          "output_tokens": 507,
+          "cached_tokens": 0,
+          "total_tokens": 1156
+        },
+        "detail": {}
+      },
+      {
+        "stage": "gate_2_tests",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Bộ test hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "wf-b4ceb80ed7",
+    "scenario": "live",
+    "ticket_id": "TKT-02",
+    "ticket_title": "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
+    "model": "gemini-3.5-flash-lite",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "completed",
+    "stage_calls": [
+      "classify",
+      "generate_tests"
+    ],
+    "total_duration_s": 9.031,
+    "tokens": {
+      "input_tokens": 958,
+      "output_tokens": 614,
+      "cached_tokens": 0,
+      "total_tokens": 1572
+    },
+    "classification": {
+      "category": "feature",
+      "priority": "P2",
+      "confidence": 1.0,
+      "rationale": "Ticket yêu cầu bổ sung một tính năng mới là gửi email nhắc lịch tự động và thêm tùy chọn trong cài đặt cá nhân, không phải là báo lỗi hay vấn đề bảo mật.",
+      "citations": [
+        "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
+        "Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân"
+      ]
+    },
+    "routing": {
+      "route": "generate_feature_acceptance_tests",
+      "needs_generator": true,
+      "reason": "Đủ ngưỡng tin cậy (1.00 >= 0.75) — chuyển nhánh generate_feature_acceptance_tests.",
+      "confidence": 1.0,
+      "threshold": 0.75
+    },
+    "test_suite": {
+      "test_suite_name": "Acceptance Tests for Automated 24h Reminder Email",
+      "route": "generate_feature_acceptance_tests",
+      "tests": [
+        {
+          "id": "TC-01",
+          "title": "Gửi email nhắc lịch và hiển thị tùy chọn trong cài đặt cá nhân",
+          "type": "positive",
+          "preconditions": "Người dùng đã đặt phòng thành công và tùy chọn trong cài đặt cá nhân đang ở trạng thái mặc định.",
+          "steps": [
+            "Truy cập vào phần cài đặt cá nhân của người dùng",
+            "Kiểm tra trạng thái của tùy chọn 'Nhận email nhắc trước 24h'",
+            "Chờ đến thời điểm trước 24 giờ so với giờ bắt đầu cuộc họp",
+            "Kiểm tra hộp thư đến của người đặt phòng"
+          ],
+          "expected": "Tùy chọn 'Nhận email nhắc trước 24h' được mặc định bật và người dùng nhận được email nhắc lịch kèm nút hủy nhanh trước giờ bắt đầu cuộc họp 24 giờ.",
+          "citations": [
+            "Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân"
+          ]
+        },
+        {
+          "id": "TC-02",
+          "title": "Không gửi email nhắc lịch khi cuộc họp đã bị hủy",
+          "type": "edge",
+          "preconditions": "Người dùng đã đặt phòng và cuộc họp nằm trong khung thời gian sắp đến hạn gửi email nhắc lịch.",
+          "steps": [
+            "Thực hiện hủy cuộc họp trước thời điểm hệ thống tiến hành gửi email nhắc lịch 24 giờ",
+            "Chờ qua mốc thời điểm gửi email nhắc lịch",
+            "Kiểm tra hệ thống gửi email hoặc hộp thư của người dùng"
+          ],
+          "expected": "Hệ thống không gửi email nhắc lịch nếu cuộc họp đã bị hủy trước thời điểm gửi.",
+          "citations": [
+            "không gửi email nếu cuộc họp đã bị hủy trước thời điểm gửi"
+          ]
+        }
+      ]
+    },
+    "dlq_entry": null,
+    "errors": [],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Đủ trường bắt buộc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "classify",
+        "status": "ok",
+        "duration_s": 4.031,
+        "reason": "Đã phân loại ticket",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 362,
+          "output_tokens": 133,
+          "cached_tokens": 0,
+          "total_tokens": 495
+        },
+        "detail": {
+          "raw_output": {
+            "category": "feature",
+            "priority": "P2",
+            "confidence": 1.0,
+            "rationale": "Ticket yêu cầu bổ sung một tính năng mới là gửi email nhắc lịch tự động và thêm tùy chọn trong cài đặt cá nhân, không phải là báo lỗi hay vấn đề bảo mật.",
+            "citations": [
+              "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
+              "Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân"
+            ]
+          }
+        }
+      },
+      {
+        "stage": "gate_1_classification",
+        "status": "pass",
+        "duration_s": 0.015,
+        "reason": "Output phân loại hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "route",
+        "status": "ok",
+        "duration_s": 0.0,
+        "reason": "Đủ ngưỡng tin cậy (1.00 >= 0.75) — chuyển nhánh generate_feature_acceptance_tests.",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "route": "generate_feature_acceptance_tests",
+          "needs_generator": true,
+          "reason": "Đủ ngưỡng tin cậy (1.00 >= 0.75) — chuyển nhánh generate_feature_acceptance_tests.",
+          "confidence": 1.0,
+          "threshold": 0.75
+        }
+      },
+      {
+        "stage": "generate_tests",
+        "status": "ok",
+        "duration_s": 4.985,
+        "reason": "Đã sinh 2 ca test",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 596,
+          "output_tokens": 481,
+          "cached_tokens": 0,
+          "total_tokens": 1077
+        },
+        "detail": {}
+      },
+      {
+        "stage": "gate_2_tests",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Bộ test hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "wf-ab36abd609",
+    "scenario": "live",
+    "ticket_id": "TKT-03",
+    "ticket_title": "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
+    "model": "gemini-3.5-flash-lite",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "completed",
+    "stage_calls": [
+      "classify",
+      "generate_tests"
+    ],
+    "total_duration_s": 9.094,
+    "tokens": {
+      "input_tokens": 1061,
+      "output_tokens": 557,
+      "cached_tokens": 0,
+      "total_tokens": 1618
+    },
+    "classification": {
+      "category": "security",
+      "priority": "P0",
+      "confidence": 1.0,
+      "rationale": "Ticket mô tả rõ ràng một lỗ hổng bảo mật liên quan đến phân quyền (Broken Object Level Authorization), cho phép user thường hủy đặt phòng của phòng ban khác thông qua endpoint DELETE và đưa ra kỳ vọng HTTP 403 cụ thể.",
+      "citations": [
+        "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
+        "Kiểm thử bảo mật phát hiện endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu",
+        "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log."
+      ]
+    },
+    "routing": {
+      "route": "generate_security_tests",
+      "needs_generator": true,
+      "reason": "Đủ ngưỡng tin cậy (1.00 >= 0.75) — chuyển nhánh generate_security_tests.",
+      "confidence": 1.0,
+      "threshold": 0.75
+    },
+    "test_suite": {
+      "test_suite_name": "Security Tests for Booking Deletion Authorization",
+      "route": "generate_security_tests",
+      "tests": [
+        {
+          "id": "TC-SEC-01",
+          "title": "User thường không thể hủy đặt phòng của phòng ban khác",
+          "type": "security",
+          "preconditions": "User thường A có JWT hợp lệ, và có một booking_id của phòng ban khác do User B tạo.",
+          "steps": [
+            "Đăng nhập bằng tài khoản của User A để lấy JWT.",
+            "Gửi request DELETE /api/bookings/{id} với id của booking thuộc về User B kèm JWT của User A."
+          ],
+          "expected": "Hệ thống từ chối truy cập, trả về HTTP 403 Forbidden và ghi audit log.",
+          "citations": [
+            "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log."
+          ]
+        },
+        {
+          "id": "TC-SEC-02",
+          "title": "Yêu cầu cung cấp JWT hợp lệ khi gọi API hủy đặt phòng",
+          "type": "negative",
+          "preconditions": "Có một booking_id tồn tại trong hệ thống.",
+          "steps": [
+            "Gửi request DELETE /api/bookings/{id} mà không cung cấp header Authorization chứa JWT."
+          ],
+          "expected": "Hệ thống từ chối truy cập do chưa xác thực, trả về HTTP 401 Unauthorized.",
+          "citations": [
+            "endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ"
+          ]
+        }
+      ]
+    },
+    "dlq_entry": null,
+    "errors": [],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Đủ trường bắt buộc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "classify",
+        "status": "ok",
+        "duration_s": 4.531,
+        "reason": "Đã phân loại ticket",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 388,
+          "output_tokens": 173,
+          "cached_tokens": 0,
+          "total_tokens": 561
+        },
+        "detail": {
+          "raw_output": {
+            "category": "security",
+            "priority": "P0",
+            "confidence": 1.0,
+            "rationale": "Ticket mô tả rõ ràng một lỗ hổng bảo mật liên quan đến phân quyền (Broken Object Level Authorization), cho phép user thường hủy đặt phòng của phòng ban khác thông qua endpoint DELETE và đưa ra kỳ vọng HTTP 403 cụ thể.",
+            "citations": [
+              "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
+              "Kiểm thử bảo mật phát hiện endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu",
+              "Kỳ vọng trả HTTP 403 Forbidden và ghi audit log."
+            ]
+          }
+        }
+      },
+      {
+        "stage": "gate_1_classification",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Output phân loại hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "route",
+        "status": "ok",
+        "duration_s": 0.0,
+        "reason": "Đủ ngưỡng tin cậy (1.00 >= 0.75) — chuyển nhánh generate_security_tests.",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "route": "generate_security_tests",
+          "needs_generator": true,
+          "reason": "Đủ ngưỡng tin cậy (1.00 >= 0.75) — chuyển nhánh generate_security_tests.",
+          "confidence": 1.0,
+          "threshold": 0.75
+        }
+      },
+      {
+        "stage": "generate_tests",
+        "status": "ok",
+        "duration_s": 4.563,
+        "reason": "Đã sinh 2 ca test",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 673,
+          "output_tokens": 384,
+          "cached_tokens": 0,
+          "total_tokens": 1057
+        },
+        "detail": {}
+      },
+      {
+        "stage": "gate_2_tests",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Bộ test hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "wf-af4a409538",
+    "scenario": "live",
+    "ticket_id": "TKT-04",
+    "ticket_title": "Màn hình lịch hơi lạ lúc chiều",
+    "model": "gemini-3.5-flash-lite",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "escalated_low_confidence",
+    "stage_calls": [
+      "classify"
+    ],
+    "total_duration_s": 4.125,
+    "tokens": {
+      "input_tokens": 342,
+      "output_tokens": 157,
+      "cached_tokens": 0,
+      "total_tokens": 499
+    },
+    "classification": {
+      "category": "ambiguous",
+      "priority": "P3",
+      "confidence": 0.9,
+      "rationale": "Ticket không cung cấp thông tin cụ thể về lỗi, không rõ tính năng nào bị ảnh hưởng, không có bước tái hiện rõ ràng và người báo cáo cũng không chắc chắn liệu có lỗi xảy ra hay không.",
+      "citations": [
+        "Màn hình lịch hơi lạ lúc chiều",
+        "Mình mở web thấy cái gì đó không giống hôm qua lắm, bấm qua lại vài tab rồi quay về thì thấy khác. Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện. Nhờ mọi người xem giúp nhé."
+      ]
+    },
+    "routing": {
+      "route": "escalate_human",
+      "needs_generator": false,
+      "reason": "Phân loại 'ambiguous' cần người triage xác nhận trước khi sinh test.",
+      "confidence": 0.9,
+      "threshold": 0.75
+    },
+    "test_suite": null,
+    "dlq_entry": null,
+    "errors": [],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Đủ trường bắt buộc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "classify",
+        "status": "ok",
+        "duration_s": 4.125,
+        "reason": "Đã phân loại ticket",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 342,
+          "output_tokens": 157,
+          "cached_tokens": 0,
+          "total_tokens": 499
+        },
+        "detail": {
+          "raw_output": {
+            "category": "ambiguous",
+            "priority": "P3",
+            "confidence": 0.9,
+            "rationale": "Ticket không cung cấp thông tin cụ thể về lỗi, không rõ tính năng nào bị ảnh hưởng, không có bước tái hiện rõ ràng và người báo cáo cũng không chắc chắn liệu có lỗi xảy ra hay không.",
+            "citations": [
+              "Màn hình lịch hơi lạ lúc chiều",
+              "Mình mở web thấy cái gì đó không giống hôm qua lắm, bấm qua lại vài tab rồi quay về thì thấy khác. Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện. Nhờ mọi người xem giúp nhé."
+            ]
+          }
+        }
+      },
+      {
+        "stage": "gate_1_classification",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Output phân loại hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "route",
+        "status": "ok",
+        "duration_s": 0.0,
+        "reason": "Phân loại 'ambiguous' cần người triage xác nhận trước khi sinh test.",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "route": "escalate_human",
+          "needs_generator": false,
+          "reason": "Phân loại 'ambiguous' cần người triage xác nhận trước khi sinh test.",
+          "confidence": 0.9,
+          "threshold": 0.75
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "wf-33dd663e42",
+    "scenario": "live",
+    "ticket_id": "TKT-05",
+    "ticket_title": "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
+    "model": "gemini-3.5-flash-lite",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "escalated_docs_queue",
+    "stage_calls": [
+      "classify"
+    ],
+    "total_duration_s": 4.421,
+    "tokens": {
+      "input_tokens": 361,
+      "output_tokens": 166,
+      "cached_tokens": 0,
+      "total_tokens": 527
+    },
+    "classification": {
+      "category": "docs",
+      "priority": "P3",
+      "confidence": 1.0,
+      "rationale": "Ticket yêu cầu cập nhật nội dung tài liệu hướng dẫn sử dụng PDF do sai sót chính tả/quy định thời gian, không có thay đổi về code hay backend.",
+      "citations": [
+        "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
+        "Trong file hướng dẫn sử dụng BookRoom (trang 4, mục Chính sách hủy phòng) đang ghi 'Vui lòng hủy trước 2 giờ', nhưng quy định hiện hành của công ty là hủy trước 1 giờ. Không có thay đổi code hay backend, chỉ cần cập nhật nội dung tài liệu PDF."
+      ]
+    },
+    "routing": {
+      "route": "escalate_docs_queue",
+      "needs_generator": false,
+      "reason": "Ticket tài liệu không thay đổi code — chuyển thẳng hàng đợi tài liệu.",
+      "confidence": 1.0,
+      "threshold": 0.75
+    },
+    "test_suite": null,
+    "dlq_entry": null,
+    "errors": [],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Đủ trường bắt buộc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "classify",
+        "status": "ok",
+        "duration_s": 4.421,
+        "reason": "Đã phân loại ticket",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 361,
+          "output_tokens": 166,
+          "cached_tokens": 0,
+          "total_tokens": 527
+        },
+        "detail": {
+          "raw_output": {
+            "category": "docs",
+            "priority": "P3",
+            "confidence": 1.0,
+            "rationale": "Ticket yêu cầu cập nhật nội dung tài liệu hướng dẫn sử dụng PDF do sai sót chính tả/quy định thời gian, không có thay đổi về code hay backend.",
+            "citations": [
+              "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
+              "Trong file hướng dẫn sử dụng BookRoom (trang 4, mục Chính sách hủy phòng) đang ghi 'Vui lòng hủy trước 2 giờ', nhưng quy định hiện hành của công ty là hủy trước 1 giờ. Không có thay đổi code hay backend, chỉ cần cập nhật nội dung tài liệu PDF."
+            ]
+          }
+        }
+      },
+      {
+        "stage": "gate_1_classification",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Output phân loại hợp lệ và có trích dẫn gốc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "route",
+        "status": "ok",
+        "duration_s": 0.0,
+        "reason": "Ticket tài liệu không thay đổi code — chuyển thẳng hàng đợi tài liệu.",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "route": "escalate_docs_queue",
+          "needs_generator": false,
+          "reason": "Ticket tài liệu không thay đổi code — chuyển thẳng hàng đợi tài liệu.",
+          "confidence": 1.0,
+          "threshold": 0.75
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "wf-90d3298dda",
+    "scenario": "gate1-fail-fast",
+    "ticket_id": "TKT-01",
+    "ticket_title": "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
+    "model": "fault-injection-mock",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "stopped_gate_1",
+    "stage_calls": [
+      "classify"
+    ],
+    "total_duration_s": 0.0,
+    "tokens": {
+      "input_tokens": 185,
+      "output_tokens": 62,
+      "cached_tokens": 0,
+      "total_tokens": 247
+    },
+    "classification": {
+      "category": "database_magic",
+      "priority": "P9",
+      "confidence": 1.35,
+      "rationale": "Bịa category ngoài danh sách và confidence > 1.0.",
+      "citations": [
+        "đoạn trích không hề tồn tại trong ticket"
+      ]
+    },
+    "routing": null,
+    "test_suite": null,
+    "dlq_entry": {
+      "trace_id": "wf-90d3298dda",
+      "ticket_id": "TKT-01",
+      "failed_stage": "gate_1_classification",
+      "stop_reason": "stopped_gate_1",
+      "errors": [
+        "category không hợp lệ: 'database_magic' (cho phép: ['ambiguous', 'bug', 'docs', 'feature', 'security', 'unknown'])",
+        "priority không hợp lệ: 'P9' (cho phép: ['P0', 'P1', 'P2', 'P3'])",
+        "confidence ngoài phạm vi [0, 1]: 1.35",
+        "citations[0] không khớp nguyên văn với ticket: 'đoạn trích không hề tồn tại trong ticket'"
+      ],
+      "timestamp_utc": "2026-12-31T04:39:49Z"
+    },
+    "errors": [
+      "category không hợp lệ: 'database_magic' (cho phép: ['ambiguous', 'bug', 'docs', 'feature', 'security', 'unknown'])",
+      "priority không hợp lệ: 'P9' (cho phép: ['P0', 'P1', 'P2', 'P3'])",
+      "confidence ngoài phạm vi [0, 1]: 1.35",
+      "citations[0] không khớp nguyên văn với ticket: 'đoạn trích không hề tồn tại trong ticket'"
+    ],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "pass",
+        "duration_s": 0.0,
+        "reason": "Đủ trường bắt buộc",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": []
+        }
+      },
+      {
+        "stage": "classify",
+        "status": "ok",
+        "duration_s": 0.0,
+        "reason": "Đã phân loại ticket",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 185,
+          "output_tokens": 62,
+          "cached_tokens": 0,
+          "total_tokens": 247
+        },
+        "detail": {
+          "raw_output": {
+            "category": "database_magic",
+            "priority": "P9",
+            "confidence": 1.35,
+            "rationale": "Bịa category ngoài danh sách và confidence > 1.0.",
+            "citations": [
+              "đoạn trích không hề tồn tại trong ticket"
+            ]
+          }
+        }
+      },
+      {
+        "stage": "gate_1_classification",
+        "status": "fail",
+        "duration_s": 0.0,
+        "reason": "category không hợp lệ: 'database_magic' (cho phép: ['ambiguous', 'bug', 'docs', 'feature', 'security', 'unknown']); priority không hợp lệ: 'P9' (cho phép: ['P0', 'P1', 'P2', 'P3']); confidence ngoài phạm vi [0, 1]: 1.35; citations[0] không khớp nguyên văn với ticket: 'đoạn trích không hề tồn tại trong ticket'",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": [
+            "category không hợp lệ: 'database_magic' (cho phép: ['ambiguous', 'bug', 'docs', 'feature', 'security', 'unknown'])",
+            "priority không hợp lệ: 'P9' (cho phép: ['P0', 'P1', 'P2', 'P3'])",
+            "confidence ngoài phạm vi [0, 1]: 1.35",
+            "citations[0] không khớp nguyên văn với ticket: 'đoạn trích không hề tồn tại trong ticket'"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "trace_id": "wf-6e3d4c8d03",
+    "scenario": "input-gate-fail",
+    "ticket_id": "TKT-BAD-INPUT",
+    "ticket_title": "",
+    "model": "deterministic-gate-only",
+    "cached_prefix_hash": "b74b06a86e36",
+    "cached_prefix_chars": 361,
+    "status": "stopped_input_gate",
+    "stage_calls": [],
+    "total_duration_s": 0.0,
+    "tokens": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cached_tokens": 0,
+      "total_tokens": 0
+    },
+    "classification": null,
+    "routing": null,
+    "test_suite": null,
+    "dlq_entry": {
+      "trace_id": "wf-6e3d4c8d03",
+      "ticket_id": "TKT-BAD-INPUT",
+      "failed_stage": "input_gate",
+      "stop_reason": "stopped_input_gate",
+      "errors": [
+        "thiếu hoặc rỗng trường bắt buộc 'title'",
+        "thiếu hoặc rỗng trường bắt buộc 'body'"
+      ],
+      "timestamp_utc": "2026-12-31T04:39:49Z"
+    },
+    "errors": [
+      "thiếu hoặc rỗng trường bắt buộc 'title'",
+      "thiếu hoặc rỗng trường bắt buộc 'body'"
+    ],
+    "traces": [
+      {
+        "stage": "input_gate",
+        "status": "fail",
+        "duration_s": 0.0,
+        "reason": "thiếu hoặc rỗng trường bắt buộc 'title'; thiếu hoặc rỗng trường bắt buộc 'body'",
+        "attempts": 1,
+        "tokens": {
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "cached_tokens": 0,
+          "total_tokens": 0
+        },
+        "detail": {
+          "errors": [
+            "thiếu hoặc rỗng trường bắt buộc 'title'",
+            "thiếu hoặc rỗng trường bắt buộc 'body'"
+          ]
+        }
+      }
+    ]
+  }
+]

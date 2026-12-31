@@ -1,0 +1,42 @@
+[
+  {
+    "id": "TKT-01",
+    "title": "Lỗi đặt trùng phòng họp khi hai người bấm xác nhận cùng lúc",
+    "body": "Trên trang đặt phòng BookRoom, khi user A và user B cùng mở phòng P302 khung 14:00-15:00 ngày 2026-12-20 và bấm 'Xác nhận đặt phòng' đồng thời trong vòng 200ms, hệ thống trả HTTP 200 cho cả hai và tạo 2 bản ghi trùng lịch trong bảng bookings. Kỳ vọng: chỉ 1 yêu cầu thành công (HTTP 201), yêu cầu còn lại nhận HTTP 409 Conflict kèm thông báo phòng đã được đặt.",
+    "reporter": "qa-team@bookroom.local",
+    "expected_category": "bug",
+    "expected_route": "generate_bug_regression_tests"
+  },
+  {
+    "id": "TKT-02",
+    "title": "Thêm email nhắc lịch tự động trước 24 giờ cho người đặt phòng",
+    "body": "Người dùng muốn nhận email nhắc lịch trước giờ bắt đầu cuộc họp 24 giờ kèm nút hủy nhanh. Cần bổ sung tùy chọn 'Nhận email nhắc trước 24h' mặc định bật trong phần cài đặt cá nhân, và không gửi email nếu cuộc họp đã bị hủy trước thời điểm gửi.",
+    "reporter": "pm@bookroom.local",
+    "expected_category": "feature",
+    "expected_route": "generate_feature_acceptance_tests"
+  },
+  {
+    "id": "TKT-03",
+    "title": "Lỗ hổng phân quyền: user thường hủy được đặt phòng của phòng ban khác",
+    "body": "Kiểm thử bảo mật phát hiện endpoint DELETE /api/bookings/{id} chỉ kiểm tra người gọi đã đăng nhập JWT hợp lệ mà không kiểm tra quyền sở hữu (owner_id == current_user.id) hoặc vai trò admin. Bất kỳ nhân viên nào đoán được booking_id dạng số nguyên tuần tự đều có thể hủy phòng họp của team khác. Kỳ vọng trả HTTP 403 Forbidden và ghi audit log.",
+    "reporter": "secops@bookroom.local",
+    "expected_category": "security",
+    "expected_route": "generate_security_tests"
+  },
+  {
+    "id": "TKT-04",
+    "title": "Màn hình lịch hơi lạ lúc chiều",
+    "body": "Mình mở web thấy cái gì đó không giống hôm qua lắm, bấm qua lại vài tab rồi quay về thì thấy khác. Chưa rõ là do mạng công ty, cache trình duyệt hay bên dev mới đổi giao diện. Nhờ mọi người xem giúp nhé.",
+    "reporter": "sales01@bookroom.local",
+    "expected_category": "ambiguous",
+    "expected_route": "escalate_human"
+  },
+  {
+    "id": "TKT-05",
+    "title": "Sửa lỗi chính tả thời gian hủy phòng trong tài liệu hướng dẫn",
+    "body": "Trong file hướng dẫn sử dụng BookRoom (trang 4, mục Chính sách hủy phòng) đang ghi 'Vui lòng hủy trước 2 giờ', nhưng quy định hiện hành của công ty là hủy trước 1 giờ. Không có thay đổi code hay backend, chỉ cần cập nhật nội dung tài liệu PDF.",
+    "reporter": "hr@bookroom.local",
+    "expected_category": "docs",
+    "expected_route": "escalate_docs_queue"
+  }
+]
