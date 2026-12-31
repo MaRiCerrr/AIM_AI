@@ -1,6 +1,9 @@
 # Đề bài W02 — Parallel and evaluator workflows
 
 - **Module:** M7 · Workflow (`Workflow & RAG`)
+- **Mô tả gốc (`/roadmap?item=31#item-31`):** Chạy các nhánh độc lập rồi gộp và chấm theo rubric. Bài mẫu: review test và bảo mật song song.
+- **Cần nộp:** Link workflow song song và rubric, kèm kết quả đã gộp.
+- **Tự kiểm:** `c0` Mỗi nhánh có timeout riêng. `c1` Bước gộp có đối chiếu, không chỉ nối kết quả.
 - **DoD liên quan:** `met-g7-02` — `Builds a parallel or evaluator workflow and measures quality vs cost (W02).`
 - **Case study gốc:** *Parallel test and security review* (hệ thống đặt phòng họp BookRoom)
 - **Kiến thức trọng tâm:**

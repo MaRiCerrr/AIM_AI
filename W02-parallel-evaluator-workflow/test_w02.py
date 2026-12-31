@@ -17,6 +17,7 @@ from workflow import (
     fan_in_merge,
     fan_in_vote,
     grade_against_ground_truth,
+    reconcile_findings,
     run_llm_judge,
     run_parallel_evaluator,
     run_parallel_sectioning,
@@ -641,6 +642,127 @@ class TestW02Workflow(unittest.TestCase):
         self.assertEqual(len(stats), 1)
         self.assertEqual(stats[0]["trials"], 2)
         self.assertGreater(stats[0]["tokens_std"], 0.0)
+
+    def _finding(self, cat, title, cit, sev="high", detail="chi tiết", sug="Viết test assert HTTP 409", fid="X1"):
+        return {"id": fid, "category": cat, "severity": sev, "title": title, "detail": detail, "suggestion": sug, "citations": [cit]}
+
+    def test_each_branch_has_own_timeout(self):
+        release = threading.Event()
+        seen = {}
+
+        def caller(*, system, prompt, timeout):
+            if "CHỈ phân tích lỗ hổng bảo mật" in prompt:
+                seen["security"] = timeout
+                release.wait(5)  # nhánh treo, phớt lờ timeout
+                return _mock_response([])
+            seen["test"] = timeout
+            return _mock_response([self._finding("test", "Thiếu test race condition", "if len(existing) > 0:")])
+
+        t0 = time.monotonic()
+        try:
+            res = run_parallel_sectioning(
+                SAMPLE_PR, caller=caller, dlq_path=None, branch_timeouts={"test_review": 30.0, "security_review": 0.2}
+            )
+        finally:
+            release.set()
+        self.assertLess(time.monotonic() - t0, 2.0)
+        self.assertEqual(res.status, "completed_partial")
+        self.assertEqual(len(res.findings), 1)
+        by = {t.branch: t.status for t in res.traces}
+        self.assertEqual(by, {"test_review": "ok", "security_review": "timeout"})
+        self.assertGreater(seen["test"], seen["security"])
+
+    def test_reconcile_links_branches_and_resolves_severity_conflict(self):
+        cit = "SELECT id FROM bookings WHERE room_id = ' + str(room_id)"
+        sec = self._finding("security", "SQL Injection", cit, sev="critical", detail="nối chuỗi", fid="S1")
+        sec2 = self._finding("security", "Thiếu kiểm tra current_user", "current_user.id])", fid="S1")
+        gap = self._finding("test", "Thiếu test cho room_id lạ", cit, sev="medium", fid="T1")
+        out, rec = reconcile_findings([sec, sec2, gap])
+        by_title = {f["title"]: f for f in out}
+        self.assertEqual(len({f["id"] for f in out}), 3)
+        self.assertEqual(by_title["Thiếu test cho room_id lạ"]["severity"], "critical")
+        self.assertEqual(by_title["SQL Injection"]["related_ids"], ["T1"])
+        self.assertEqual(rec["severity_conflicts"][0]["from"], "medium")
+        self.assertEqual([u["title"] for u in rec["untested_security_risks"]], ["Thiếu kiểm tra current_user"])
+        self.assertEqual(gap["severity"], "medium")  # không sửa dữ liệu đầu vào
+
+    def test_reconcile_drops_only_true_cross_branch_duplicate(self):
+        cit = "SELECT id FROM bookings WHERE room_id = ' + str(room_id)"
+        sec = self._finding("security", "SQL Injection ở room_id", cit, sug="Dùng parameterized query", fid="S1")
+        dup = self._finding("test", "SQL Injection ở room_id", cit, sug="Dùng parameterized query", fid="T1")
+        other = self._finding("test", "Không xử lý ngoại lệ cổng thanh toán", cit, detail="gateway lỗi thì crash", sug="Bọc try-except", fid="T2")
+        out, rec = reconcile_findings([sec, dup, other])
+        self.assertEqual(sorted(f["id"] for f in out), ["S1", "T2"])
+        self.assertEqual(rec["cross_branch_duplicates"][0]["duplicate_of"], "S1")
+
+    def test_grader_agrees_with_labels(self):
+        root = Path(__file__).parent
+        prs = {p["id"]: p for p in json.loads((root / "changes.json").read_text(encoding="utf-8"))}
+        for row in json.loads((root / "grader-labels.json").read_text(encoding="utf-8")):
+            got = grade_against_ground_truth([row["finding"]], prs[row["pr_id"]], {})["matched_defects"]
+            self.assertEqual(got, row["expected"], row["finding"]["title"])
+
+    def test_invalid_or_failed_judge_is_not_counted_as_approval(self):
+        cits = ["if len(existing) > 0:", "room_id = request.json['room_id']"]
+        good = [
+            self._finding("test", "Thiếu test race", cits[0]),
+            self._finding("test", "Thiếu test payload rỗng", cits[1]),
+            self._finding("security", "SQL Injection", "SELECT id FROM bookings"),
+            self._finding("security", "Thiếu validate", "INSERT INTO bookings"),
+        ]
+        for judge in ("high", None, ModelError("HTTP 503", transient=True)):
+
+            def caller(*, system, prompt, timeout):
+                if "LLM-as-a-Judge" in prompt:
+                    if isinstance(judge, Exception):
+                        raise judge
+                    return {"outputs": [{"type": "text", "text": json.dumps({"overall": judge})}], "usage": {}}
+                cat = "test" if "CHỈ phân tích khoảng trống kiểm thử" in prompt else "security"
+                return _mock_response([f for f in good if f["category"] == cat])
+
+            res = run_parallel_evaluator(SAMPLE_PR, caller=caller, use_llm_judge_gate=True, dlq_path=None)
+            self.assertEqual(res.status, "passed_rubric_judge_unavailable")
+
+    def test_voting_without_quorum_is_not_reported_as_clean(self):
+        n = 0
+        lock = threading.Lock()
+
+        def caller(*, system, prompt, timeout):
+            nonlocal n
+            with lock:
+                n += 1
+                first = n == 1
+            if first:
+                return _mock_response([])
+            raise ModelError("HTTP 503", transient=True)
+
+        res = run_voting_security(SAMPLE_PR, caller=caller, dlq_path=None)
+        self.assertEqual(res.status, "dlq_no_quorum")
+        bad = run_voting_security({"id": "BAD", "title": "", "code": ""}, caller=caller, dlq_path=None)
+        self.assertEqual(bad.status, "stopped_input_gate")
+
+    def test_retry_budget_includes_backoff(self):
+        import gemini
+        from unittest import mock
+
+        clock = {"t": 0.0}
+
+        def hang(_req, timeout):
+            clock["t"] += timeout
+            raise TimeoutError("treo")
+
+        with mock.patch.object(gemini.time, "monotonic", lambda: clock["t"]), mock.patch.object(
+            gemini.time, "sleep", lambda s: clock.__setitem__("t", clock["t"] + s)
+        ), mock.patch.object(gemini, "_last_call", -100.0), mock.patch.object(
+            gemini, "api_key", lambda: "dummy"
+        ), mock.patch.object(gemini.urllib.request, "urlopen", hang):
+            with self.assertRaises(ModelError):
+                gemini.call_model("s", "p", timeout=45.0)
+        self.assertLessEqual(clock["t"], 45.0)
+
+    def test_price_table_matches_published_price(self):
+        info = get_pricing_info("gemini-3.5-flash-lite")
+        self.assertEqual((info["input_usd_per_1m"], info["output_usd_per_1m"]), (0.30, 2.50))
 
 
 if __name__ == "__main__":

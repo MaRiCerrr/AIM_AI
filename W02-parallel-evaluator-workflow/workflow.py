@@ -18,7 +18,8 @@ import math
 import re
 import time
 import uuid
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeoutError
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -30,6 +31,9 @@ MAX_VOTE_WORKERS = 3
 MAX_EVAL_ITERATIONS = 2
 RUBRIC_PASS_THRESHOLD = 0.85
 RUN_TIMEOUT_SECONDS = 120.0
+# Timeout RIÊNG của từng nhánh song song: nhánh treo bị cắt, nhánh kia vẫn trả kết quả.
+BRANCH_TIMEOUT_SECONDS: dict[str, float] = {"test_review": 45.0, "security_review": 45.0}
+VOTE_TIMEOUT_SECONDS = 45.0
 DEFAULT_DLQ_PATH = Path(__file__).parent / "dlq.jsonl"
 
 VALID_CATEGORIES = ("test", "security")
@@ -130,6 +134,7 @@ class WorkflowResult:
     status: str
     findings: list[dict] = field(default_factory=list)
     dropped_findings: list[dict] = field(default_factory=list)
+    reconciliation: dict = field(default_factory=dict)
     rubric: dict = field(default_factory=dict)
     quality: dict = field(default_factory=dict)
     iterations_used: int = 0
@@ -331,6 +336,87 @@ def fan_in_merge(branch_findings: list[list[dict]]) -> list[dict]:
     return merged
 
 
+TEST_SIGNAL_RE = re.compile(r"(\btest|kiểm thử|kịch bản|assert|coverage)", flags=re.IGNORECASE)
+
+
+def reconcile_findings(findings: list[dict]) -> tuple[list[dict], dict]:
+    """Đối chiếu CHÉO nhánh test và nhánh security sau khi gộp (xác định, không gọi LLM).
+
+    Với mỗi cặp test/security cùng trỏ vào một đoạn code:
+    1. Finding của nhánh test không hề nói về kiểm thử -> báo lại lỗi security, bỏ bản trùng.
+    2. Còn lại -> liên kết hai finding với nhau (hai nhánh cùng xác nhận một vị trí).
+    3. Hai nhánh đánh severity khác nhau -> lấy mức cao hơn và ghi lại quyết định.
+    Rủi ro security critical/high không có test nào liên quan được nêu tên ở `untested_security_risks`.
+    """
+    items = [{**f, "citations": list(f.get("citations") or [])} for f in findings]
+    for f in items:
+        f.pop("related_ids", None)
+    # id do model đặt có thể trùng giữa các vòng/nhánh -> cấp lại id duy nhất, ổn định theo thứ tự.
+    seen: set[str] = set()
+    counters = {"test": 0, "security": 0}
+    for f in items:
+        prefix = "T" if f.get("category") == "test" else "S"
+        fid = str(f.get("id") or "")
+        while not fid or fid in seen:
+            counters[f["category"]] += 1
+            fid = f"{prefix}{counters[f['category']]}"
+        f["id"] = fid
+        seen.add(fid)
+
+    tests = [f for f in items if f.get("category") == "test"]
+    secs = [f for f in items if f.get("category") == "security"]
+    links: list[dict] = []
+    conflicts: list[dict] = []
+    removed: list[dict] = []
+    for t in tests:
+        overlaps = [s for s in secs if _citations_overlap(t["citations"], s["citations"])]
+        if not overlaps:
+            continue
+        has_test_signal = TEST_SIGNAL_RE.search(f"{t.get('title', '')} {t.get('detail', '')} {t.get('suggestion', '')}")
+        # Cùng đoạn code chưa đủ để coi là trùng: nội dung cũng phải giống finding security.
+        same = [s for s in overlaps if are_findings_duplicate({**t, "category": "security"}, s)]
+        if same and not has_test_signal:
+            removed.append(
+                {
+                    "id": t["id"],
+                    "title": t.get("title", ""),
+                    "duplicate_of": same[0]["id"],
+                    "reason": "Nhánh test báo lại lỗi security ở cùng đoạn code, không nêu kịch bản kiểm thử",
+                }
+            )
+            continue
+        for s in overlaps:
+            t.setdefault("related_ids", []).append(s["id"])
+            s.setdefault("related_ids", []).append(t["id"])
+            links.append({"test_id": t["id"], "security_id": s["id"]})
+        top = max((t, *overlaps), key=lambda f: SEVERITY_RANK.get(f["severity"], 0))["severity"]
+        if t["severity"] != top:
+            conflicts.append(
+                {
+                    "id": t["id"],
+                    "against": [s["id"] for s in overlaps],
+                    "from": t["severity"],
+                    "to": top,
+                    "reason": "Hai nhánh đánh mức độ khác nhau cho cùng đoạn code, lấy mức cao hơn",
+                }
+            )
+            t["severity"] = top
+
+    removed_ids = {r["id"] for r in removed}
+    kept = [f for f in items if f["id"] not in removed_ids]
+    untested = [
+        {"id": s["id"], "title": s.get("title", ""), "severity": s["severity"]}
+        for s in secs
+        if s["severity"] in ("critical", "high") and not s.get("related_ids")
+    ]
+    return fan_in_rank(kept), {
+        "links": links,
+        "severity_conflicts": conflicts,
+        "cross_branch_duplicates": removed,
+        "untested_security_risks": untested,
+    }
+
+
 def fan_in_rank(findings: list[dict]) -> list[dict]:
     """Chiến lược fan-in RANK: ưu tiên severity cao, suggestion có hành động kỹ thuật và nhiều citation."""
     return sorted(
@@ -488,14 +574,27 @@ def run_llm_judge(pr: dict, findings: list[dict], *, caller: Callable = call_mod
         response = caller(system=SHARED_SYSTEM_PREFIX, prompt=prompt, timeout=timeout_s)
         usage = extract_usage(response)
         parsed = parse_json_object(extract_text(response))
+        overall = parsed.get("overall")
+        if isinstance(overall, bool) or not isinstance(overall, (int, float)) or not 1 <= overall <= 5:
+            return {
+                "status": "error",
+                "error": f"overall không hợp lệ: {overall!r}",
+                "input_tokens": int(usage["input_tokens"]),
+                "output_tokens": int(usage["output_tokens"]),
+                "total_tokens": int(usage["total_tokens"]),
+                "cost_usd": float(usage["cost_usd"]),
+            }
+        shallow = parsed.get("shallow_findings")
         return {
             "status": "ok",
             "test_depth": parsed.get("test_depth"),
             "security_depth": parsed.get("security_depth"),
             "actionability": parsed.get("actionability"),
-            "overall": parsed.get("overall"),
-            "shallow_findings": parsed.get("shallow_findings") or [],
+            "overall": overall,
+            "shallow_findings": shallow if isinstance(shallow, list) else ([str(shallow)] if shallow else []),
             "rationale": str(parsed.get("rationale") or ""),
+            "input_tokens": int(usage["input_tokens"]),
+            "output_tokens": int(usage["output_tokens"]),
             "total_tokens": int(usage["total_tokens"]),
             "cost_usd": float(usage["cost_usd"]),
         }
@@ -518,17 +617,16 @@ def grade_against_ground_truth(
     for d_idx, defect in enumerate(planted):
         dim = defect.get("dimension")
         keywords = [k.lower() for k in defect.get("keywords", [])]
+        # Mỗi nhóm trong `require` phải có ít nhất 1 từ khớp (chặn khớp nhầm bởi 1 từ quá chung).
+        require = [[k.lower() for k in group] for group in defect.get("require", [])]
         for f_idx, f in enumerate(findings):
             if dim and f.get("category") != dim:
                 continue
-            blob = " ".join(
-                [
-                    str(f.get("title") or ""),
-                    str(f.get("detail") or ""),
-                    str(f.get("suggestion") or ""),
-                ]
-            ).lower()
+            # Chỉ chấm trên title + detail: suggestion hay nhắc lại tên biến/mã HTTP nên dễ khớp nhầm.
+            blob = f"{f.get('title') or ''} {f.get('detail') or ''}".lower()
             hits = sum(1 for k in keywords if k in blob)
+            if not all(any(k in blob for k in group) for group in require):
+                hits = 0
             if hits > 0:
                 candidates.append((hits, d_idx, f_idx))
 
@@ -643,6 +741,23 @@ def _invoke_stage(
         return [], [], trace
 
 
+def _collect_branch(
+    future, *, stage: str, branch: str, started: float, deadline: float
+) -> tuple[list[dict], list[dict], StageTrace]:
+    """Lấy kết quả 1 nhánh, không chờ quá hạn riêng của nhánh đó."""
+    try:
+        return future.result(timeout=max(0.0, deadline - time.monotonic()))
+    except FutureTimeoutError:
+        return [], [], StageTrace(
+            stage=stage,
+            branch=branch,
+            iteration=0,
+            status="timeout",
+            latency_s=round(time.monotonic() - started, 2),
+            error=f"Nhánh {branch} vượt timeout riêng {deadline - started:.1f}s",
+        )
+
+
 def _pr_min_per_dim(pr: dict) -> int:
     return int(pr.get("min_per_dim") or 2)
 
@@ -703,8 +818,9 @@ def run_parallel_sectioning(
     timeout_s: float = RUN_TIMEOUT_SECONDS,
     dlq_path: Path | None = DEFAULT_DLQ_PATH,
     max_workers: int = MAX_PARALLEL_WORKERS,
+    branch_timeouts: dict[str, float] | None = None,
 ) -> WorkflowResult:
-    """Sectioning: chạy song song 2 nhánh độc lập (test || security), sau đó fan-in merge + rank."""
+    """Sectioning: 2 nhánh độc lập (test || security), mỗi nhánh có timeout riêng; merge -> đối chiếu chéo -> rank."""
     run_id = f"w02-par-{uuid.uuid4().hex[:8]}"
     t0 = time.monotonic()
     res = WorkflowResult(run_id=run_id, pr_id=str(pr.get("id") or "unknown"), mode="parallel_sectioning", status="pending")
@@ -724,10 +840,13 @@ def run_parallel_sectioning(
     worker_cap = max(1, min(max_workers, MAX_PARALLEL_WORKERS))
     branch_results: list[list[dict]] = []
     all_dropped: list[dict] = []
+    limits = {**BRANCH_TIMEOUT_SECONDS, **(branch_timeouts or {})}
+    branch_deadlines = {name: min(deadline, t0 + limits[name]) for name, _, _ in branches}
 
-    with ThreadPoolExecutor(max_workers=worker_cap) as executor:
+    executor = ThreadPoolExecutor(max_workers=worker_cap)
+    try:
         futures = {
-            executor.submit(
+            name: executor.submit(
                 _invoke_stage,
                 stage="parallel_review",
                 branch=name,
@@ -737,16 +856,21 @@ def run_parallel_sectioning(
                 source_code=pr["code"],
                 allowed_categories=cats,
                 caller=caller,
-                deadline=deadline,
-            ): name
+                deadline=branch_deadlines[name],
+            )
             for name, instr, cats in branches
         }
-        for future in as_completed(futures):
-            kept, dropped, trace = future.result()
+        for name, future in futures.items():
+            kept, dropped, trace = _collect_branch(
+                future, stage="parallel_review", branch=name, started=t0, deadline=branch_deadlines[name]
+            )
             res.traces.append(trace)
             if trace.status == "ok":
                 branch_results.append(kept)
                 all_dropped.extend(dropped)
+    finally:
+        # Không chờ nhánh đã quá hạn; kết quả về muộn bị bỏ.
+        executor.shutdown(wait=False, cancel_futures=True)
 
     _aggregate_usage(res)
     res.latency_s = round(time.monotonic() - t0, 2)
@@ -759,7 +883,7 @@ def run_parallel_sectioning(
         return res
 
     merged = fan_in_merge(branch_results)
-    res.findings = fan_in_rank(merged)
+    res.findings, res.reconciliation = reconcile_findings(merged)
     res.dropped_findings = all_dropped
     res.rubric = evaluate_rubric(res.findings, pr["code"], len(all_dropped), min_per_dim=_pr_min_per_dim(pr))
     res.quality = grade_against_ground_truth(res.findings, pr, res.rubric, cost_usd=res.cost_usd)
@@ -802,6 +926,7 @@ def run_parallel_evaluator(
         status=base.status,
         findings=list(base.findings),
         dropped_findings=list(base.dropped_findings),
+        reconciliation=dict(base.reconciliation),
         rubric=dict(base.rubric),
         quality=dict(base.quality),
         max_iterations=cap,
@@ -824,18 +949,25 @@ def run_parallel_evaluator(
         judge_passed = True
 
         if best_rubric.get("passed") and use_llm_judge_gate:
-            j = run_llm_judge(pr, best_findings, caller=caller, timeout_s=compute_remaining_timeout(deadline, 30.0))
-            if j.get("status") == "ok":
+            try:
+                j = run_llm_judge(pr, best_findings, caller=caller, timeout_s=compute_remaining_timeout(deadline, 30.0))
+            except TimeoutError as e:
+                j = {"status": "error", "error": str(e), "total_tokens": 0, "cost_usd": 0.0}
+            if j.get("total_tokens"):
                 res.traces.append(
                     StageTrace(
                         stage="llm_judge",
                         branch="judge",
                         iteration=iteration,
-                        status="ok",
+                        status=str(j["status"]),
+                        input_tokens=int(j.get("input_tokens", 0)),
+                        output_tokens=int(j.get("output_tokens", 0)),
                         total_tokens=int(j.get("total_tokens", 0)),
                         cost_usd=float(j.get("cost_usd", 0.0)),
+                        error=j.get("error"),
                     )
                 )
+            if j.get("status") == "ok":
                 overall = float(j.get("overall") or 0.0)
                 shallow = j.get("shallow_findings") or []
                 if overall < judge_min_overall or shallow:
@@ -846,7 +978,10 @@ def run_parallel_evaluator(
                 best_rubric["llm_judge"] = j
 
         if best_rubric.get("passed") and judge_passed:
-            res.status = "passed_evaluator"
+            judge_state = (best_rubric.get("llm_judge") or {}).get("status")
+            # Judge lỗi thì không được coi là judge đã duyệt: ghi rõ chỉ đạt rubric luật.
+            judge_failed = use_llm_judge_gate and judge_state != "ok"
+            res.status = "passed_rubric_judge_unavailable" if judge_failed else "passed_evaluator"
             break
 
         all_feedback = list(best_rubric.get("feedback", [])) + extra_feedback
@@ -857,6 +992,10 @@ def run_parallel_evaluator(
             f"Feedback từ Evaluator (rubric {best_rubric.get('score')}/{RUBRIC_PASS_THRESHOLD}):\n"
             f"{feedback_text}"
         )
+        untested = (res.reconciliation or {}).get("untested_security_risks") or []
+        if untested:
+            extra += "\n\nĐối chiếu 2 nhánh: các rủi ro security sau CHƯA có test tương ứng, hãy bổ sung test:\n"
+            extra += "\n".join(f"- {u['title']}" for u in untested)
         kept, dropped, trace = _invoke_stage(
             stage="evaluator_refiner",
             branch="refine",
@@ -875,7 +1014,7 @@ def run_parallel_evaluator(
             append_dlq({"run_id": run_id, "pr_id": res.pr_id, "mode": res.mode, "stage": "evaluator_refiner", "iteration": iteration, "error": trace.error}, dlq_path)
             break
 
-        merged_raw = fan_in_rank(fan_in_merge([best_findings, kept]))
+        merged_raw, candidate_recon = reconcile_findings(fan_in_merge([best_findings, kept]))
         # Giới hạn số finding/nhánh để Refiner tập trung lỗi cốt lõi, tránh giảm precision do sinh thêm ý phụ.
         max_per_dim = min_per_dim + 1
         dim_counts: dict[str, int] = {}
@@ -885,11 +1024,14 @@ def run_parallel_evaluator(
             if dim_counts.get(cat, 0) < max_per_dim:
                 candidate_merged.append(f)
                 dim_counts[cat] = dim_counts.get(cat, 0) + 1
+        # Đối chiếu lại sau khi cắt bớt để liên kết không trỏ tới finding đã bị bỏ.
+        candidate_merged, candidate_recon = reconcile_findings(candidate_merged)
         candidate_rubric = evaluate_rubric(candidate_merged, pr["code"], len(dropped), min_per_dim=min_per_dim)
         if candidate_rubric["score"] >= best_rubric.get("score", 0.0):
             best_findings = candidate_merged
             best_rubric = candidate_rubric
             best_dropped = dropped
+            res.reconciliation = candidate_recon
 
         if best_rubric.get("passed") and not use_llm_judge_gate:
             res.status = "passed_evaluator"
@@ -927,17 +1069,26 @@ def run_voting_security(
     min_votes: int = 2,
     caller: Callable = call_model,
     timeout_s: float = RUN_TIMEOUT_SECONDS,
+    sample_timeout_s: float = VOTE_TIMEOUT_SECONDS,
+    dlq_path: Path | None = DEFAULT_DLQ_PATH,
 ) -> WorkflowResult:
     """Voting: chạy cùng tác vụ security review k lần song song rồi lấy đồng thuận >= min_votes."""
     run_id = f"w02-vote-{uuid.uuid4().hex[:8]}"
     t0 = time.monotonic()
     k = max(1, min(samples, MAX_VOTE_WORKERS))
     res = WorkflowResult(run_id=run_id, pr_id=str(pr.get("id") or "unknown"), mode="voting_security", status="pending")
-    deadline = t0 + timeout_s
+    input_errors = validate_pr_input(pr)
+    if input_errors:
+        res.status = "stopped_input_gate"
+        res.dlq_reason = "; ".join(input_errors)
+        append_dlq({"run_id": run_id, "pr_id": res.pr_id, "mode": res.mode, "stage": "input_gate", "errors": input_errors}, dlq_path)
+        return res
+    deadline = min(t0 + timeout_s, t0 + sample_timeout_s)
     sample_lists: list[list[dict]] = []
     all_dropped: list[dict] = []
 
-    with ThreadPoolExecutor(max_workers=k) as executor:
+    executor = ThreadPoolExecutor(max_workers=k)
+    try:
         futures = [
             executor.submit(
                 _invoke_stage,
@@ -953,15 +1104,26 @@ def run_voting_security(
             )
             for i in range(1, k + 1)
         ]
-        for future in as_completed(futures):
-            kept, dropped, trace = future.result()
+        for i, future in enumerate(futures, start=1):
+            kept, dropped, trace = _collect_branch(
+                future, stage="vote_security", branch=f"sample-{i}", started=t0, deadline=deadline
+            )
             res.traces.append(trace)
             if trace.status == "ok":
                 sample_lists.append(kept)
                 all_dropped.extend(dropped)
+    finally:
+        executor.shutdown(wait=False, cancel_futures=True)
 
     _aggregate_usage(res)
     res.latency_s = round(time.monotonic() - t0, 2)
+    failed = [t for t in res.traces if t.status != "ok"]
+    if len(sample_lists) < min_votes:
+        # Không đủ phiếu thì "0 đồng thuận" không có nghĩa là code sạch.
+        res.status = "dlq_no_quorum"
+        res.dlq_reason = f"Chỉ có {len(sample_lists)}/{k} mẫu, cần >= {min_votes}: " + "; ".join(str(t.error) for t in failed)
+        append_dlq({"run_id": run_id, "pr_id": res.pr_id, "mode": res.mode, "stage": "vote_security", "error": res.dlq_reason}, dlq_path)
+        return res
     res.findings = fan_in_vote(sample_lists, min_votes=min_votes)
     res.dropped_findings = all_dropped
     res.rubric = evaluate_rubric(
@@ -978,7 +1140,7 @@ def run_voting_security(
         cost_usd=res.cost_usd,
         dimensions=("security",),
     )
-    res.status = "completed" if sample_lists else "dlq_all_branches_failed"
+    res.status = "completed_partial" if failed else "completed"
     return res
 
 
@@ -989,8 +1151,8 @@ def summarize_quality_vs_cost(results: list[WorkflowResult]) -> list[dict]:
     for r in results:
         by_mode.setdefault(r.mode, []).append(r)
 
-    baseline_quality = None
-    baseline_tokens = None
+    # Mỗi chế độ chỉ so với baseline trên ĐÚNG các PR mà nó đã chạy.
+    base_by_pr = {r.pr_id: r for r in by_mode.get("single_pass", [])}
     summary: list[dict] = []
     for mode in order:
         group = by_mode.get(mode)
@@ -1011,15 +1173,18 @@ def summarize_quality_vs_cost(results: list[WorkflowResult]) -> list[dict]:
         cost_per_defect = (sum(r.cost_usd for r in group) / total_matched) if total_matched else None
         q_per_1k = (avg_quality / (avg_tokens / 1000.0)) if avg_tokens > 0 else 0.0
 
-        if mode == "single_pass":
-            baseline_quality = avg_quality
-            baseline_tokens = avg_tokens
+        base = [base_by_pr[r.pr_id] for r in group if r.pr_id in base_by_pr]
+        comparable = len(base) == n and mode != "voting_security"  # voting chỉ chấm security, khác thang điểm
+        baseline_quality = sum(float(r.quality.get("composite_quality", 0.0)) for r in base) / n if comparable else None
+        baseline_tokens = sum(r.total_tokens for r in base) / n if len(base) == n else None
 
         summary.append(
             {
                 "mode": mode,
                 "runs": n,
                 "avg_quality": round(avg_quality, 1),
+                "defects_found": total_matched,
+                "defects_total": sum(len(r.quality.get("matched_defects", [])) + len(r.quality.get("missed_defects", [])) for r in group),
                 "avg_defect_recall": round(avg_recall, 3),
                 "avg_precision": round(avg_precision, 3),
                 "avg_rubric_score": round(avg_rubric, 3),
@@ -1031,8 +1196,8 @@ def summarize_quality_vs_cost(results: list[WorkflowResult]) -> list[dict]:
                 "avg_wait_s": round(avg_wait, 2),
                 "avg_effective_parallel_s": round(avg_eff_par, 2),
                 "quality_per_1k_tokens": round(q_per_1k, 2),
-                "quality_delta_vs_baseline": round(avg_quality - baseline_quality, 1) if baseline_quality is not None else 0.0,
-                "token_ratio_vs_baseline": round(avg_tokens / baseline_tokens, 2) if baseline_tokens else 1.0,
+                "quality_delta_vs_baseline": round(avg_quality - baseline_quality, 1) if baseline_quality is not None else None,
+                "token_ratio_vs_baseline": round(avg_tokens / baseline_tokens, 2) if baseline_tokens else None,
             }
         )
     return summary

@@ -8,9 +8,11 @@ from pathlib import Path
 
 from gemini import GAP_SECONDS, MODEL, get_pricing_info
 from workflow import (
+    BRANCH_TIMEOUT_SECONDS,
     DEFAULT_DLQ_PATH,
     MAX_EVAL_ITERATIONS,
     RUBRIC_PASS_THRESHOLD,
+    RUN_TIMEOUT_SECONDS,
     run_llm_judge,
     run_parallel_evaluator,
     run_parallel_sectioning,
@@ -92,21 +94,24 @@ def _render_markdown(
         "",
         f"- **Thời điểm:** `{ts}`",
         f"- **Model:** `{MODEL}` | **Pricing source:** `{pricing_info['pricing_source']}` (`${pricing_info['input_usd_per_1m']}/${pricing_info['output_usd_per_1m']}` per 1M tok) | **Client rate-limit gap:** `{GAP_SECONDS}s`",
+        f"- **Timeout riêng từng nhánh:** `{BRANCH_TIMEOUT_SECONDS}` | toàn lượt `{RUN_TIMEOUT_SECONDS}s`",
         f"- **Ngưỡng rubric evaluator:** `{RUBRIC_PASS_THRESHOLD}` | **Giới hạn vòng lặp cứng:** `MAX_EVAL_ITERATIONS = {MAX_EVAL_ITERATIONS}`",
         "",
         "## 1. Bảng so sánh Chất lượng vs Chi phí (live 4 PR)",
         "",
-        "| Chế độ | Số PR | Chất lượng TB | Recall TB | Precision TB | Rubric TB | Tokens TB | Chi phí TB | Cost/Defect | API Lat TB | Wait TB | Eff. Parallel | Δ chất lượng | Tỉ lệ tok |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| Chế độ | Số PR | Chất lượng TB | Lỗi tìm đúng | Recall TB | Precision TB | Rubric TB | Tokens TB | Chi phí TB | Cost/Defect | API Lat TB | Wait TB | Eff. Parallel | Δ chất lượng | Tỉ lệ tok |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for s in summary:
         cpd = f"${s['cost_per_defect_usd']:.6f}" if s["cost_per_defect_usd"] is not None else "-"
+        delta = s["quality_delta_vs_baseline"]
+        ratio = s["token_ratio_vs_baseline"]
         lines.append(
-            f"| `{s['mode']}` | {s['runs']} | {s['avg_quality']} | {s['avg_defect_recall']} | "
+            f"| `{s['mode']}` | {s['runs']} | {s['avg_quality']} | {s['defects_found']}/{s['defects_total']} | {s['avg_defect_recall']} | "
             f"{s['avg_precision']} | {s['avg_rubric_score']} | {s['avg_tokens']} | "
             f"${s['avg_cost_usd']:.6f} | {cpd} | {s['avg_api_latency_s']}s | "
             f"{s['avg_wait_s']}s | {s['avg_effective_parallel_s']}s | "
-            f"{s['quality_delta_vs_baseline']:+.1f} | {s['token_ratio_vs_baseline']}x |"
+            f"{'-' if delta is None else f'{delta:+.1f}'} | {'-' if ratio is None else f'{ratio}x'} |"
         )
 
     base_r, ref_r = refiner_demo
@@ -182,7 +187,24 @@ def _render_markdown(
             f"{v['recall_mean']} ± {v['recall_std']} | {v['tokens_mean']} ± {v['tokens_std']} |"
         )
 
-    lines.extend(["", "## 7. Ghi nhận DLQ (`dlq.jsonl`)", ""])
+    lines.extend(["", "## 7. Kết quả đã gộp và đối chiếu chéo 2 nhánh (`parallel_sectioning`)", ""])
+    for r in all_results:
+        if r.mode != "parallel_sectioning":
+            continue
+        rec = r.reconciliation or {}
+        lines.append(f"### `{r.pr_id}` (`{r.run_id}`)")
+        for f in r.findings:
+            rel = f" (liên quan: {', '.join(f['related_ids'])})" if f.get("related_ids") else ""
+            lines.append(f"- `{f['id']}` [{f['category']}/{f['severity']}] {f['title']}{rel}")
+        for c in rec.get("severity_conflicts") or []:
+            lines.append(f"- **Mâu thuẫn mức độ:** `{c['id']}` {c['from']} -> {c['to']} (so với {', '.join(c['against'])}). {c['reason']}.")
+        for d in rec.get("cross_branch_duplicates") or []:
+            lines.append(f"- **Bỏ trùng chéo nhánh:** `{d['id']}` trùng `{d['duplicate_of']}`. {d['reason']}.")
+        for u in rec.get("untested_security_risks") or []:
+            lines.append(f"- **Rủi ro chưa có test tương ứng:** `{u['id']}` {u['title']}")
+        lines.append("")
+
+    lines.extend(["", "## 8. Ghi nhận DLQ (`dlq.jsonl`)", ""])
     if not dlq_lines:
         lines.append("- Không có bản ghi DLQ.")
     else:

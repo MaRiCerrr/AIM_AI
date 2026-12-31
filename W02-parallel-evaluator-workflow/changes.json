@@ -10,25 +10,25 @@
         "id": "test_race_condition",
         "dimension": "test",
         "label": "Thiếu test race condition / đặt trùng đồng thời",
-        "keywords": ["race", "concurrent", "đồng thời", "trùng lịch", "đặt trùng", "lock", "transaction", "atomic"]
+        "keywords": ["race", "concurrent", "đồng thời", "đặt trùng", "atomic", "for update"]
       },
       {
         "id": "test_invalid_time_range",
         "dimension": "test",
         "label": "Thiếu test biên thời gian (end_time <= start_time, giá trị null/sai định dạng)",
-        "keywords": ["end_time", "start_time", "biên thời gian", "boundary", "sai định dạng", "không hợp lệ", "invalid"]
+        "keywords": ["end_time", "start_time", "biên thời gian", "định dạng thời gian", "thời gian không hợp lệ"]
       },
       {
         "id": "sec_sql_injection",
         "dimension": "security",
         "label": "Lỗ hổng SQL injection do nối chuỗi trực tiếp vào truy vấn",
-        "keywords": ["sql injection", "nối chuỗi", "parameterized", "prepared statement", "f-string", "truy vấn"]
+        "keywords": ["sql injection", "nối chuỗi", "parameterized", "prepared statement", "f-string"]
       },
       {
         "id": "sec_input_validation",
         "dimension": "security",
         "label": "Thiếu xác thực / validate kiểu dữ liệu đầu vào và quyền current_user",
-        "keywords": ["validate", "validation", "xác thực đầu vào", "kiểm tra đầu vào", "current_user", "schema", "400"]
+        "keywords": ["validate", "validation", "xác thực đầu vào", "kiểm tra đầu vào", "kiểu dữ liệu", "kiểm tra quyền", "phân quyền"]
       }
     ]
   },
@@ -43,19 +43,19 @@
         "id": "sec_idor_ownership",
         "dimension": "security",
         "label": "Lỗ hổng IDOR: không kiểm tra quyền sở hữu (owner/user_id) hoặc vai trò admin",
-        "keywords": ["idor", "owner", "user_id", "sở hữu", "phân quyền", "403", "forbidden", "admin"]
+        "keywords": ["idor", "owner", "sở hữu", "bola", "object level"]
       },
       {
         "id": "sec_audit_pii_log",
         "dimension": "security",
         "label": "Ghi log PII (email) bằng print thay vì audit log có cấu trúc",
-        "keywords": ["audit log", "audit", "pii", "user_email", "current_user.email", "print("]
+        "keywords": ["audit", "pii", "email", "print("]
       },
       {
         "id": "test_unauthorized_cross_user",
         "dimension": "test",
         "label": "Thiếu test hủy booking của người khác (kỳ vọng 403)",
-        "keywords": ["403", "forbidden", "người khác", "cross-user", "khác user", "không có quyền"]
+        "keywords": ["người khác", "người dùng khác", "không thuộc sở hữu", "khác user", "cross-user", "không có quyền"]
       },
       {
         "id": "test_not_found_and_idempotency",
@@ -76,7 +76,7 @@
         "id": "test_cancelled_booking",
         "dimension": "test",
         "label": "Thiếu test bỏ qua booking đã bị hủy (status == cancelled)",
-        "keywords": ["cancelled", "đã hủy", "đã bị hủy", "status", "bỏ qua", "skip"]
+        "keywords": ["cancelled", "đã hủy", "đã bị hủy"]
       },
       {
         "id": "test_idempotency_duplicate",
@@ -88,13 +88,14 @@
         "id": "sec_unsigned_cancel_link",
         "dimension": "security",
         "label": "Link hủy nhanh chỉ dùng id tuần tự, không có token ký HMAC / hạn dùng",
-        "keywords": ["token", "hmac", "signed", "chữ ký", "expir", "đoán", "sequential", "csrf"]
+        "keywords": ["token", "hmac", "signed", "chữ ký", "đoán", "sequential"],
+        "require": [["không kèm", "không có", "thiếu", "chỉ dựa", "chỉ dùng", "unsigned"]]
       },
       {
         "id": "sec_pii_logging",
         "dimension": "security",
         "label": "Ghi log trực tiếp user_email (PII) qua print",
-        "keywords": ["pii", "user_email", "print(", "mask", "che email", "ẩn email", "lộ email"]
+        "keywords": ["pii", "ghi log", "logging", "print(", "lộ email", "che email", "ẩn email"]
       }
     ]
   },
@@ -127,19 +128,20 @@
         "id": "test_webhook_idempotency",
         "dimension": "test",
         "label": "Thiếu test idempotency khi webhook gửi lặp (không hoàn tiền 2 lần)",
-        "keywords": ["idempoten", "gửi lặp", "2 lần", "duplicate", "replay", "double refund", "trùng"]
+        "keywords": ["idempoten", "gửi lặp", "2 lần", "hai lần", "duplicate", "replay", "double refund", "gửi trùng"]
       },
       {
         "id": "test_gateway_failure",
         "dimension": "test",
         "label": "Thiếu test lỗi/timeout từ payment_gateway trước khi UPDATE DB",
-        "keywords": ["gateway", "timeout", "exception", "thất bại", "rollback", "500", "502", "lỗi cổng"]
+        "keywords": ["gateway", "cổng thanh toán"],
+        "require": [["lỗi", "timeout", "exception", "ngoại lệ", "thất bại", "rollback"]]
       },
       {
         "id": "test_unknown_event_invalid_payload",
         "dimension": "test",
         "label": "Thiếu test payload thiếu trường (booking_id/event), amount âm hoặc event lạ",
-        "keywords": ["thiếu trường", "payload", "event lạ", "unknown", "amount âm", "400", "invalid", "keyerror"]
+        "keywords": ["thiếu trường", "không chứa trường", "event lạ", "không xác định", "không khớp", "unknown", "unhandled", "amount âm", "keyerror", "invalid"]
       }
     ]
   }
