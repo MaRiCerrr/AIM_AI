@@ -1,0 +1,151 @@
+{
+  "dataset_name": "bookroom-onboarding-rag-eval-v1",
+  "description": "Bộ câu hỏi đánh giá tách riêng truy xuất (retrieval) và trả lời (generation) cho trợ lý onboarding BookRoom. Gồm 10 câu có đáp án (trực tiếp, đa chunk, lọc metadata, đồng nghĩa) và 6 câu không có đáp án (policy absent / bẫy từ khóa chung).",
+  "k": 3,
+  "items": [
+    {
+      "id": "E01",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Dự án BookRoom yêu cầu Node.js phiên bản tối thiểu nào và tại sao không dùng Node 18?",
+      "filters": null,
+      "relevant_chunk_ids": ["local-setup#01"],
+      "expected_facts": ["Node.js 20 LTS", "Next.js App Router và Prisma yêu cầu Node 20 trở lên"]
+    },
+    {
+      "id": "E02",
+      "type": "answerable",
+      "subtype": "multi-chunk",
+      "question": "Các bước khởi chạy ứng dụng local lần đầu từ clone repo đến mở trình duyệt và hai tài khoản dev mẫu sau khi seed là gì?",
+      "filters": null,
+      "relevant_chunk_ids": ["local-setup#02", "local-setup#03"],
+      "expected_facts": ["npm install", ".env.local", "npx prisma migrate dev", "npx prisma db seed", "http://localhost:3000", "member@bookroom.local", "manager@bookroom.local"]
+    },
+    {
+      "id": "E03",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Hệ thống BookRoom chống đặt trùng phòng như thế nào khi gọi POST /api/bookings?",
+      "filters": null,
+      "relevant_chunk_ids": ["architecture#03"],
+      "expected_facts": ["Prisma transaction", "CONFIRMED hoặc PENDING_APPROVAL", "409 Conflict"]
+    },
+    {
+      "id": "E04",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Thư mục src/lib và thư mục prisma trong repo BookRoom chứa những gì?",
+      "filters": null,
+      "relevant_chunk_ids": ["architecture#02"],
+      "expected_facts": ["src/lib/ chứa logic nghiệp vụ thuần và client Prisma", "prisma/ chứa schema.prisma, migrations/ và seed.ts"]
+    },
+    {
+      "id": "E05",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Quy tắc đặt tên branch và định dạng message commit của dự án là gì?",
+      "filters": null,
+      "relevant_chunk_ids": ["git-pr-ci#01"],
+      "expected_facts": ["feat/<ma-ticket>-<ten-ngan> hoặc fix/<ma-ticket>-<ten-ngan>", "tiếng Việt có dấu", "<mã ticket>: <việc đã làm>"]
+    },
+    {
+      "id": "E06",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Điều kiện để một Pull Request được merge vào nhánh main gồm những gì?",
+      "filters": null,
+      "relevant_chunk_ids": ["git-pr-ci#03"],
+      "expected_facts": ["4 job CI đều xanh (lint, typecheck, unit test, production build)", "ít nhất 1 lượt Approve từ maintainer"]
+    },
+    {
+      "id": "E07",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Khung giờ hoạt động, thời lượng tối thiểu/tối đa và số ngày được đặt phòng trước là bao nhiêu?",
+      "filters": null,
+      "relevant_chunk_ids": ["booking-rules#01"],
+      "expected_facts": ["08:00 đến 20:00", "tối thiểu 30 phút", "tối đa 4 giờ", "đặt trước tối đa 14 ngày"]
+    },
+    {
+      "id": "E08",
+      "type": "answerable",
+      "subtype": "direct",
+      "question": "Nhân viên tự hủy booking trước giờ họp bao lâu, còn dưới ngưỡng đó thì xử lý thế nào?",
+      "filters": null,
+      "relevant_chunk_ids": ["booking-rules#02"],
+      "expected_facts": ["ít nhất 60 phút", "dưới 60 phút hệ thống từ chối tự hủy", "liên hệ lễ tân hoặc quản lý cơ sở"]
+    },
+    {
+      "id": "E09",
+      "type": "answerable",
+      "subtype": "paraphrase",
+      "question": "Khi nào tôi phải nhờ sếp bấm đồng ý trước khi giữ chỗ họp lớn cho đông người?",
+      "filters": null,
+      "relevant_chunk_ids": ["booking-rules#03"],
+      "expected_facts": ["phòng nhãn VIP (ví dụ Boardroom A, từ 16 người)", "PENDING_APPROVAL", "MANAGER phê duyệt trong 4 giờ làm việc"]
+    },
+    {
+      "id": "E10",
+      "type": "answerable",
+      "subtype": "metadata-filter",
+      "question": "Gặp lỗi 401 Unauthorized hoặc 500 P1001 khi dev thì cần kiểm tra gì?",
+      "filters": {"category": "operations"},
+      "relevant_chunk_ids": ["incident-escalation#01", "incident-escalation#02"],
+      "expected_facts": ["401: session hết hạn hoặc AUTH_SECRET thay đổi", "500 P1001: service PostgreSQL và DATABASE_URL"]
+    },
+    {
+      "id": "U01",
+      "type": "unanswerable",
+      "subtype": "policy-absent",
+      "question": "Chính sách nghỉ phép năm và mức thưởng Tết của công ty là bao nhiêu?",
+      "filters": null,
+      "relevant_chunk_ids": [],
+      "expected_facts": []
+    },
+    {
+      "id": "U02",
+      "type": "unanswerable",
+      "subtype": "policy-absent",
+      "question": "Chính sách làm việc từ xa (WFH) mỗi tuần được nghỉ mấy ngày ở nhà?",
+      "filters": null,
+      "relevant_chunk_ids": [],
+      "expected_facts": []
+    },
+    {
+      "id": "U03",
+      "type": "unanswerable",
+      "subtype": "policy-absent",
+      "question": "Mật khẩu truy cập VPN và Wi-Fi tầng 5 của văn phòng là gì?",
+      "filters": null,
+      "relevant_chunk_ids": [],
+      "expected_facts": []
+    },
+    {
+      "id": "U04",
+      "type": "unanswerable",
+      "subtype": "policy-absent",
+      "question": "Nhân viên mới được trợ cấp gửi xe và ăn trưa mỗi tháng bao nhiêu tiền?",
+      "filters": null,
+      "relevant_chunk_ids": [],
+      "expected_facts": []
+    },
+    {
+      "id": "U05",
+      "type": "unanswerable",
+      "subtype": "policy-absent",
+      "question": "Quy trình review lương và thăng bậc kỹ sư diễn ra vào tháng mấy hàng năm?",
+      "filters": null,
+      "relevant_chunk_ids": [],
+      "expected_facts": []
+    },
+    {
+      "id": "U06",
+      "type": "unanswerable",
+      "subtype": "policy-absent",
+      "question": "Hướng dẫn cấu hình Kubernetes Helm chart và Terraform để deploy lên AWS EKS?",
+      "filters": null,
+      "relevant_chunk_ids": [],
+      "expected_facts": []
+    }
+  ]
+}
