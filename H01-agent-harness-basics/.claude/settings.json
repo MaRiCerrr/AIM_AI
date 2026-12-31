@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(python -B -m unittest*)",
+      "mcp__bookroom-issues__search_issues",
+      "mcp__bookroom-issues__get_issue_status"
+    ],
+    "ask": [
+      "mcp__bookroom-issues__add_comment",
+      "Bash(git commit*)"
+    ],
+    "deny": [
+      "Read(.env*)",
+      "Write(.env*)",
+      "Edit(.env*)",
+      "Bash(rm *)",
+      "Bash(git push*)",
+      "mcp__bookroom-issues__delete_issue"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Write|Edit|mcp__bookroom-issues__add_comment",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B pre_tool_use_hook.py"
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_MAX_OUTPUT_TOKENS": "4096",
+    "MAX_THINKING_TOKENS": "2048"
+  }
+}
