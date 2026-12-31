@@ -1,0 +1,1 @@
+{"trace_id": "w03-ff13d260", "release_id": "BAD-RELEASE", "stage": "input_gate", "reason": "Thiếu release_id.; Thiếu ngày phát hành (date).; Danh sách changes rỗng hoặc không phải mảng.", "timestamp": "2026-12-31T07:27:34.648540+00:00"}
