@@ -7,12 +7,12 @@
 - **Pass/Fail agreement:** `100.0%` (`30/30`)
 
 ## 2. Vòng chấm & sửa có giới hạn (trước và sau khi sửa)
-- **Lý do dừng:** `accepted` | **Số vòng:** `2/3` | **Bản tốt nhất:** vòng `2` (điểm `10.0/10`) | **Tokens:** `2773`
+- **Lý do dừng:** `accepted` | **Số vòng:** `2/3` | **Bản tốt nhất:** vòng `2` (điểm `10.0/10`) | **Tokens:** `2790`
 
 | Vòng | Decision | Grounding | Coverage | Risk | Actionability | Tổng điểm | Đạt |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 | `GO` | 5.00 | 3.33 | 1.00 | 7.50 | **4.16** | FAIL |
-| 2 | `CONDITIONAL_GO` | 10.00 | 10.00 | 10.00 | 10.00 | **10.00** | PASS |
+| 2 | `NO_GO` | 10.00 | 10.00 | 10.00 | 10.00 | **10.00** | PASS |
 
 ### Trước khi sửa (vòng 1)
 ```json
@@ -45,8 +45,8 @@
 ### Sau khi sửa (vòng 2 — bản được chọn để ship)
 ```json
 {
-  "decision": "CONDITIONAL_GO",
-  "summary": "Các bài kiểm tra unit/integration test đạt yêu cầu và hiệu năng ổn định, tuy nhiên phát hiện lỗ hổng bảo mật mức high cần vá gấp trước khi release.",
+  "decision": "NO_GO",
+  "summary": "Hệ thống chưa đủ điều kiện phát hành do phát hiện lỗ hổng bảo mật mức HIGH từ w-security và cần kiểm tra thêm hiệu năng bộ nhớ từ w-perf mặc dù test đã pass hoàn toàn.",
   "claims": [
     {
       "claim": "148/148 unit test và 22/22 integration test đạt trên CI build #912.",
@@ -59,14 +59,14 @@
       "evidence_ref": "SEC-02"
     },
     {
-      "claim": "p95 latency checkout đạt 180ms ở tải 500 RPS (ngưỡng SLA 250ms).",
+      "claim": "RAM của worker billing tăng 12% sau 30 phút soak test, chưa chạm OOM.",
       "source_worker": "w-perf",
-      "evidence_ref": "PERF-01"
+      "evidence_ref": "PERF-02"
     }
   ],
   "actions": [
     "Vá thư viện auth-jwt lên phiên bản >= 3.2.4 để khắc phục lỗ hổng bảo mật mức HIGH (CVE-2026-4412).",
-    "Bật rate limit cho endpoint /api/export trước khi tiến hành release lên production."
+    "Bật rate limit cho endpoint /api/export và theo dõi sát xu hướng tăng RAM của worker billing trước khi xem xét lại việc release."
   ]
 }
 ```

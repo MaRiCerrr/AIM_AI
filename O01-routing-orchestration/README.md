@@ -25,21 +25,21 @@ Bài thực hành module **M6 · Orchestrator** cho bài mẫu: **phân loại s
 
 | Sự cố | Loại | Pattern | Subsystems đã kiểm | Worker | Recall sub | Recall ev | KW hit | Grounding | Tokens | Thời gian (s) | Đạt |
 |---|---|---|---|---:|---:|---:|---:|---|---:|---:|---|
-| `INC-01` | `single_subsystem` | `routing` | `auth` | 1 | 1.00 | 1.00 | 0.50 | OK | 1215 | 5.64 | PASS |
-| `INC-01` | `single_subsystem` | `orchestrator` | `auth` | 1 | 1.00 | 1.00 | 1.00 | OK | 2294 | 15.78 | PASS |
-| `INC-02` | `single_subsystem` | `routing` | `payments` | 1 | 1.00 | 0.50 | 0.75 | OK | 1241 | 6.95 | PASS |
-| `INC-02` | `single_subsystem` | `orchestrator` | `database, gateway, payments` | 3 | 1.00 | 0.50 | 0.75 | OK | 5181 | 27.89 | PASS |
-| `INC-03` | `multi_subsystem` | `routing` | `gateway` | 1 | 0.33 | 0.25 | 0.00 | OK | 1247 | 5.81 | FAIL |
-| `INC-03` | `multi_subsystem` | `orchestrator` | `database, gateway, payments` | 3 | 1.00 | 1.00 | 0.80 | OK | 4935 | 55.27 | PASS |
-| `INC-04` | `ambiguous_cross_subsystem` | `routing` | `gateway` | 1 | 0.00 | 0.00 | 0.00 | OK | 1222 | 48.98 | FAIL |
-| `INC-04` | `ambiguous_cross_subsystem` | `orchestrator` | `auth, database, gateway` | 3 | 0.67 | 0.50 | 0.75 | OK | 5164 | 20.03 | FAIL |
+| `INC-01` | `single_subsystem` | `routing` | `auth` | 1 | 1.00 | 1.00 | 0.75 | OK | 1227 | — | PASS |
+| `INC-01` | `single_subsystem` | `orchestrator` | `auth` *(cổng hybrid)* | 1 | 1.00 | 1.00 | 0.50 | OK | 1789 | — | PASS |
+| `INC-02` | `single_subsystem` | `routing` | `payments` | 1 | 1.00 | 0.50 | 0.75 | OK | 1226 | — | PASS |
+| `INC-02` | `single_subsystem` | `orchestrator` | `payments` *(cổng hybrid)* | 1 | 1.00 | 0.50 | 0.75 | OK | 1907 | — | PASS |
+| `INC-03` | `multi_subsystem` | `routing` | `payments` | 1 | 0.33 | 0.25 | 0.40 | OK | 1194 | — | FAIL |
+| `INC-03` | `multi_subsystem` | `orchestrator` | `database, gateway, payments` | 3 | 1.00 | 1.00 | 0.80 | OK | 5318 | — | PASS |
+| `INC-04` | `ambiguous_cross_subsystem` | `routing` | `gateway` | 1 | 0.00 | 0.00 | 0.00 | OK | 1284 | — | FAIL |
+| `INC-04` | `ambiguous_cross_subsystem` | `orchestrator` | `auth, database, gateway` | 3 | 0.67 | 0.50 | 0.50 | OK | 5108 | — | FAIL |
 
-- **Tổng hợp:** Simple Routing đạt **`2/4`** (`4,925` token); Orchestrator-Workers đạt **`3/4`** (`17,574` token, **`3.57x`**).
+- **Tổng hợp sau khi bật cổng hybrid (`should_use_direct_route`):**
+  - Simple Routing đạt **`2/4`** (`4,931` token); Orchestrator-Workers đạt **`3/4`** (**`14,122`** token, **`2.86x`**).
+  - **Trước cổng hybrid:** `INC-02` tốn `5,181` token (3 worker) và tổng orchestrator là `17,574` token (`3.57x`). **Sau cổng hybrid:** `INC-02` giảm còn **`1,907` token (-63%)**, tổng giảm **-19.6%** mà vẫn giữ nguyên `INC-03` PASS và `grounding_ok=True` (`bad_claims=0`).
 - **Giới hạn & truy vết:** Cả 4 lượt orchestrator đều giữ `workers <= 3`, `peak_concurrency <= 2`, không tự gọi `orchestrator`, và `grounding_ok=True` (`bad_claims=0`).
 - **Hạn chế ghi nhận thật:**
-  - Ở `INC-04`, vì giới hạn cứng `MAX_WORKERS=3` (có chủ đích để chặn fan-out) trong khi dữ liệu có 4 hệ thống con cùng có sự kiện trong khung giờ, orchestrator đã chọn `gateway, database, auth` và bỏ qua `payments` (`recall_sub=0.67`, nên bộ chấm nghiêm ngặt vẫn đánh `FAIL` dù đã tìm ra nguyên nhân gốc `DB-01/DB-02/DB-03` với `kw=0.75`).
-  - Ở `INC-02`, planner chọn `orchestrate` (3 worker) dù đây là sự cố đơn hệ thống — cho thấy cần siết tiêu chí cổng hybrid trước khi gọi orchestrator để tiết kiệm token.
-  - Ở `INC-04` (auth worker), `w3-auth` chỉ trích `AUTH-04` trong `findings` dù `summary` đã nêu đúng lỗi lệch certificate thumbprint (`AUTH-02`).
+  - Ở `INC-04`, vì giới hạn cứng `MAX_WORKERS=3` (có chủ đích để chặn fan-out) trong khi dữ liệu có 4 hệ thống con cùng có sự kiện trong khung giờ, orchestrator đã chọn `gateway, database, auth` và bỏ qua `payments` (`recall_sub=0.67`, nên bộ chấm nghiêm ngặt vẫn đánh `FAIL` dù đã tìm ra nguyên nhân gốc `DB-01/DB-02/DB-03`).
   - Mỗi worker trong `O01` hiện là **phân tích 1 lượt cô lập (`steps_used=1`)**, không có vòng lặp tool-calling đa bước. `WORKER_MAX_STEPS` chỉ giữ làm tham số trần nếu mở rộng sang worker nhiều bước sau này.
 
 ## Cách chạy

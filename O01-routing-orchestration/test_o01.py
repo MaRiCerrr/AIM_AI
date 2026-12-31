@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 
 from evaluator import score_run
-from orchestrator import Limits, run_orchestrator, validate_plan, verify_synthesis_grounding
+from orchestrator import Limits, run_orchestrator, should_use_direct_route, validate_plan, verify_synthesis_grounding
 from router import load_subsystem_data, rule_route, run_simple_routing
 
 ROOT = Path(__file__).parent
@@ -209,6 +209,20 @@ class TestO01Offline(unittest.TestCase):
         verdict = verify_synthesis_grounding(bad_syn, workers)
         self.assertFalse(verdict["grounding_ok"])
         self.assertEqual(len(verdict["bad_claims"]), 2)
+
+    def test_hybrid_router_gate_avoids_over_orchestration(self) -> None:
+        # INC-01 & INC-02: đơn hệ thống, confidence >= 0.85, không có dấu hiệu đa hệ thống -> single_route
+        d1, info1 = should_use_direct_route(INCIDENTS[0])
+        self.assertTrue(d1)
+        self.assertEqual(info1["subsystem"], "auth")
+        d2, info2 = should_use_direct_route(INCIDENTS[1])
+        self.assertTrue(d2)
+        self.assertEqual(info2["subsystem"], "payments")
+        # INC-03 & INC-04: đa hệ thống hoặc mơ hồ -> escalate sang orchestrator
+        d3, _ = should_use_direct_route(INCIDENTS[2])
+        self.assertFalse(d3)
+        d4, _ = should_use_direct_route(INCIDENTS[3])
+        self.assertFalse(d4)
 
 
 if __name__ == "__main__":

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 from typing import Any, Callable
 
 from evaluator_o03 import EVALUATOR_SYSTEM, evaluate_draft
@@ -64,7 +65,11 @@ def run_aggregation_loop(
                 f"worker_outputs:\n{json.dumps(worker_outputs, ensure_ascii=False, indent=2)}\n\n"
                 f"draft:\n{json.dumps(current_draft, ensure_ascii=False, indent=2)}"
             )
-            j_resp = llm(EVALUATOR_SYSTEM, j_prompt, output_tokens=300)
+            judge_model = os.environ.get("EVALUATOR_MODEL") or None
+            j_kwargs: dict[str, Any] = {"output_tokens": 300}
+            if judge_model is not None and model_fn is None:
+                j_kwargs["model"] = judge_model
+            j_resp = llm(EVALUATOR_SYSTEM, j_prompt, **j_kwargs)
             total_tokens += extract_usage(j_resp)["total_tokens"]
             llm_judge_out = parse_json_object(extract_text(j_resp))
             if not llm_judge_out.get("factual_consistent", True):

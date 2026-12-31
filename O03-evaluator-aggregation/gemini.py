@@ -77,10 +77,16 @@ def parse_json_object(raw_text: str) -> dict:
     return data
 
 
-def call_model(system: str, prompt: str, output_tokens: int = 1000, timeout: float = CALL_SECONDS) -> dict:
+def call_model(
+    system: str,
+    prompt: str,
+    output_tokens: int = 1000,
+    timeout: float = CALL_SECONDS,
+    model: str | None = None,
+) -> dict:
     global _last_call
     payload = {
-        "model": model_name(),
+        "model": model or model_name(),
         "store": False,
         "system_instruction": system,
         "input": [{"type": "user_input", "content": [{"type": "text", "text": prompt}]}],

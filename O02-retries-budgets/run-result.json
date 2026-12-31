@@ -9,10 +9,10 @@
         {
           "worker": "database-live",
           "result": {
-            "summary": "Nguyên nhân do migration không CONCURRENTLY tạo SHARE lock kẹt pool; hành động là `KILL 4412` và chạy lại migration có `CONCURRENTLY`.",
+            "summary": "Nguyên nhân: Migration không chạy `CONCURRENTLY` gây khóa SHARE lock trên bảng `ledger_entries`, hành động: Kill PID 4412 và chạy lại lệnh migration với `CONCURRENTLY`.",
             "input_tokens": 61,
-            "output_tokens": 37,
-            "latency_s": 1.31
+            "output_tokens": 44,
+            "latency_s": 5.94
           }
         },
         {
@@ -27,15 +27,15 @@
       "failed": [],
       "side_effect": null,
       "budget": {
-        "elapsed_s": 1.313,
+        "elapsed_s": 5.937,
         "max_time_s": 60,
         "steps_used": 4,
         "max_steps": 10,
         "retries_used": 2,
         "max_retries_per_run": 2,
-        "tokens_used": 398,
+        "tokens_used": 405,
         "max_tokens": 4000,
-        "cost_usd": 7.5e-05,
+        "cost_usd": 7.8e-05,
         "max_cost_usd": 0.05,
         "max_concurrency": 2,
         "exhausted_reason": null
@@ -77,7 +77,7 @@
           "status_code": 503,
           "error": "ToolError: 503 Service Unavailable",
           "action": "retry",
-          "backoff_s": 0.0693,
+          "backoff_s": 0.0576,
           "honored_retry_after": false
         },
         {
@@ -218,7 +218,7 @@
           "status_code": 504,
           "error": "ToolError: 504 timeout sau khi server đã tạo ticket",
           "action": "retry",
-          "backoff_s": 0.0163,
+          "backoff_s": 0.0167,
           "honored_retry_after": false
         },
         {

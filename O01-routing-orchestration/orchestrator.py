@@ -23,12 +23,13 @@ from pathlib import Path
 from typing import Callable
 
 from gemini import call_model, extract_text, extract_usage, parse_json_object
-from router import ALLOWED_SUBSYSTEMS, SUBSYSTEM_DIR, WORKER_SYSTEM, load_subsystem_data
+from router import ALLOWED_SUBSYSTEMS, SUBSYSTEM_DIR, WORKER_SYSTEM, load_subsystem_data, rule_route
 
 MAX_WORKERS = 3
 MAX_CONCURRENCY = 2
 WORKER_TIMEOUT_S = 60.0
 WORKER_MAX_STEPS = 3
+MULTI_SUBSYSTEM_HINTS = ("504", "502", "pending", "chậm", "chập chờn", "toàn bộ", "sau deploy", "sau bản deploy", "chưa rõ")
 
 PLANNER_SYSTEM = f"""Bạn là điều phối viên (orchestrator) phân loại sự cố trên nhiều hệ thống con.
 Các hệ thống con được phép giao worker (TUYỆT ĐỐI KHÔNG tự gọi "orchestrator"):
@@ -214,6 +215,16 @@ def verify_synthesis_grounding(synthesis: dict, worker_results: list[dict]) -> d
     }
 
 
+def should_use_direct_route(incident: dict) -> tuple[bool, dict]:
+    """Cổng hybrid: dùng rule_route trước khi gọi orchestrator planner để tránh over-orchestration."""
+    decision = rule_route(incident)
+    text = f"{incident.get('title', '')} {incident.get('description', '')}".lower()
+    has_cross_hint = any(h in text for h in MULTI_SUBSYSTEM_HINTS)
+    if decision["confidence"] >= 0.85 and not has_cross_hint:
+        return True, decision
+    return False, decision
+
+
 def run_orchestrator(
     incident: dict,
     model_fn: Callable[..., dict] | None = None,
@@ -222,15 +233,42 @@ def run_orchestrator(
     synth_fn: Callable[[dict, list[dict], list[dict]], dict] | None = None,
     limits: Limits = Limits(),
     data_dir: Path = SUBSYSTEM_DIR,
+    use_router_gate: bool = True,
 ) -> dict:
-    """Chạy orchestrator-workers với giới hạn cứng và tổng hợp có truy vết bằng chứng."""
+    """Chạy orchestrator-workers với cổng hybrid, giới hạn cứng và tổng hợp có truy vết bằng chứng."""
     t0 = time.monotonic()
     llm = model_fn or call_model
     planner_tokens = 0
     synth_tokens = 0
+    gate_used = False
 
-    # 1. Plan
-    if planner_fn is not None:
+    # 1. Cổng hybrid (chỉ bỏ qua khi test truyền planner_fn riêng hoặc tắt use_router_gate)
+    if use_router_gate and planner_fn is None:
+        direct, gate_decision = should_use_direct_route(incident)
+        if direct:
+            gate_used = True
+            raw_plan = {
+                "mode": "single_route",
+                "justification": (
+                    f"Cổng hybrid chọn single_route tới '{gate_decision['subsystem']}' "
+                    f"(confidence={gate_decision['confidence']}, không có dấu hiệu đa hệ thống)."
+                ),
+                "subtasks": [
+                    {
+                        "subsystem": gate_decision["subsystem"],
+                        "focus": f"Điều tra trực tiếp sự cố {incident['id']} trên {gate_decision['subsystem']}",
+                    }
+                ],
+            }
+        else:
+            raw_plan = None
+    else:
+        raw_plan = None
+
+    # 2. Plan
+    if raw_plan is not None:
+        pass
+    elif planner_fn is not None:
         raw_plan = planner_fn(incident)
     else:
         p_prompt = (
