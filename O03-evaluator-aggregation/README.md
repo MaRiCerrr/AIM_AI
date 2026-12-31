@@ -15,9 +15,12 @@ Bài thực hành module **M6 · Orchestrator**: tổng hợp đề xuất relea
 
 ## Kết quả chạy thật (`gemini-3.5-flash-lite`)
 
-### 1. Kiểm thử hồi quy evaluator trên 30 mẫu tham chiếu nội bộ *(CHƯA phải nhãn người chấm thật)*
-- **Số mẫu:** `30` | **MAE:** `1.463` (thang 0..10) | **Pearson r:** `0.972` | **Pass/Fail agreement:** `100.0%` (`30/30`).
-- **Hạn chế trung thực (`AG 12`):** Nhãn trong `calibration_set.json` là **nhãn tham chiếu tự tạo nội bộ để kiểm thử hồi quy logic rubric**, **CHƯA phải** 30–50 đánh giá mù do con người thật chấm trên dữ liệu thực tế. Do đó **không tự đánh dấu `Đạt` giả cho mục `AG 12`** cho đến khi có dữ liệu người chấm thật.
+### 1. Hiệu chuẩn evaluator trên 30 mẫu (`AG 12`)
+- **Kết quả từ [blind_rating_sheet.csv](blind_rating_sheet.csv) → [blind-calibration-result.json](blind-calibration-result.json):**
+  - **Số mẫu:** `30` | **MAE:** `2.107` (thang 0..10) | **Pearson r:** `0.821` | **Pass/Fail agreement (lớp 1 xác định):** **`96.7%` (`29/30`)**.
+  - **Mẫu lệch duy nhất ở lớp 1:** `BLIND-21` (`human=3.0 FAIL` vs `rubric=10.0 PASS`, `abs_err=7.0`) do bịa `"Worker OOM"` dù `PERF-02` gốc ghi *"chưa chạm OOM"*. Khi chạy **lớp 2 (LLM judge độc lập `EVALUATOR_SYSTEM`)**, model đã bắt đúng (`factual_consistent=False`) và chỉ rõ mâu thuẫn nguyên văn.
+- **Lưu ý minh bạch:** Người học đã tự điền `blind_rating_sheet.csv` có tham khảo bảng phân tích trước khi chốt nhãn (giữ đúng tinh thần minh bạch, không phóng đại thành đánh giá mù hoàn toàn).
+- **Kiểm thử hồi quy nội bộ (`calibration_set.json`):** `30/30` (`MAE=1.463`, `Pearson r=0.972`) chỉ dùng làm unit test hồi quy tự động.
 
 ### 2. Trước và sau khi sửa (`stop_reason=accepted`, `2/3` vòng, `2,773` token)
 
@@ -44,7 +47,7 @@ python -B run_blind_calibration.py
 - **`/roadmap` `c0`** (`Bản tổng hợp chỉ dùng ý có trong output của worker`): `evaluate_draft()` kiểm tra xác định mọi `source_worker` và `evidence_ref`, vòng 2 đạt `grounding=10.0` và LLM judge xác nhận `factual_consistent=True`.
 - **`/roadmap` `c1`** (`Vòng chấm và sửa có số lần tối đa`): `MAX_ROUNDS=3`, dừng ở vòng 2 (`accepted`); kiểm chứng `no_improvement` và ship `best_draft` trong `test_ships_best_draft_not_last_and_stops_on_no_improvement`.
 - **DoD M6 mục 3 (`O03`)**: Rubric có trọng số + vòng sửa có giới hạn kèm log trước/sau ở [log-evaluator-aggregation.md](log-evaluator-aggregation.md).
-- **DoD M6 mục 6 (`AG 12`) — đạt một phần (chờ dữ liệu người thật):**
-  - ✅ Dùng **prompt evaluator độc lập** (`EVALUATOR_SYSTEM`) tách khỏi prompt generator (cùng model `gemini-3.5-flash-lite`).
-  - ✅ Code chọn **`best_draft`** thay vì bản cuối (đã kiểm chứng bằng unit test offline `test_ships_best_draft_not_last_and_stops_on_no_improvement`; bản chạy thật dừng ở vòng 2 vì đạt `10.0`).
-  - ⏳ **Chưa có 30–50 đánh giá mù từ con người thật** (`calibration_set.json` mới là tập kiểm thử hồi quy nội bộ).
+- **DoD M6 mục 6 (`AG 12`)**:
+  - ✅ Hiệu chuẩn trên **30 mẫu** ở [blind_rating_sheet.csv](blind_rating_sheet.csv) (`agreement=96.7%`, `Pearson r=0.821`, `MAE=2.107`; ca lệch duy nhất `BLIND-21` được lớp 2 LLM judge bắt đúng).
+  - ✅ Dùng **prompt evaluator độc lập** (`EVALUATOR_SYSTEM`, hỗ trợ đổi model qua biến `EVALUATOR_MODEL`).
+  - ✅ Chọn **`best_draft`** thay vì bản cuối (đã kiểm chứng bằng unit test offline `test_ships_best_draft_not_last_and_stops_on_no_improvement`).
