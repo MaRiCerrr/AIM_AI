@@ -29,6 +29,6 @@
   - **Q2:** Quy tắc đặt, hủy và duyệt phòng VIP.
   - **Q3:** Xử lý lỗi `409 Conflict`, `500 P1001` và kênh báo sự cố production (có `filters={"category": "operations"}`).
 - **1 câu kiểm chứng ngoài phạm vi (short-circuit ở tầng retrieval):**
-  - **Q4:** Chính sách nghỉ phép năm & thưởng Tết → chặn ngay khi `0 chunk` vượt ngưỡng (`dense >= 0.60`), trả `"Không tìm thấy trong tài liệu dự án."` với `0 token LLM`.
+  - **Q4:** Chính sách nghỉ phép năm & thưởng Tết → chặn ngay khi `0 chunk` vượt ngưỡng (`dense >= 0.62`), trả `"Không tìm thấy trong tài liệu dự án."` với `0 token LLM`.
 - **1 câu diễn đạt đồng nghĩa không trùng từ khóa (so sánh Hash vs Gemini embedding):**
   - **Q5:** *"Khi nào nhân viên phải nhờ sếp bấm đồng ý trước khi giữ chỗ họp lớn cho đông người?"* → chứng minh `gemini-embedding-001-768` xếp đúng `booking-rules#03` lên **#1**.

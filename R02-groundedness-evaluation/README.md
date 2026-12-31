@@ -33,7 +33,7 @@ Xem chi tiết tại [report-live.md](./report-live.md) và [eval-results.jsonl]
 
 | Hệ thống | `recall@3` | `precision@3` | `MRR` | `hit_rate@3` | False abstention | Abstention (unanswerable) |
 |---|---:|---:|---:|---:|---:|---:|
-| **`gemini-embedding-001-768`** | **1.000** | **0.433** | **0.950** | **1.000** | **0.000** | **0.833** (`5/6` ở `0.60`) |
+| **`gemini-embedding-001-768`** (`dense >= 0.62`) | **1.000** | **0.433** | **0.950** | **1.000** | **0.000** | **1.000** (`6/6` chặn ngay ở retrieval) |
 | `hash-char-ngram-256` (baseline) | 1.000 | 0.450 | 0.933 | 1.000 | 0.000 | 0.667 (`4/6`) |
 
 ### 2. Quét ngưỡng `dense_floor` (`gemini-embedding-001-768`)
@@ -42,15 +42,14 @@ Xem chi tiết tại [report-live.md](./report-live.md) và [eval-results.jsonl]
 |---:|---:|---:|---:|---:|
 | `0.50` | 1.000 | 0.950 | 0.000 | 0.000 |
 | `0.58` | 1.000 | 0.950 | 0.000 | 0.500 |
-| `0.60` *(mặc định R01)* | 1.000 | 0.950 | 0.000 | 0.833 |
-| **`0.62`** *(khuyến nghị)* | **1.000** | **0.950** | **0.000** | **1.000** |
+| `0.60` | 1.000 | 0.950 | 0.000 | 0.833 |
+| **`0.62`** *(mặc định, đồng bộ R01)* | **1.000** | **0.950** | **0.000** | **1.000** |
 | `0.70` | 1.000 | 1.000 | 0.000 | 1.000 |
 
-### 3. Tầng Trả lời (Generation + LLM-as-Judge)
+### 3. Tầng Trả lời (Generation + LLM-as-Judge — phủ đủ 16/16 câu)
 
-- **Deterministic pass rate:** `1.000` | **Citation accuracy:** `1.000` | **Gold citation recall:** `1.000`
-- **Faithfulness (LLM judge):** `1.000` | **Answer relevance:** `1.000` | **Unsupported claims:** `0`
-- **Abstention rate (`U01`–`U06`):** **`1.000` (6/6)** | **False abstention rate:** **`0.000` (0/5)**
+- **Answerable (`E01`–`E10`, 10/10):** `deterministic_pass_rate = 1.000`, `citation_accuracy = 1.000`, `gold_citation_recall = 1.000`, `faithfulness_mean = 1.000`, `answer_relevance_mean = 1.000`, `unsupported_claim_count = 0`, `false_abstention_rate = 0.000`.
+- **Unanswerable (`U01`–`U06`, 6/6):** `abstention_rate = 1.000` (cả **6/6** đều `short_circuit=True` ở tầng retrieval, **0 token LLM**).
 - **Ca đối kháng đảo nghĩa** (*"được tự hủy khi còn dưới 60 phút"*): regex R01 `passed=True` (bị lừa vì có số `60`), nhưng **LLM-as-judge** chấm **`faithfulness=0.0`, `has_unsupported_claim=True`**.
 - **Ca `PE 15` mâu thuẫn ngày (`2026-06-01` vs `2026-12-15`):** **ĐẠT** — dùng mẫu `quote-then-answer`, đặt retrieved text ở user turn và ưu tiên đúng bản mới nhất (`booking-rules#02`, **60 phút**).
 

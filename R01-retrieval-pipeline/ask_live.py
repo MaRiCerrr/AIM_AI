@@ -127,7 +127,7 @@ def main() -> None:
         f"- **Embedder chính:** `{live_index.embedder_name}` (hybrid BM25 + dense semantic + RRF + reranker + ngưỡng lọc)",
         f"- **Baseline offline (so sánh ở Q5):** `{hash_index.embedder_name}`",
         f"- **Corpus:** `{len(live_index.chunks)}` chunks / `{live_index.total_corpus_chars}` ký tự",
-        f"- **Ngưỡng lọc mặc định (`{live_index.embedder_name}`):** `bm25 >= {live_index.default_thresholds()[0]}` hoặc `dense >= {live_index.default_thresholds()[1]}`",
+        f"- **Ngưỡng lọc mặc định (`{live_index.embedder_name}`):** `dense >= {live_index.default_thresholds()[1]:.2f}` (cổng ngữ nghĩa cứng, chọn từ sweep R02)",
         "",
     ]
 

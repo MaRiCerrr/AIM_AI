@@ -69,7 +69,7 @@ Xem chi tiết tại [log-live.md](./log-live.md) và [trace-live.jsonl](./trace
 ## Đối chiếu tiêu chí Tự kiểm (`/roadmap` R01)
 
 - [x] **`c0` — Mỗi đoạn giữ được nguồn gốc của nó:** Mọi chunk giữ đủ `chunk_id`, `doc_id`, `doc_title`, `source_path`, `section`, `line_start`, `line_end`, `category`, `audience`, `version`, `updated_at`, `owner`. Khóa bằng `test_every_chunk_preserves_source_provenance`.
-- [x] **`c1` — Chỉ đưa vài đoạn liên quan nhất vào ngữ cảnh:** Giới hạn cứng `top_k=3`, `max_context_chars=1800` và ngưỡng lọc liên quan (`dense >= 0.60` cho `gemini-embedding-001`). Giảm **77.4%–81.8%** ở câu hợp lệ và **100%** (`0` chunks, `0` token LLM) ở câu ngoài phạm vi `Q4`.
+- [x] **`c1` — Chỉ đưa vài đoạn liên quan nhất vào ngữ cảnh:** Giới hạn cứng `top_k=3`, `max_context_chars=1800` và ngưỡng lọc liên quan (`dense >= 0.62` cho `gemini-embedding-001`, đồng bộ theo threshold sweep của R02). Giảm **77.4%–81.8%** ở câu hợp lệ và **100%** (`0` chunks, `0` token LLM) ở câu ngoài phạm vi `Q4`.
 - [x] **Tách quy tắc bắt buộc khỏi corpus:** `SYSTEM_RULES` đặt trong prompt hệ thống/code, không lưu trong `corpus/`.
 - [x] **Kiểm chứng bám nguồn xác định (3 lớp):** Bắt tất cả mã trong ngoặc kể cả gộp (`[a#01, b#02]`), kiểm tra độ phủ từng bullet, và đối chiếu số/mã lỗi/kênh/chuỗi backtick với đúng chunk được trích.
 

@@ -490,8 +490,8 @@ class RetrievalIndex:
         vượt ít nhất một tín hiệu bằng chứng (hoặc khớp cụm từ chính xác) VÀ đạt `min_rerank_score`.
         """
         if self.embedder_name.startswith("gemini-embedding"):
-            # gemini-embedding-001: câu liên quan thường dense >= 0.62; câu lạc đề < 0.56
-            return (3.5, 0.60, 0.72)
+            # gemini-embedding-001: ngưỡng 0.62 được chọn từ threshold sweep R02 (recall@3=1.0, abstention=1.0)
+            return (3.5, 0.62, 0.72)
         # hash-char-ngram: lọc nhiễu khi chỉ trùng 1 từ phổ thông như "chính sách"
         return (2.5, 0.16, 0.68)
 

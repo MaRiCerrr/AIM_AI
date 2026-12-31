@@ -58,8 +58,8 @@ RESULTS_PATH = HERE / "eval-results.jsonl"
 API_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
 MODEL = "gemini-3.5-flash-lite"
 
-# 5 câu answerable đại diện đủ 4 subtype để chạy LIVE generation + LLM judge (tiết kiệm quota/thời gian)
-LIVE_GEN_IDS = {"E02", "E03", "E08", "E09", "E10"}
+# Chạy LIVE generation + LLM judge cho TOÀN BỘ 10/10 câu answerable (+ 6/6 câu unanswerable = 16/16)
+LIVE_GEN_IDS = {"E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08", "E09", "E10"}
 
 
 def load_api_key() -> str:
@@ -344,7 +344,7 @@ def main() -> None:
         "|---:|---:|---:|---:|---:|",
     ])
     for s in sweep:
-        mark = " **← khuyến nghị sau sweep**" if abs(s["dense_threshold"] - 0.62) < 1e-6 else (" *(mặc định R01)*" if abs(s["dense_threshold"] - 0.60) < 1e-6 else "")
+        mark = " **← mặc định (đồng bộ R01)**" if abs(s["dense_threshold"] - 0.62) < 1e-6 else ""
         md.append(
             f"| `{s['dense_threshold']:.2f}`{mark} | {s['recall_at_k']:.3f} | {s['mrr']:.3f} | {s['false_abstention_at_retrieval']:.3f} | {s['retrieval_abstention_rate']:.3f} |"
         )

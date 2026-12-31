@@ -4,7 +4,7 @@
 - **Embedder chính:** `gemini-embedding-001-768` (hybrid BM25 + dense semantic + RRF + reranker + ngưỡng lọc)
 - **Baseline offline (so sánh ở Q5):** `hash-char-ngram-256`
 - **Corpus:** `15` chunks / `4675` ký tự
-- **Ngưỡng lọc mặc định (`gemini-embedding-001-768`):** `bm25 >= 3.5` hoặc `dense >= 0.6`
+- **Ngưỡng lọc mặc định (`gemini-embedding-001-768`):** `dense >= 0.62` (cổng ngữ nghĩa cứng, chọn từ sweep R02)
 
 ## Q1 · Cài đặt môi trường local lần đầu
 
