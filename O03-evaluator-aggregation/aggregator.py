@@ -48,6 +48,10 @@ def run_aggregation_loop(
     best_draft: dict | None = None
     best_eval: dict | None = None
     best_round = 0
+    best_failed_draft: dict | None = None
+    best_failed_eval: dict | None = None
+    best_failed_round = 0
+    highest_seen_score = -1.0
     stop_reason = "max_rounds"
 
     current_draft = initial_draft
@@ -74,6 +78,9 @@ def run_aggregation_loop(
             llm_judge_out = parse_json_object(extract_text(j_resp))
             if not llm_judge_out.get("factual_consistent", True):
                 ev["passed"] = False
+                ev["llm_rejected"] = True
+                ev["scores"]["grounding"] = 0.0
+                ev["total_score"] = min(float(ev["total_score"]), 5.0)
                 ev["feedback"].extend(llm_judge_out.get("issues") or ["Giám khảo LLM phát hiện mâu thuẫn"])
 
         history.append(
@@ -85,19 +92,27 @@ def run_aggregation_loop(
             }
         )
 
-        # Cập nhật bản tốt nhất (best-so-far)
-        prev_best = best_eval["total_score"] if best_eval else -1.0
-        if best_eval is None or ev["total_score"] > prev_best:
-            best_draft = current_draft
-            best_eval = ev
-            best_round = round_idx
-            improved = True
-        else:
-            improved = False
+        # Theo dõi điểm cải thiện qua các vòng
+        score = float(ev["total_score"])
+        improved = score > highest_seen_score
+        if improved:
+            highest_seen_score = score
 
+        # CHỈ chọn best_draft trong các bản ĐÃ ĐẠT (ev["passed"] == True)
         if ev["passed"]:
+            if best_eval is None or score > float(best_eval["total_score"]):
+                best_draft = current_draft
+                best_eval = ev
+                best_round = round_idx
             stop_reason = "accepted"
             break
+
+        # Lưu riêng bản chưa đạt điểm cao nhất chỉ để phục vụ người xem xét/debug
+        if best_failed_eval is None or score > float(best_failed_eval["total_score"]):
+            best_failed_draft = current_draft
+            best_failed_eval = ev
+            best_failed_round = round_idx
+
         if round_idx > 1 and not improved:
             stop_reason = "no_improvement"
             break
@@ -119,13 +134,20 @@ def run_aggregation_loop(
             total_tokens += extract_usage(r_resp)["total_tokens"]
             current_draft = parse_json_object(extract_text(r_resp))
 
+    accepted = best_draft is not None
+    status = "accepted" if accepted else "no_passing_draft"
     return {
+        "status": status,
+        "accepted": accepted,
         "stop_reason": stop_reason,
         "rounds_run": len(history),
         "max_rounds": max_rounds,
         "best_round": best_round,
         "best_draft": best_draft,
         "best_evaluation": best_eval,
+        "best_failed_round": None if accepted else best_failed_round,
+        "best_failed_draft": None if accepted else best_failed_draft,
+        "best_failed_evaluation": None if accepted else best_failed_eval,
         "last_round_score": history[-1]["evaluation"]["total_score"],
         "history": history,
         "total_tokens": total_tokens,

@@ -22,16 +22,17 @@ Bài thực hành module **M6 · Orchestrator**: tổng hợp đề xuất relea
 - **Lưu ý minh bạch:** Người học đã tự điền `blind_rating_sheet.csv` có tham khảo bảng phân tích trước khi chốt nhãn (giữ đúng tinh thần minh bạch, không phóng đại thành đánh giá mù hoàn toàn).
 - **Kiểm thử hồi quy nội bộ (`calibration_set.json`):** `30/30` (`MAE=1.463`, `Pearson r=0.972`) chỉ dùng làm unit test hồi quy tự động.
 
-### 2. Trước và sau khi sửa (`stop_reason=accepted`, `2/3` vòng, `2,773` token)
+### 2. Trước và sau khi sửa (`stop_reason=accepted`, `2/3` vòng, `2,790` token)
 
 | Vòng | Decision | Grounding | Coverage | Risk | Actionability | Tổng điểm | Đạt |
 |---:|---|---:|---:|---:|---:|---:|---|
 | 1 (trước) | `GO` | 5.00 | 3.33 | 1.00 | 7.50 | **4.16** | FAIL |
-| 2 (sau — **được chọn**) | `CONDITIONAL_GO` | 10.00 | 10.00 | 10.00 | 10.00 | **10.00** | PASS |
+| 2 (sau — **được chọn**) | `NO_GO` | 10.00 | 10.00 | 10.00 | 10.00 | **10.00** | PASS |
 
 - Vòng 1 bị bắt đủ 4 lỗi: bịa `PERF-99`, thiếu góc nhìn `w-security` / `w-perf`, chọn `GO` dù `w-security` báo `high`, và chỉ có 1 action chung chung.
-- Vòng 2 sửa sạch cả 4 lỗi dựa trên feedback cụ thể, đổi sang `CONDITIONAL_GO` kèm điều kiện vá `auth-jwt >= 3.2.4` (`CVE-2026-4412`) và bật rate limit `/api/export`.
+- Vòng 2 sửa sạch cả 4 lỗi dựa trên feedback cụ thể, đổi sang **`NO_GO`** kèm điều kiện vá `auth-jwt >= 3.2.4` (`CVE-2026-4412`), bật rate limit `/api/export` và theo dõi RAM worker billing trước khi xem xét release lại (khớp nguyên văn [log-evaluator-aggregation.md](log-evaluator-aggregation.md)).
 - **Independent LLM judge:** `{'factual_consistent': True, 'issues': []}` (prompt tách biệt hoàn toàn với generator).
+- **Sửa theo nhận xét mentor (vòng 2):** Khi giám khảo LLM bác một bản (`factual_consistent=False`), code hạ `grounding=0.0` và khóa `total_score <= 5.0` thay vì giữ `10.0`. `best_draft` chỉ chọn trong các bản **`passed=True`**; nếu không có bản nào đạt thì trả `accepted=False`, `status="no_passing_draft"`, `best_draft=None` (và tách riêng `best_failed_draft` để người xem xét). Đã thêm test `test_llm_judge_rejection_drops_score_and_selects_fixed_round_2` (kịch bản vòng 1 bịa `"RAM tăng 500%"`) và `test_no_passing_draft_reports_explicitly`.
 
 ## Cách chạy
 ```bash
@@ -45,9 +46,9 @@ python -B run_blind_calibration.py
 
 ## Đối chiếu checklist AIM (`O03` & `AG 12`)
 - **`/roadmap` `c0`** (`Bản tổng hợp chỉ dùng ý có trong output của worker`): `evaluate_draft()` kiểm tra xác định mọi `source_worker` và `evidence_ref`, vòng 2 đạt `grounding=10.0` và LLM judge xác nhận `factual_consistent=True`.
-- **`/roadmap` `c1`** (`Vòng chấm và sửa có số lần tối đa`): `MAX_ROUNDS=3`, dừng ở vòng 2 (`accepted`); kiểm chứng `no_improvement` và ship `best_draft` trong `test_ships_best_draft_not_last_and_stops_on_no_improvement`.
+- **`/roadmap` `c1`** (`Vòng chấm và sửa có số lần tối đa`): `MAX_ROUNDS=3`, dừng ở vòng 2 (`accepted`); kiểm chứng `no_improvement`, `no_passing_draft` và chọn bản đạt sau khi LLM judge bác vòng 1 trong [test_o03.py](test_o03.py).
 - **DoD M6 mục 3 (`O03`)**: Rubric có trọng số + vòng sửa có giới hạn kèm log trước/sau ở [log-evaluator-aggregation.md](log-evaluator-aggregation.md).
 - **DoD M6 mục 6 (`AG 12`)**:
   - ✅ Hiệu chuẩn trên **30 mẫu** ở [blind_rating_sheet.csv](blind_rating_sheet.csv) (`agreement=96.7%`, `Pearson r=0.821`, `MAE=2.107`; ca lệch duy nhất `BLIND-21` được lớp 2 LLM judge bắt đúng).
   - ✅ Dùng **prompt evaluator độc lập** (`EVALUATOR_SYSTEM`, hỗ trợ đổi model qua biến `EVALUATOR_MODEL`).
-  - ✅ Chọn **`best_draft`** thay vì bản cuối (đã kiểm chứng bằng unit test offline `test_ships_best_draft_not_last_and_stops_on_no_improvement`).
+  - ✅ Chỉ chọn **`best_draft`** trong các bản đã đạt (đã kiểm chứng bằng `test_llm_judge_rejection_drops_score_and_selects_fixed_round_2` và `test_no_passing_draft_reports_explicitly`).

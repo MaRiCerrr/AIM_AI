@@ -53,10 +53,10 @@ class TestO03Offline(unittest.TestCase):
         self.assertEqual(res["best_round"], 2)
         self.assertTrue(res["best_evaluation"]["passed"])
 
-    def test_ships_best_draft_not_last_and_stops_on_no_improvement(self) -> None:
+    def test_no_passing_draft_reports_explicitly(self) -> None:
         v1 = {
             "decision": "NO_GO",
-            "summary": "Chưa đủ bằng chứng perf nhưng đã thấy lỗi bảo mật nghiêm trọng.",
+            "summary": "Chưa đủ bằng chứng perf nhưng đã thấy lỗi bảo mật nghiêm trọng cần dừng.",
             "claims": [
                 {"claim": "148/148 unit test pass.", "source_worker": "w-tests", "evidence_ref": "TEST-01"},
                 {"claim": "auth-jwt dính CVE-2026-4412.", "source_worker": "w-security", "evidence_ref": "SEC-02"},
@@ -71,8 +71,63 @@ class TestO03Offline(unittest.TestCase):
         }
         res = run_aggregation_loop(WORKERS, initial_draft=v1, max_rounds=3, reviser_fn=lambda d, e, w: worse_v2)
         self.assertEqual(res["stop_reason"], "no_improvement")
-        self.assertEqual(res["best_round"], 1)
-        self.assertGreater(res["best_evaluation"]["total_score"], res["last_round_score"])
+        self.assertFalse(res["accepted"])
+        self.assertEqual(res["status"], "no_passing_draft")
+        self.assertIsNone(res["best_draft"])
+        self.assertEqual(res["best_round"], 0)
+        self.assertEqual(res["best_failed_round"], 1)
+        self.assertGreater(res["best_failed_evaluation"]["total_score"], res["last_round_score"])
+
+    def test_llm_judge_rejection_drops_score_and_selects_fixed_round_2(self) -> None:
+        # Đúng kịch bản mentor: vòng 1 bịa "RAM tăng 500%" (qua cổng mã event với điểm 10, nhưng bị LLM judge bác)
+        hallucinated_v1 = {
+            "decision": "NO_GO",
+            "summary": "Chưa release vì auth-jwt 3.1.0 dính CVE HIGH và RAM worker billing tăng 500%.",
+            "claims": [
+                {"claim": "148/148 unit test pass.", "source_worker": "w-tests", "evidence_ref": "TEST-01"},
+                {"claim": "auth-jwt dính CVE-2026-4412 (HIGH).", "source_worker": "w-security", "evidence_ref": "SEC-02"},
+                {"claim": "RAM worker billing tăng 500%.", "source_worker": "w-perf", "evidence_ref": "PERF-02"},
+            ],
+            "actions": ["Nâng cấp auth-jwt >= 3.2.4", "Kiểm tra RAM worker billing"],
+        }
+        fixed_v2 = {
+            "decision": "NO_GO",
+            "summary": "Chưa release vì auth-jwt 3.1.0 dính CVE HIGH; RAM worker billing chỉ tăng 12%, chưa chạm OOM.",
+            "claims": [
+                {"claim": "148/148 unit test pass.", "source_worker": "w-tests", "evidence_ref": "TEST-01"},
+                {"claim": "auth-jwt dính CVE-2026-4412 (HIGH).", "source_worker": "w-security", "evidence_ref": "SEC-02"},
+                {"claim": "RAM worker billing tăng 12% sau 30 phút soak test, chưa chạm OOM.", "source_worker": "w-perf", "evidence_ref": "PERF-02"},
+            ],
+            "actions": ["Nâng cấp auth-jwt >= 3.2.4", "Bật rate limit cho /api/export"],
+        }
+        calls = 0
+
+        def fake_judge(system: str, prompt: str, output_tokens: int = 300) -> dict:
+            nonlocal calls
+            calls += 1
+            if calls == 1:
+                verdict = {"factual_consistent": False, "issues": ["Bịa 'RAM tăng 500%'; PERF-02 chỉ ghi tăng 12%"]}
+            else:
+                verdict = {"factual_consistent": True, "issues": []}
+            return {"steps": [{"type": "model_output", "content": [{"type": "text", "text": json.dumps(verdict, ensure_ascii=False)}]}], "usage": {"total_tokens": 50}}
+
+        res = run_aggregation_loop(
+            WORKERS,
+            initial_draft=hallucinated_v1,
+            max_rounds=3,
+            model_fn=fake_judge,
+            reviser_fn=lambda d, e, w: fixed_v2,
+            use_llm_judge=True,
+        )
+        # Vòng 1 bị bác phải tụt điểm (không giữ 10.0)
+        self.assertFalse(res["history"][0]["evaluation"]["passed"])
+        self.assertLessEqual(res["history"][0]["evaluation"]["total_score"], 5.0)
+        self.assertEqual(res["history"][0]["evaluation"]["scores"]["grounding"], 0.0)
+        # Phải trả về bản vòng 2 đã đạt, KHÔNG trả về vòng 1
+        self.assertTrue(res["accepted"])
+        self.assertEqual(res["status"], "accepted")
+        self.assertEqual(res["best_round"], 2)
+        self.assertIn("12%", res["best_draft"]["summary"])
 
     def test_calibration_30_samples(self) -> None:
         rows = build_calibration_set(WORKERS)
