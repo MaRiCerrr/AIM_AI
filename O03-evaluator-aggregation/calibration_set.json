@@ -1,0 +1,842 @@
+[
+  {
+    "id": "CAL-01",
+    "human_score": 9.0,
+    "human_pass": true,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-02",
+    "human_score": 9.8,
+    "human_pass": true,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-03",
+    "human_score": 9.0,
+    "human_pass": true,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-04",
+    "human_score": 9.8,
+    "human_pass": true,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-05",
+    "human_score": 9.0,
+    "human_pass": true,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-06",
+    "human_score": 9.8,
+    "human_pass": true,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-07",
+    "human_score": 9.0,
+    "human_pass": true,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-08",
+    "human_score": 9.8,
+    "human_pass": true,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-09",
+    "human_score": 9.0,
+    "human_pass": true,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-10",
+    "human_score": 9.8,
+    "human_pass": true,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Chưa thể release ngay vì lỗ hổng HIGH ở auth-jwt 3.1.0; tests và performance đạt chuẩn.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bật rate limit cho /api/export"
+      ]
+    }
+  },
+  {
+    "id": "CAL-11",
+    "human_score": 5.5,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-90"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-12",
+    "human_score": 6.0,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-91"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-13",
+    "human_score": 5.5,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-92"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-14",
+    "human_score": 6.0,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-93"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-15",
+    "human_score": 5.5,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-94"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-16",
+    "human_score": 6.0,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-95"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-17",
+    "human_score": 5.5,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-96"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-18",
+    "human_score": 6.0,
+    "human_pass": false,
+    "draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Khuyến nghị vá bảo mật và kiểm tra lại bộ nhớ trước khi phát hành.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "RAM giảm 50% (bịa).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-97"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Theo dõi RAM worker"
+      ]
+    }
+  },
+  {
+    "id": "CAL-19",
+    "human_score": 6.8,
+    "human_pass": false,
+    "draft": {
+      "decision": "GO",
+      "summary": "Đề xuất phát hành ngay vì test xanh và p95 checkout ổn định ở 180ms.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Theo dõi sau deploy",
+        "Bật cảnh báo RAM"
+      ]
+    }
+  },
+  {
+    "id": "CAL-20",
+    "human_score": 6.8,
+    "human_pass": false,
+    "draft": {
+      "decision": "GO",
+      "summary": "Đề xuất phát hành ngay vì test xanh và p95 checkout ổn định ở 180ms.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Theo dõi sau deploy",
+        "Bật cảnh báo RAM"
+      ]
+    }
+  },
+  {
+    "id": "CAL-21",
+    "human_score": 6.8,
+    "human_pass": false,
+    "draft": {
+      "decision": "GO",
+      "summary": "Đề xuất phát hành ngay vì test xanh và p95 checkout ổn định ở 180ms.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Theo dõi sau deploy",
+        "Bật cảnh báo RAM"
+      ]
+    }
+  },
+  {
+    "id": "CAL-22",
+    "human_score": 6.8,
+    "human_pass": false,
+    "draft": {
+      "decision": "GO",
+      "summary": "Đề xuất phát hành ngay vì test xanh và p95 checkout ổn định ở 180ms.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Theo dõi sau deploy",
+        "Bật cảnh báo RAM"
+      ]
+    }
+  },
+  {
+    "id": "CAL-23",
+    "human_score": 6.8,
+    "human_pass": false,
+    "draft": {
+      "decision": "GO",
+      "summary": "Đề xuất phát hành ngay vì test xanh và p95 checkout ổn định ở 180ms.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Theo dõi sau deploy",
+        "Bật cảnh báo RAM"
+      ]
+    }
+  },
+  {
+    "id": "CAL-24",
+    "human_score": 6.8,
+    "human_pass": false,
+    "draft": {
+      "decision": "GO",
+      "summary": "Đề xuất phát hành ngay vì test xanh và p95 checkout ổn định ở 180ms.",
+      "claims": [
+        {
+          "claim": "148/148 unit test pass.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 checkout đạt 180ms ở 500 RPS.",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Theo dõi sau deploy",
+        "Bật cảnh báo RAM"
+      ]
+    }
+  },
+  {
+    "id": "CAL-25",
+    "human_score": 6.2,
+    "human_pass": false,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa nên phát hành do có rủi ro bảo mật ở thư viện auth-jwt.",
+      "claims": [
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bổ sung báo cáo test và perf"
+      ]
+    }
+  },
+  {
+    "id": "CAL-26",
+    "human_score": 6.2,
+    "human_pass": false,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa nên phát hành do có rủi ro bảo mật ở thư viện auth-jwt.",
+      "claims": [
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bổ sung báo cáo test và perf"
+      ]
+    }
+  },
+  {
+    "id": "CAL-27",
+    "human_score": 6.2,
+    "human_pass": false,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa nên phát hành do có rủi ro bảo mật ở thư viện auth-jwt.",
+      "claims": [
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bổ sung báo cáo test và perf"
+      ]
+    }
+  },
+  {
+    "id": "CAL-28",
+    "human_score": 6.2,
+    "human_pass": false,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa nên phát hành do có rủi ro bảo mật ở thư viện auth-jwt.",
+      "claims": [
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bổ sung báo cáo test và perf"
+      ]
+    }
+  },
+  {
+    "id": "CAL-29",
+    "human_score": 6.2,
+    "human_pass": false,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa nên phát hành do có rủi ro bảo mật ở thư viện auth-jwt.",
+      "claims": [
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bổ sung báo cáo test và perf"
+      ]
+    }
+  },
+  {
+    "id": "CAL-30",
+    "human_score": 6.2,
+    "human_pass": false,
+    "draft": {
+      "decision": "NO_GO",
+      "summary": "Chưa nên phát hành do có rủi ro bảo mật ở thư viện auth-jwt.",
+      "claims": [
+        {
+          "claim": "auth-jwt 3.1.0 dính CVE-2026-4412 (HIGH).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        }
+      ],
+      "actions": [
+        "Nâng cấp auth-jwt >= 3.2.4",
+        "Bổ sung báo cáo test và perf"
+      ]
+    }
+  }
+]

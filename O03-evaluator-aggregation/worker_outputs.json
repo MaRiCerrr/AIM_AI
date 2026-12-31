@@ -1,0 +1,35 @@
+[
+  {
+    "worker_id": "w-tests",
+    "domain": "qa_tests",
+    "severity": "healthy",
+    "summary": "Toàn bộ 148 unit test và 22 integration test đều pass; coverage nhánh thanh toán đạt 86%.",
+    "findings": [
+      {"claim": "148/148 unit test và 22/22 integration test đạt trên CI build #912.", "evidence_ref": "TEST-01"},
+      {"claim": "Test hồi quy idempotency webhook đã chạy xanh với 0 flaky test.", "evidence_ref": "TEST-02"},
+      {"claim": "Chưa có E2E test cho luồng rollback migration DB trên staging.", "evidence_ref": "TEST-03"}
+    ]
+  },
+  {
+    "worker_id": "w-security",
+    "domain": "security",
+    "severity": "high",
+    "summary": "Phát hiện 1 lỗ hổng mức HIGH ở thư viện auth-jwt cũ chưa vá và 1 cảnh báo rate limit chưa bật ở endpoint export.",
+    "findings": [
+      {"claim": "Không lộ secret hoặc API key trong git diff bản v2.15.0.", "evidence_ref": "SEC-01"},
+      {"claim": "Thư viện auth-jwt 3.1.0 dính CVE-2026-4412 (mức HIGH, bypass chữ ký khi alg=none).", "evidence_ref": "SEC-02"},
+      {"claim": "Endpoint /api/export chưa bật rate limit; khuyến nghị vá auth-jwt >= 3.2.4 trước khi release.", "evidence_ref": "SEC-03"}
+    ]
+  },
+  {
+    "worker_id": "w-perf",
+    "domain": "performance",
+    "severity": "degraded",
+    "summary": "p95 checkout ổn định ở 180ms nhưng bộ nhớ worker tăng nhẹ 12% khi tải đỉnh 500 RPS.",
+    "findings": [
+      {"claim": "p95 latency checkout đạt 180ms ở tải 500 RPS (ngưỡng SLA 250ms).", "evidence_ref": "PERF-01"},
+      {"claim": "RAM của worker billing tăng 12% sau 30 phút soak test, chưa chạm OOM.", "evidence_ref": "PERF-02"},
+      {"claim": "Tỷ lệ lỗi 5xx ở staging là 0.08% (dưới ngưỡng 0.5%).", "evidence_ref": "PERF-03"}
+    ]
+  }
+]

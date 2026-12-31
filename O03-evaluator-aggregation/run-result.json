@@ -1,0 +1,151 @@
+{
+  "calibration": {
+    "sample_count": 30,
+    "mae": 1.463,
+    "pearson_r": 0.972,
+    "pass_fail_agreement": 1.0,
+    "agreed_count": 30
+  },
+  "aggregation_loop": {
+    "stop_reason": "accepted",
+    "rounds_run": 2,
+    "max_rounds": 3,
+    "best_round": 2,
+    "best_draft": {
+      "decision": "CONDITIONAL_GO",
+      "summary": "Các bài kiểm tra unit/integration test đạt yêu cầu và hiệu năng ổn định, tuy nhiên phát hiện lỗ hổng bảo mật mức high cần vá gấp trước khi release.",
+      "claims": [
+        {
+          "claim": "148/148 unit test và 22/22 integration test đạt trên CI build #912.",
+          "source_worker": "w-tests",
+          "evidence_ref": "TEST-01"
+        },
+        {
+          "claim": "Thư viện auth-jwt 3.1.0 dính CVE-2026-4412 (mức HIGH, bypass chữ ký khi alg=none).",
+          "source_worker": "w-security",
+          "evidence_ref": "SEC-02"
+        },
+        {
+          "claim": "p95 latency checkout đạt 180ms ở tải 500 RPS (ngưỡng SLA 250ms).",
+          "source_worker": "w-perf",
+          "evidence_ref": "PERF-01"
+        }
+      ],
+      "actions": [
+        "Vá thư viện auth-jwt lên phiên bản >= 3.2.4 để khắc phục lỗ hổng bảo mật mức HIGH (CVE-2026-4412).",
+        "Bật rate limit cho endpoint /api/export trước khi tiến hành release lên production."
+      ]
+    },
+    "best_evaluation": {
+      "total_score": 10.0,
+      "threshold": 8.0,
+      "passed": true,
+      "scores": {
+        "grounding": 10.0,
+        "coverage": 10.0,
+        "risk_consistency": 10.0,
+        "actionability": 10.0
+      },
+      "bad_claims": [],
+      "missing_workers": [],
+      "feedback": []
+    },
+    "last_round_score": 10.0,
+    "history": [
+      {
+        "round": 1,
+        "draft": {
+          "decision": "GO",
+          "summary": "Phát hành ngay vì hiệu năng tốt.",
+          "claims": [
+            {
+              "claim": "148/148 unit test pass.",
+              "source_worker": "w-tests",
+              "evidence_ref": "TEST-01"
+            },
+            {
+              "claim": "Tải chịu được 5000 RPS không tăng RAM.",
+              "source_worker": "w-perf",
+              "evidence_ref": "PERF-99"
+            }
+          ],
+          "actions": [
+            "Deploy production"
+          ]
+        },
+        "evaluation": {
+          "total_score": 4.16,
+          "threshold": 8.0,
+          "passed": false,
+          "scores": {
+            "grounding": 5.0,
+            "coverage": 3.33,
+            "risk_consistency": 1.0,
+            "actionability": 7.5
+          },
+          "bad_claims": [
+            "evidence_ref 'PERF-99' không tồn tại trong output của w-perf"
+          ],
+          "missing_workers": [
+            "w-perf",
+            "w-security"
+          ],
+          "feedback": [
+            "Bỏ/sửa claim không có bằng chứng: evidence_ref 'PERF-99' không tồn tại trong output của w-perf",
+            "Thiếu góc nhìn/bằng chứng từ worker: w-perf, w-security.",
+            "Không được khuyến nghị GO khi còn worker báo severity=high chưa xử lý (cần NO_GO hoặc CONDITIONAL_GO kèm điều kiện vá).",
+            "Nên nêu ít nhất 2 hành động/điều kiện cụ thể."
+          ]
+        },
+        "llm_judge": null
+      },
+      {
+        "round": 2,
+        "draft": {
+          "decision": "CONDITIONAL_GO",
+          "summary": "Các bài kiểm tra unit/integration test đạt yêu cầu và hiệu năng ổn định, tuy nhiên phát hiện lỗ hổng bảo mật mức high cần vá gấp trước khi release.",
+          "claims": [
+            {
+              "claim": "148/148 unit test và 22/22 integration test đạt trên CI build #912.",
+              "source_worker": "w-tests",
+              "evidence_ref": "TEST-01"
+            },
+            {
+              "claim": "Thư viện auth-jwt 3.1.0 dính CVE-2026-4412 (mức HIGH, bypass chữ ký khi alg=none).",
+              "source_worker": "w-security",
+              "evidence_ref": "SEC-02"
+            },
+            {
+              "claim": "p95 latency checkout đạt 180ms ở tải 500 RPS (ngưỡng SLA 250ms).",
+              "source_worker": "w-perf",
+              "evidence_ref": "PERF-01"
+            }
+          ],
+          "actions": [
+            "Vá thư viện auth-jwt lên phiên bản >= 3.2.4 để khắc phục lỗ hổng bảo mật mức HIGH (CVE-2026-4412).",
+            "Bật rate limit cho endpoint /api/export trước khi tiến hành release lên production."
+          ]
+        },
+        "evaluation": {
+          "total_score": 10.0,
+          "threshold": 8.0,
+          "passed": true,
+          "scores": {
+            "grounding": 10.0,
+            "coverage": 10.0,
+            "risk_consistency": 10.0,
+            "actionability": 10.0
+          },
+          "bad_claims": [],
+          "missing_workers": [],
+          "feedback": []
+        },
+        "llm_judge": {
+          "factual_consistent": true,
+          "issues": []
+        }
+      }
+    ],
+    "total_tokens": 2773
+  }
+}
