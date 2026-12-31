@@ -1,0 +1,38 @@
+{
+  "subsystem": "database",
+  "owner": "team-data-platform",
+  "window": "2026-12-31T08:50:00Z..2026-12-31T09:20:00Z",
+  "metrics": {
+    "cpu_pct": 94.5,
+    "connections_used": 50,
+    "connections_max": 50,
+    "lock_wait_sessions": 31,
+    "replica_lag_s": 1.2
+  },
+  "events": [
+    {
+      "id": "DB-01",
+      "ts": "2026-12-31T08:55:40Z",
+      "level": "INFO",
+      "msg": "Migration 20261231_add_ledger_idx started on db-primary (CREATE INDEX WITHOUT CONCURRENTLY on ledger_entries)."
+    },
+    {
+      "id": "DB-02",
+      "ts": "2026-12-31T09:10:02Z",
+      "level": "ERROR",
+      "msg": "Exclusive SHARE lock held on ledger_entries by migration PID 4412; 31 write transactions queued waiting for lock."
+    },
+    {
+      "id": "DB-03",
+      "ts": "2026-12-31T09:11:15Z",
+      "level": "ERROR",
+      "msg": "Connection pool saturated: 50/50 active connections on db-primary; new connection requests rejected or queued >8s."
+    },
+    {
+      "id": "DB-04",
+      "ts": "2026-12-31T09:14:00Z",
+      "level": "INFO",
+      "msg": "Read replica db-replica-1 healthy (CPU 28%, replica_lag 1.2s). Read-only queries unaffected."
+    }
+  ]
+}

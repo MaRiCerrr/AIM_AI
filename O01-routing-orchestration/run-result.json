@@ -1,0 +1,1054 @@
+[
+  {
+    "incident_id": "INC-01",
+    "title": "Đăng nhập SSO trả lỗi 401 liên tục",
+    "routing": {
+      "incident_id": "INC-01",
+      "pattern": "simple_routing",
+      "route_decision": {
+        "subsystem": "auth",
+        "confidence": 0.98,
+        "reason": "Sự cố liên quan đến đăng nhập SSO và lỗi 401 liên tục."
+      },
+      "investigated_subsystems": [
+        "auth"
+      ],
+      "workers_spawned": 1,
+      "worker_results": [
+        {
+          "worker_id": "route-w1-auth",
+          "subsystem": "auth",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Hệ thống xác thực gặp lỗi đăng nhập SSO liên tục với mã HTTP 401 do sai lệch chứng chỉ IdP sau khi deploy bản cập nhật.",
+          "findings": [
+            {
+              "claim": "Xác thực SSO thất bại do không khớp vân tay chứng chỉ của IdP corp-saml (mong đợi 9A:4F, nhận được 7C:12), dẫn đến trả về HTTP 401.",
+              "evidence_ref": "AUTH-02"
+            },
+            {
+              "claim": "Đỉnh điểm lỗi đăng nhập SSO đạt 184 lần/phút đối với tenant corp-saml, trong khi đăng nhập bằng mật khẩu cục bộ vẫn hoạt động bình thường.",
+              "evidence_ref": "AUTH-03"
+            }
+          ],
+          "tokens": 930,
+          "latency_s": 1.12,
+          "error": null
+        }
+      ],
+      "summary": "Hệ thống xác thực gặp lỗi đăng nhập SSO liên tục với mã HTTP 401 do sai lệch chứng chỉ IdP sau khi deploy bản cập nhật.",
+      "evidence_ids": [
+        "AUTH-02",
+        "AUTH-03"
+      ],
+      "tokens": {
+        "router": 285,
+        "workers": 930,
+        "total": 1215
+      },
+      "latency_s": 5.64
+    },
+    "routing_score": {
+      "incident_id": "INC-01",
+      "type": "single_subsystem",
+      "pattern": "simple_routing",
+      "workers_spawned": 1,
+      "investigated_subsystems": [
+        "auth"
+      ],
+      "expected_subsystems": [
+        "auth"
+      ],
+      "subsystem_recall": 1.0,
+      "evidence_recall": 1.0,
+      "keyword_hit_rate": 0.5,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 1215,
+      "latency_s": 5.64,
+      "passed": true
+    },
+    "orchestrator": {
+      "incident_id": "INC-01",
+      "pattern": "orchestrator_workers",
+      "plan": {
+        "mode": "single_route",
+        "justification": "Sự cố chỉ giới hạn ở việc đăng nhập SSO trả lỗi 401, trong khi đăng nhập bằng mật khẩu vẫn hoạt động bình thường, cho thấy vấn đề nằm hoàn toàn trong hệ thống xác thực (auth).",
+        "subtasks": [
+          {
+            "worker_id": "w1-auth",
+            "subsystem": "auth",
+            "focus": "Kiểm tra cấu hình SSO, SAML metadata, hạn sử dụng chứng chỉ và log lỗi xác thực token từ 09:01 UTC."
+          }
+        ]
+      },
+      "guard_notes": [],
+      "limits": {
+        "max_workers": 3,
+        "max_concurrency": 2,
+        "worker_timeout_s": 60.0,
+        "worker_max_steps": 3
+      },
+      "peak_concurrency": 1,
+      "investigated_subsystems": [
+        "auth"
+      ],
+      "workers_spawned": 1,
+      "worker_results": [
+        {
+          "worker_id": "w1-auth",
+          "subsystem": "auth",
+          "focus": "Kiểm tra cấu hình SSO, SAML metadata, hạn sử dụng chứng chỉ và log lỗi xác thực token từ 09:01 UTC.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Hệ thống xác thực SSO gặp lỗi HTTP 401 liên tục do lệch vân tay chứng chỉ (certificate thumbprint mismatch) từ IdP corp-saml sau khi cập nhật metadata lúc 08:56 UTC.",
+          "findings": [
+            {
+              "claim": "Lỗi xác thực SSO trả về HTTP 401 do lệch vân tay chứng chỉ IdP corp-saml (kỳ vọng 9A:4F, nhận được 7C:12).",
+              "evidence_ref": "AUTH-02"
+            },
+            {
+              "claim": "Ghi nhận sự gia tăng đột biến lỗi đăng nhập SSO với 184 lần thất bại mỗi phút từ 09:04 UTC trong khi đăng nhập mật khẩu cục bộ vẫn hoạt động bình thường.",
+              "evidence_ref": "AUTH-03"
+            }
+          ],
+          "valid_event_ids": [
+            "AUTH-01",
+            "AUTH-02",
+            "AUTH-03",
+            "AUTH-04"
+          ],
+          "tokens": 995,
+          "latency_s": 4.19,
+          "error": null
+        }
+      ],
+      "synthesis": {
+        "root_cause": "Hệ thống xác thực SSO trả về HTTP 401 liên tục do lệch vân tay chứng chỉ từ IdP corp-saml sau khi cập nhật metadata lúc 08:56 UTC.",
+        "impacted_subsystems": [
+          "auth"
+        ],
+        "claims": [
+          {
+            "claim": "Lỗi xác thực SSO trả về HTTP 401 do lệch vân tay chứng chỉ IdP corp-saml (kỳ vọng 9A:4F, nhận được 7C:12).",
+            "source_worker": "w1-auth",
+            "evidence_ref": "AUTH-02"
+          },
+          {
+            "claim": "Ghi nhận sự gia tăng đột biến lỗi đăng nhập SSO với 184 lần thất bại mỗi phút từ 09:04 UTC trong khi đăng nhập mật khẩu cục bộ vẫn hoạt động bình thường.",
+            "source_worker": "w1-auth",
+            "evidence_ref": "AUTH-03"
+          }
+        ],
+        "recommended_actions": [
+          "Kiểm tra và cập nhật lại đúng vân tay chứng chỉ của IdP corp-saml",
+          "Đồng bộ hóa metadata mới cho hệ thống xác thực SSO"
+        ],
+        "failed_subtasks": []
+      },
+      "grounding": {
+        "grounding_ok": true,
+        "claim_count": 2,
+        "bad_claims": []
+      },
+      "evidence_ids": [
+        "AUTH-02",
+        "AUTH-03"
+      ],
+      "tokens": {
+        "planner": 452,
+        "workers": 995,
+        "synthesizer": 847,
+        "total": 2294
+      },
+      "latency_s": 15.78
+    },
+    "orchestrator_score": {
+      "incident_id": "INC-01",
+      "type": "single_subsystem",
+      "pattern": "orchestrator_workers",
+      "workers_spawned": 1,
+      "investigated_subsystems": [
+        "auth"
+      ],
+      "expected_subsystems": [
+        "auth"
+      ],
+      "subsystem_recall": 1.0,
+      "evidence_recall": 1.0,
+      "keyword_hit_rate": 1.0,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 2294,
+      "latency_s": 15.78,
+      "passed": true
+    }
+  },
+  {
+    "incident_id": "INC-02",
+    "title": "Cảnh báo trùng giao dịch khi client retry webhook/checkout",
+    "routing": {
+      "incident_id": "INC-02",
+      "pattern": "simple_routing",
+      "route_decision": {
+        "subsystem": "payments",
+        "confidence": 0.98,
+        "reason": "Sự cố liên quan đến giao dịch trùng lặp (duplicate charge) và webhook/checkout trong hệ thống billing."
+      },
+      "investigated_subsystems": [
+        "payments"
+      ],
+      "workers_spawned": 1,
+      "worker_results": [
+        {
+          "worker_id": "route-w1-payments",
+          "subsystem": "payments",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Hệ thống payments ghi nhận cảnh báo trùng giao dịch cho đơn ord_7718 do client retry thiếu header Idempotency-Key và lỗi pool kết nối DB cạn kiệt (50/50).",
+          "findings": [
+            {
+              "claim": "Cảnh báo trùng giao dịch xuất hiện cho đơn ord_7718 do client retry thiếu header Idempotency-Key.",
+              "evidence_ref": "PAY-02"
+            },
+            {
+              "claim": "Kết nối CSDL db-primary cạn kiệt pool (50/50) gây timeout checkout_commit sau 8000ms, để lại 412 đơn hàng pending.",
+              "evidence_ref": "PAY-03"
+            },
+            {
+              "claim": "Tỷ lệ lỗi đạt 22.8% và độ trễ p95 đạt 9400ms do tranh chấp khóa trên bảng ledger_entries làm tồn đọng 412 job trong worker queue.",
+              "evidence_ref": "PAY-04"
+            }
+          ],
+          "tokens": 964,
+          "latency_s": 1.38,
+          "error": null
+        }
+      ],
+      "summary": "Hệ thống payments ghi nhận cảnh báo trùng giao dịch cho đơn ord_7718 do client retry thiếu header Idempotency-Key và lỗi pool kết nối DB cạn kiệt (50/50).",
+      "evidence_ids": [
+        "PAY-02",
+        "PAY-03",
+        "PAY-04"
+      ],
+      "tokens": {
+        "router": 277,
+        "workers": 964,
+        "total": 1241
+      },
+      "latency_s": 6.95
+    },
+    "routing_score": {
+      "incident_id": "INC-02",
+      "type": "single_subsystem",
+      "pattern": "simple_routing",
+      "workers_spawned": 1,
+      "investigated_subsystems": [
+        "payments"
+      ],
+      "expected_subsystems": [
+        "payments"
+      ],
+      "subsystem_recall": 1.0,
+      "evidence_recall": 0.5,
+      "keyword_hit_rate": 0.75,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 1241,
+      "latency_s": 6.95,
+      "passed": true
+    },
+    "orchestrator": {
+      "incident_id": "INC-02",
+      "pattern": "orchestrator_workers",
+      "plan": {
+        "mode": "orchestrate",
+        "justification": "Sự cố liên quan đến việc retry webhook và thanh toán từ phía client, đồng thời ảnh hưởng đến trạng thái đơn hàng (billing) và tính toàn vẹn dữ liệu cần tránh trùng lặp.",
+        "subtasks": [
+          {
+            "worker_id": "w1-payments",
+            "subsystem": "payments",
+            "focus": "Kiểm tra luồng xử lý webhook từ Stripe và logic chống trùng lặp (idempotency key) cho đơn ord_7718."
+          },
+          {
+            "worker_id": "w2-database",
+            "subsystem": "database",
+            "focus": "Kiểm tra các ràng buộc unique, transaction isolation hoặc race condition khi lưu trữ trạng thái đơn hàng và giao dịch."
+          },
+          {
+            "worker_id": "w3-gateway",
+            "subsystem": "gateway",
+            "focus": "Kiểm tra cấu hình timeout và hành vi retry request của client khi gọi API checkout."
+          }
+        ]
+      },
+      "guard_notes": [],
+      "limits": {
+        "max_workers": 3,
+        "max_concurrency": 2,
+        "worker_timeout_s": 60.0,
+        "worker_max_steps": 3
+      },
+      "peak_concurrency": 2,
+      "investigated_subsystems": [
+        "payments",
+        "database",
+        "gateway"
+      ],
+      "workers_spawned": 3,
+      "worker_results": [
+        {
+          "worker_id": "w1-payments",
+          "subsystem": "payments",
+          "focus": "Kiểm tra luồng xử lý webhook từ Stripe và logic chống trùng lặp (idempotency key) cho đơn ord_7718.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Hệ thống payments ghi nhận tỷ lệ lỗi 22.8% và p95 latency đạt 9400ms do cạn kiệt kết nối DB (pool 50/50). Đơn ord_7718 cảnh báo trùng giao dịch vì client retry bỏ qua header Idempotency-Key.",
+          "findings": [
+            {
+              "claim": "Cảnh báo trùng giao dịch cho đơn ord_7718 do client retry bỏ qua header Idempotency-Key.",
+              "evidence_ref": "PAY-02"
+            },
+            {
+              "claim": "Lỗi timeout checkout_commit do cạn kiệt connection pool (50/50) trên db-primary sau 8000ms, để lại 412 đơn ở trạng thái pending.",
+              "evidence_ref": "PAY-03"
+            }
+          ],
+          "valid_event_ids": [
+            "PAY-01",
+            "PAY-02",
+            "PAY-03",
+            "PAY-04"
+          ],
+          "tokens": 974,
+          "latency_s": 4.49,
+          "error": null
+        },
+        {
+          "worker_id": "w2-database",
+          "subsystem": "database",
+          "focus": "Kiểm tra các ràng buộc unique, transaction isolation hoặc race condition khi lưu trữ trạng thái đơn hàng và giao dịch.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Cơ sở dữ liệu quá tải do lệnh migration không dùng CONCURRENTLY giữ khóa SHARE trên bảng ledger_entries, gây ra hiện tượng xếp hàng khóa (31 phiên) và cạn kiệt toàn bộ kết nối (50/50).",
+          "findings": [
+            {
+              "claim": "Migration chạy lệnh CREATE INDEX WITHOUT CONCURRENTLY trên bảng ledger_entries gây khóa SHARE độc quyền.",
+              "evidence_ref": "DB-01"
+            },
+            {
+              "claim": "Có 31 giao dịch ghi phải xếp hàng chờ khóa và số lượng kết nối đạt mức tối đa 50/50.",
+              "evidence_ref": "DB-02"
+            },
+            {
+              "claim": "Connection pool bị bão hòa hoàn toàn với 50/50 kết nối hoạt động và CPU đạt 94.5%.",
+              "evidence_ref": "DB-03"
+            }
+          ],
+          "valid_event_ids": [
+            "DB-01",
+            "DB-02",
+            "DB-03",
+            "DB-04"
+          ],
+          "tokens": 983,
+          "latency_s": 12.09,
+          "error": null
+        },
+        {
+          "worker_id": "w3-gateway",
+          "subsystem": "gateway",
+          "focus": "Kiểm tra cấu hình timeout và hành vi retry request của client khi gọi API checkout.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Gateway ghi nhận tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 lên tới 10020ms do upstream timeout (10s) khi gọi POST /api/payments/checkout, dẫn đến việc client retry request và circuit breaker chuyển sang trạng thái half-open.",
+          "findings": [
+            {
+              "claim": "Upstream timeout 10 giây khi gọi POST /api/payments/checkout khiến gateway trả về HTTP 504 cho client.",
+              "evidence_ref": "GW-02"
+            },
+            {
+              "claim": "Circuit breaker cho upstream payments chuyển sang trạng thái half-open sau 40 phản hồi 504 liên tiếp.",
+              "evidence_ref": "GW-03"
+            }
+          ],
+          "valid_event_ids": [
+            "GW-01",
+            "GW-02",
+            "GW-03",
+            "GW-04"
+          ],
+          "tokens": 983,
+          "latency_s": 9.0,
+          "error": null
+        }
+      ],
+      "synthesis": {
+        "root_cause": "Lệnh migration chạy trên cơ sở dữ liệu không dùng CONCURRENTLY gây khóa SHARE bảng ledger_entries, làm cạn kiệt connection pool (50/50) và tăng độ trễ upstream. Điều này dẫn đến lỗi timeout checkout_commit, khiến client retry webhook/checkout nhưng bỏ qua header Idempotency-Key và gây ra cảnh báo trùng giao dịch cho đơn ord_7718.",
+        "impacted_subsystems": [
+          "payments",
+          "database",
+          "gateway"
+        ],
+        "claims": [
+          {
+            "claim": "Cảnh báo trùng giao dịch cho đơn ord_7718 do client retry bỏ qua header Idempotency-Key.",
+            "source_worker": "w1-payments",
+            "evidence_ref": "PAY-02"
+          },
+          {
+            "claim": "Lỗi timeout checkout_commit do cạn kiệt connection pool (50/50) trên db-primary sau 8000ms, để lại 412 đơn ở trạng thái pending.",
+            "source_worker": "w1-payments",
+            "evidence_ref": "PAY-03"
+          },
+          {
+            "claim": "Migration chạy lệnh CREATE INDEX WITHOUT CONCURRENTLY trên bảng ledger_entries gây khóa SHARE độc quyền.",
+            "source_worker": "w2-database",
+            "evidence_ref": "DB-01"
+          },
+          {
+            "claim": "Có 31 giao dịch ghi phải xếp hàng chờ khóa và số lượng kết nối đạt mức tối đa 50/50.",
+            "source_worker": "w2-database",
+            "evidence_ref": "DB-02"
+          },
+          {
+            "claim": "Connection pool bị bão hòa hoàn toàn với 50/50 kết nối hoạt động và CPU đạt 94.5%.",
+            "source_worker": "w2-database",
+            "evidence_ref": "DB-03"
+          },
+          {
+            "claim": "Upstream timeout 10 giây khi gọi POST /api/payments/checkout khiến gateway trả về HTTP 504 cho client.",
+            "source_worker": "w3-gateway",
+            "evidence_ref": "GW-02"
+          },
+          {
+            "claim": "Circuit breaker cho upstream payments chuyển sang trạng thái half-open sau 40 phản hồi 504 liên tiếp.",
+            "source_worker": "w3-gateway",
+            "evidence_ref": "GW-03"
+          }
+        ],
+        "recommended_actions": [
+          "Hủy hoặc tối ưu hóa lệnh migration đang tạo index mà không dùng CONCURRENTLY trên bảng ledger_entries.",
+          "Khôi phục connection pool của cơ sở dữ liệu và xử lý các đơn hàng đang ở trạng thái pending.",
+          "Yêu cầu client đảm bảo gửi kèm header Idempotency-Key khi thực hiện retry checkout/webhook."
+        ],
+        "failed_subtasks": []
+      },
+      "grounding": {
+        "grounding_ok": true,
+        "claim_count": 7,
+        "bad_claims": []
+      },
+      "evidence_ids": [
+        "DB-01",
+        "DB-02",
+        "DB-03",
+        "GW-02",
+        "GW-03",
+        "PAY-02",
+        "PAY-03"
+      ],
+      "tokens": {
+        "planner": 520,
+        "workers": 2940,
+        "synthesizer": 1721,
+        "total": 5181
+      },
+      "latency_s": 27.89
+    },
+    "orchestrator_score": {
+      "incident_id": "INC-02",
+      "type": "single_subsystem",
+      "pattern": "orchestrator_workers",
+      "workers_spawned": 3,
+      "investigated_subsystems": [
+        "database",
+        "gateway",
+        "payments"
+      ],
+      "expected_subsystems": [
+        "payments"
+      ],
+      "subsystem_recall": 1.0,
+      "evidence_recall": 0.5,
+      "keyword_hit_rate": 0.75,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 5181,
+      "latency_s": 27.89,
+      "passed": true
+    }
+  },
+  {
+    "incident_id": "INC-03",
+    "title": "Checkout quay vòng rồi báo 504, đơn kẹt pending hàng loạt",
+    "routing": {
+      "incident_id": "INC-03",
+      "pattern": "simple_routing",
+      "route_decision": {
+        "subsystem": "gateway",
+        "confidence": 0.8,
+        "reason": "Lỗi HTTP 504 Gateway Timeout xuất hiện khi checkout, cho thấy sự cố ở tầng biên hoặc thời gian chờ xử lý quá lâu."
+      },
+      "investigated_subsystems": [
+        "gateway"
+      ],
+      "workers_spawned": 1,
+      "worker_results": [
+        {
+          "worker_id": "route-w1-gateway",
+          "subsystem": "gateway",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Gateway ghi nhận tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 lên tới 10020ms do timeout khi gọi upstream thanh toán. Circuit breaker cho dịch vụ payments đã chuyển sang trạng thái half-open sau 40 lỗi 504 liên tiếp.",
+          "findings": [
+            {
+              "claim": "Tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 chạm mức 10020ms.",
+              "evidence_ref": "metrics"
+            },
+            {
+              "claim": "Gateway trả về HTTP 504 do timeout 10s khi gọi POST /api/payments/checkout.",
+              "evidence_ref": "GW-02"
+            },
+            {
+              "claim": "Circuit breaker chuyển sang trạng thái half-open sau 40 phản hồi 504 liên tiếp.",
+              "evidence_ref": "GW-03"
+            }
+          ],
+          "tokens": 947,
+          "latency_s": 1.31,
+          "error": null
+        }
+      ],
+      "summary": "Gateway ghi nhận tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 lên tới 10020ms do timeout khi gọi upstream thanh toán. Circuit breaker cho dịch vụ payments đã chuyển sang trạng thái half-open sau 40 lỗi 504 liên tiếp.",
+      "evidence_ids": [
+        "metrics",
+        "GW-02",
+        "GW-03"
+      ],
+      "tokens": {
+        "router": 300,
+        "workers": 947,
+        "total": 1247
+      },
+      "latency_s": 5.81
+    },
+    "routing_score": {
+      "incident_id": "INC-03",
+      "type": "multi_subsystem",
+      "pattern": "simple_routing",
+      "workers_spawned": 1,
+      "investigated_subsystems": [
+        "gateway"
+      ],
+      "expected_subsystems": [
+        "database",
+        "gateway",
+        "payments"
+      ],
+      "subsystem_recall": 0.33,
+      "evidence_recall": 0.25,
+      "keyword_hit_rate": 0.0,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 1247,
+      "latency_s": 5.81,
+      "passed": false
+    },
+    "orchestrator": {
+      "incident_id": "INC-03",
+      "pattern": "orchestrator_workers",
+      "plan": {
+        "mode": "orchestrate",
+        "justification": "Sự cố liên quan đến nhiều hệ thống con: checkout và đơn kẹt (payments), lỗi 504 timeout biên (gateway), đăng nhập chậm bất thường (auth), và hiện tượng kẹt hàng loạt có nguyên nhân tiềm ẩn từ cơ sở dữ liệu (database).",
+        "subtasks": [
+          {
+            "worker_id": "w1-gateway",
+            "subsystem": "gateway",
+            "focus": "Kiểm tra log HTTP 504, timeout biên và cấu hình circuit breaker tại thời điểm 09:11 UTC."
+          },
+          {
+            "worker_id": "w2-payments",
+            "subsystem": "payments",
+            "focus": "Điều tra luồng checkout, các đơn hàng đang kẹt pending và trạng thái tích hợp cổng thanh toán."
+          },
+          {
+            "worker_id": "w3-database",
+            "subsystem": "database",
+            "focus": "Kiểm tra connection pool, slow query, deadlock hoặc vấn đề lock bảng có thể gây nghẽn cho cả thanh toán lẫn xác thực."
+          }
+        ]
+      },
+      "guard_notes": [],
+      "limits": {
+        "max_workers": 3,
+        "max_concurrency": 2,
+        "worker_timeout_s": 60.0,
+        "worker_max_steps": 3
+      },
+      "peak_concurrency": 2,
+      "investigated_subsystems": [
+        "gateway",
+        "payments",
+        "database"
+      ],
+      "workers_spawned": 3,
+      "worker_results": [
+        {
+          "worker_id": "w1-gateway",
+          "subsystem": "gateway",
+          "focus": "Kiểm tra log HTTP 504, timeout biên và cấu hình circuit breaker tại thời điểm 09:11 UTC.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Gateway ghi nhận tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 lên tới 10020ms do quá hạn upstream khi gọi API thanh toán. Circuit breaker chuyển sang trạng thái half-open sau 40 phản hồi 504 liên tiếp.",
+          "findings": [
+            {
+              "claim": "Tỷ lệ HTTP 504 đạt 18.6% và p95 latency chạm 10020ms tại thời điểm sự cố.",
+              "evidence_ref": "GW-02"
+            },
+            {
+              "claim": "Circuit breaker cho upstream payments chuyển sang half-open sau 40 lỗi 504 liên tiếp.",
+              "evidence_ref": "GW-03"
+            }
+          ],
+          "valid_event_ids": [
+            "GW-01",
+            "GW-02",
+            "GW-03",
+            "GW-04"
+          ],
+          "tokens": 956,
+          "latency_s": 26.16,
+          "error": null
+        },
+        {
+          "worker_id": "w2-payments",
+          "subsystem": "payments",
+          "focus": "Điều tra luồng checkout, các đơn hàng đang kẹt pending và trạng thái tích hợp cổng thanh toán.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Hệ thống payments gặp lỗi timeout do cạn kiệt pool kết nối database (50/50), dẫn đến p95 latency tăng lên 9400ms và 412 đơn hàng bị kẹt trạng thái pending.",
+          "findings": [
+            {
+              "claim": "checkout_commit timeout khi chờ kết nối DB do pool đã cạn kiệt 50/50, để lại đơn hàng ở trạng thái pending.",
+              "evidence_ref": "PAY-03"
+            },
+            {
+              "claim": "Hàng đợi worker billing-capture tăng vọt lên 412 jobs do db-primary bị khóa chờ trên bảng ledger_entries.",
+              "evidence_ref": "PAY-04"
+            }
+          ],
+          "valid_event_ids": [
+            "PAY-01",
+            "PAY-02",
+            "PAY-03",
+            "PAY-04"
+          ],
+          "tokens": 1009,
+          "latency_s": 39.84,
+          "error": null
+        },
+        {
+          "worker_id": "w3-database",
+          "subsystem": "database",
+          "focus": "Kiểm tra connection pool, slow query, deadlock hoặc vấn đề lock bảng có thể gây nghẽn cho cả thanh toán lẫn xác thực.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Database quá tải nghiêm trọng do migration tạo index không dùng CONCURRENTLY khóa bảng ledger_entries, dẫn đến cạn kiệt connection pool (50/50) và 31 session chờ lock.",
+          "findings": [
+            {
+              "claim": "Connection pool đã bị bão hòa hoàn toàn 50/50 kết nối, khiến các yêu cầu kết nối mới bị từ chối hoặc xếp hàng trên 8 giây.",
+              "evidence_ref": "DB-03"
+            },
+            {
+              "claim": "Có 31 phiên giao dịch ghi đang bị xếp hàng chờ lock do bảng ledger_entries bị giữ Exclusive SHARE lock bởi tiến trình migration PID 4412.",
+              "evidence_ref": "DB-02"
+            }
+          ],
+          "valid_event_ids": [
+            "DB-01",
+            "DB-02",
+            "DB-03",
+            "DB-04"
+          ],
+          "tokens": 971,
+          "latency_s": 9.31,
+          "error": null
+        }
+      ],
+      "synthesis": {
+        "root_cause": "Database quá tải do migration tạo index không dùng CONCURRENTLY khóa bảng ledger_entries, gây cạn kiệt connection pool (50/50) và làm cho các giao dịch payments bị timeout, dẫn đến hàng loạt đơn hàng kẹt pending và lỗi 504 trên gateway.",
+        "impacted_subsystems": [
+          "gateway",
+          "payments",
+          "database"
+        ],
+        "claims": [
+          {
+            "claim": "Tỷ lệ HTTP 504 đạt 18.6% và p95 latency chạm 10020ms tại thời điểm sự cố, circuit breaker chuyển sang half-open sau 40 lỗi 504 liên tiếp.",
+            "source_worker": "w1-gateway",
+            "evidence_ref": "GW-02"
+          },
+          {
+            "claim": "checkout_commit timeout khi chờ kết nối DB do pool đã cạn kiệt 50/50, để lại 412 đơn hàng ở trạng thái pending do hàng đợi worker billing-capture tăng vọt.",
+            "source_worker": "w2-payments",
+            "evidence_ref": "PAY-03"
+          },
+          {
+            "claim": "Có 31 phiên giao dịch ghi bị xếp hàng chờ lock do bảng ledger_entries bị giữ Exclusive SHARE lock bởi tiến trình migration PID 4412, làm bão hòa hoàn toàn 50/50 kết nối.",
+            "source_worker": "w3-database",
+            "evidence_ref": "DB-02"
+          }
+        ],
+        "recommended_actions": [
+          "Hủy hoặc tối ưu hóa tiến trình migration đang giữ khóa trên bảng ledger_entries.",
+          "Khôi phục và mở rộng connection pool cho database để giải phóng các session đang chờ lock.",
+          "Xử lý và khôi phục lại các đơn hàng đang bị kẹt trạng thái pending trong hàng đợi billing-capture."
+        ],
+        "failed_subtasks": []
+      },
+      "grounding": {
+        "grounding_ok": true,
+        "claim_count": 3,
+        "bad_claims": []
+      },
+      "evidence_ids": [
+        "DB-02",
+        "DB-03",
+        "GW-02",
+        "GW-03",
+        "PAY-03",
+        "PAY-04"
+      ],
+      "tokens": {
+        "planner": 561,
+        "workers": 2936,
+        "synthesizer": 1438,
+        "total": 4935
+      },
+      "latency_s": 55.27
+    },
+    "orchestrator_score": {
+      "incident_id": "INC-03",
+      "type": "multi_subsystem",
+      "pattern": "orchestrator_workers",
+      "workers_spawned": 3,
+      "investigated_subsystems": [
+        "database",
+        "gateway",
+        "payments"
+      ],
+      "expected_subsystems": [
+        "database",
+        "gateway",
+        "payments"
+      ],
+      "subsystem_recall": 1.0,
+      "evidence_recall": 1.0,
+      "keyword_hit_rate": 0.8,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 4935,
+      "latency_s": 55.27,
+      "passed": true
+    }
+  },
+  {
+    "incident_id": "INC-04",
+    "title": "Khách hàng doanh nghiệp báo hệ thống chập chờn sau deploy sáng nay",
+    "routing": {
+      "incident_id": "INC-04",
+      "pattern": "simple_routing",
+      "route_decision": {
+        "subsystem": "gateway",
+        "confidence": 0.6,
+        "reason": "Lỗi chập chờn toàn bộ hệ thống sau khi deploy có khả năng cao liên quan đến tầng định tuyến biên hoặc timeout."
+      },
+      "investigated_subsystems": [
+        "gateway"
+      ],
+      "workers_spawned": 1,
+      "worker_results": [
+        {
+          "worker_id": "route-w1-gateway",
+          "subsystem": "gateway",
+          "status": "ok",
+          "severity": "degraded",
+          "summary": "Gateway ghi nhận tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 lên tới 10020ms do timeout khi gọi upstream payments.",
+          "findings": [
+            {
+              "claim": "Tỷ lệ lỗi HTTP 504 là 18.6% và p95 latency đạt 10020ms.",
+              "evidence_ref": "metrics"
+            },
+            {
+              "claim": "Upstream timeout (10s) khi gọi POST /api/payments/checkout dẫn đến trả về HTTP 504.",
+              "evidence_ref": "GW-02"
+            },
+            {
+              "claim": "Circuit breaker cho upstream=payments chuyển sang trạng thái half-open sau 40 lần liên tiếp nhận phản hồi 504.",
+              "evidence_ref": "GW-03"
+            }
+          ],
+          "tokens": 926,
+          "latency_s": 12.88,
+          "error": null
+        }
+      ],
+      "summary": "Gateway ghi nhận tỷ lệ lỗi HTTP 504 đạt 18.6% và độ trễ p95 lên tới 10020ms do timeout khi gọi upstream payments.",
+      "evidence_ids": [
+        "metrics",
+        "GW-02",
+        "GW-03"
+      ],
+      "tokens": {
+        "router": 296,
+        "workers": 926,
+        "total": 1222
+      },
+      "latency_s": 48.98
+    },
+    "routing_score": {
+      "incident_id": "INC-04",
+      "type": "ambiguous_cross_subsystem",
+      "pattern": "simple_routing",
+      "workers_spawned": 1,
+      "investigated_subsystems": [
+        "gateway"
+      ],
+      "expected_subsystems": [
+        "auth",
+        "database",
+        "payments"
+      ],
+      "subsystem_recall": 0.0,
+      "evidence_recall": 0.0,
+      "keyword_hit_rate": 0.0,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 1222,
+      "latency_s": 48.98,
+      "passed": false
+    },
+    "orchestrator": {
+      "incident_id": "INC-04",
+      "pattern": "orchestrator_workers",
+      "plan": {
+        "mode": "orchestrate",
+        "justification": "Sự cố xảy ra toàn diện trên toàn hệ thống ngay sau bản deploy sáng nay, chưa xác định rõ nguyên nhân gốc rễ và có khả năng liên quan đến nhiều thành phần (gateway, database, auth hoặc payments) nên cần phối hợp điều tra đa hệ thống.",
+        "subtasks": [
+          {
+            "worker_id": "w1-gateway",
+            "subsystem": "gateway",
+            "focus": "Kiểm tra log lỗi HTTP 502, 504, timeout biên và trạng thái circuit breaker kể từ 08:55 UTC."
+          },
+          {
+            "worker_id": "w2-database",
+            "subsystem": "database",
+            "focus": "Kiểm tra connection pool, slow query, và trạng thái migration của Postgres sau đợt deploy sáng nay."
+          },
+          {
+            "worker_id": "w3-auth",
+            "subsystem": "auth",
+            "focus": "Kiểm tra tỷ lệ lỗi 401, vấn đề xác thực token hoặc session của khách hàng doanh nghiệp."
+          }
+        ]
+      },
+      "guard_notes": [],
+      "limits": {
+        "max_workers": 3,
+        "max_concurrency": 2,
+        "worker_timeout_s": 60.0,
+        "worker_max_steps": 3
+      },
+      "peak_concurrency": 2,
+      "investigated_subsystems": [
+        "gateway",
+        "database",
+        "auth"
+      ],
+      "workers_spawned": 3,
+      "worker_results": [
+        {
+          "worker_id": "w1-gateway",
+          "subsystem": "gateway",
+          "focus": "Kiểm tra log lỗi HTTP 502, 504, timeout biên và trạng thái circuit breaker kể từ 08:55 UTC.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Hệ thống gateway gặp sự cố nghiêm trọng do timeout upstream, dẫn đến tỷ lệ lỗi HTTP 504 đạt 18.6% và P95 latency tăng lên 10020ms.",
+          "findings": [
+            {
+              "claim": "Tỷ lệ lỗi HTTP 504 đạt 18.6% và P95 latency lên tới 10020ms từ thời điểm sau 08:55 UTC.",
+              "evidence_ref": "GW-02"
+            },
+            {
+              "claim": "Circuit breaker cho upstream payments chuyển sang trạng thái half-open sau 40 lần liên tiếp nhận phản hồi 504.",
+              "evidence_ref": "GW-03"
+            }
+          ],
+          "valid_event_ids": [
+            "GW-01",
+            "GW-02",
+            "GW-03",
+            "GW-04"
+          ],
+          "tokens": 952,
+          "latency_s": 7.92,
+          "error": null
+        },
+        {
+          "worker_id": "w2-database",
+          "subsystem": "database",
+          "focus": "Kiểm tra connection pool, slow query, và trạng thái migration của Postgres sau đợt deploy sáng nay.",
+          "status": "ok",
+          "severity": "critical",
+          "summary": "Database gặp sự cố nghiêm trọng do migration tạo index không dùng 'CONCURRENTLY' trên bảng ledger_entries, gây khóa bảng, tràn connection pool (50/50) và 31 phiên chờ khóa.",
+          "findings": [
+            {
+              "claim": "Migration chạy lệnh tạo index không có CONCURRENTLY trên bảng ledger_entries lúc 08:55:40Z.",
+              "evidence_ref": "DB-01"
+            },
+            {
+              "claim": "Xuất hiện khóa độc quyền SHARE giữ bởi migration làm 31 giao dịch ghi phải xếp hàng chờ lúc 09:10:02Z.",
+              "evidence_ref": "DB-02"
+            },
+            {
+              "claim": "Connection pool bị bão hòa hoàn toàn ở mức 50/50 kết nối hoạt động lúc 09:11:15Z.",
+              "evidence_ref": "DB-03"
+            }
+          ],
+          "valid_event_ids": [
+            "DB-01",
+            "DB-02",
+            "DB-03",
+            "DB-04"
+          ],
+          "tokens": 1011,
+          "latency_s": 9.98,
+          "error": null
+        },
+        {
+          "worker_id": "w3-auth",
+          "subsystem": "auth",
+          "focus": "Kiểm tra tỷ lệ lỗi 401, vấn đề xác thực token hoặc session của khách hàng doanh nghiệp.",
+          "status": "ok",
+          "severity": "degraded",
+          "summary": "Hệ thống auth ghi nhận tỷ lệ lỗi 14.2% và p95 latency tăng lên 480ms sau bản deploy v2.14.0 lúc 08:56. Nguyên nhân chính do lỗi xác thực callback SSO (lệch certificate thumbprint) và nghẽn pool kết nối DB.",
+          "findings": [
+            {
+              "claim": "Độ trễ p95 tăng lên 480ms do kết nối upstream chậm trên db-primary.",
+              "evidence_ref": "AUTH-04"
+            }
+          ],
+          "valid_event_ids": [
+            "AUTH-01",
+            "AUTH-02",
+            "AUTH-03",
+            "AUTH-04"
+          ],
+          "tokens": 1015,
+          "latency_s": 6.38,
+          "error": null
+        }
+      ],
+      "synthesis": {
+        "root_cause": "Sự cố chập chờn xảy ra do bản deploy lúc 08:55 UTC chạy migration tạo index không dùng CONCURRENTLY trên bảng ledger_entries, gây khóa bảng và làm cạn kiệt connection pool của database. Điều này lan truyền sang hệ thống gateway và auth, gây ra tình trạng timeout upstream nghiêm trọng với tỷ lệ lỗi HTTP 504 cao và độ trễ tăng đột biến.",
+        "impacted_subsystems": [
+          "gateway",
+          "database",
+          "auth"
+        ],
+        "claims": [
+          {
+            "claim": "Tỷ lệ lỗi HTTP 504 đạt 18.6% và P95 latency lên tới 10020ms từ thời điểm sau 08:55 UTC.",
+            "source_worker": "w1-gateway",
+            "evidence_ref": "GW-02"
+          },
+          {
+            "claim": "Circuit breaker cho upstream payments chuyển sang trạng thái half-open sau 40 lần liên tiếp nhận phản hồi 504.",
+            "source_worker": "w1-gateway",
+            "evidence_ref": "GW-03"
+          },
+          {
+            "claim": "Migration chạy lệnh tạo index không có CONCURRENTLY trên bảng ledger_entries lúc 08:55:40Z.",
+            "source_worker": "w2-database",
+            "evidence_ref": "DB-01"
+          },
+          {
+            "claim": "Xuất hiện khóa độc quyền SHARE giữ bởi migration làm 31 giao dịch ghi phải xếp hàng chờ lúc 09:10:02Z.",
+            "source_worker": "w2-database",
+            "evidence_ref": "DB-02"
+          },
+          {
+            "claim": "Connection pool bị bão hòa hoàn toàn ở mức 50/50 kết nối hoạt động lúc 09:11:15Z.",
+            "source_worker": "w2-database",
+            "evidence_ref": "DB-03"
+          },
+          {
+            "claim": "Độ trễ p95 tăng lên 480ms do kết nối upstream chậm trên db-primary.",
+            "source_worker": "w3-auth",
+            "evidence_ref": "AUTH-04"
+          }
+        ],
+        "recommended_actions": [
+          "Hủy hoặc tạm dừng tiến trình migration tạo index không dùng CONCURRENTLY trên bảng ledger_entries.",
+          "Giải phóng các tiến trình đang giữ khóa độc quyền SHARE trên database.",
+          "Kiểm tra và phục hồi lại connection pool cho database và auth.",
+          "Theo dõi lại các chỉ số HTTP 504 và P95 latency tại gateway sau khi database đã ổn định."
+        ],
+        "failed_subtasks": []
+      },
+      "grounding": {
+        "grounding_ok": true,
+        "claim_count": 6,
+        "bad_claims": []
+      },
+      "evidence_ids": [
+        "AUTH-04",
+        "DB-01",
+        "DB-02",
+        "DB-03",
+        "GW-02",
+        "GW-03"
+      ],
+      "tokens": {
+        "planner": 559,
+        "workers": 2978,
+        "synthesizer": 1627,
+        "total": 5164
+      },
+      "latency_s": 20.03
+    },
+    "orchestrator_score": {
+      "incident_id": "INC-04",
+      "type": "ambiguous_cross_subsystem",
+      "pattern": "orchestrator_workers",
+      "workers_spawned": 3,
+      "investigated_subsystems": [
+        "auth",
+        "database",
+        "gateway"
+      ],
+      "expected_subsystems": [
+        "auth",
+        "database",
+        "payments"
+      ],
+      "subsystem_recall": 0.67,
+      "evidence_recall": 0.5,
+      "keyword_hit_rate": 0.75,
+      "hard_cap_ok": true,
+      "no_self_spawn": true,
+      "grounding_ok": true,
+      "total_tokens": 5164,
+      "latency_s": 20.03,
+      "passed": false
+    }
+  }
+]

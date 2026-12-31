@@ -1,0 +1,37 @@
+{
+  "subsystem": "payments",
+  "owner": "team-billing",
+  "window": "2026-12-31T08:50:00Z..2026-12-31T09:20:00Z",
+  "metrics": {
+    "error_rate_pct": 22.8,
+    "p95_latency_ms": 9400,
+    "pending_orders_count": 412,
+    "webhook_duplicates_15m": 19
+  },
+  "events": [
+    {
+      "id": "PAY-01",
+      "ts": "2026-12-31T08:58:00Z",
+      "level": "WARN",
+      "msg": "Stripe webhook event evt_90421 delivered twice within 4s; idempotency guard skipped duplicate ledger insert."
+    },
+    {
+      "id": "PAY-02",
+      "ts": "2026-12-31T09:00:12Z",
+      "level": "ERROR",
+      "msg": "Duplicate charge warning emitted for order ord_7718 because client retry omitted Idempotency-Key header."
+    },
+    {
+      "id": "PAY-03",
+      "ts": "2026-12-31T09:11:30Z",
+      "level": "ERROR",
+      "msg": "checkout_commit timed out waiting for DB connection on db-primary (pool exhausted 50/50) after 8000ms; order left in pending."
+    },
+    {
+      "id": "PAY-04",
+      "ts": "2026-12-31T09:13:05Z",
+      "level": "ERROR",
+      "msg": "Worker queue billing-capture backlog jumped from 4 to 412 jobs due to db-primary lock waits on table ledger_entries."
+    }
+  ]
+}
