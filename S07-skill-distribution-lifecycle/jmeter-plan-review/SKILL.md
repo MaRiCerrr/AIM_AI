@@ -1,9 +1,9 @@
 ---
 name: jmeter-plan-review
-description: Review kịch bản load test JMeter của app BookRoom. Dùng khi người dùng nhờ review, soát hoặc kiểm tra file .jmx, test plan hay thread group trước khi chạy.
+description: Review kịch bản load test JMeter (file .jmx) của app BookRoom và báo lỗi cấu hình trước khi chạy. Dùng khi người dùng nhờ review, soát, kiểm tra (check) một test plan, hoặc hỏi một chi tiết bất kỳ trong kịch bản có đúng, đủ, cần thiết, hợp lý, an toàn không, ví dụ số user, ramp-up, điểm dừng, assertion, dữ liệu, token ghi trong file. Dùng cả khi câu hỏi ngắn, không nhắc JMeter hay không nói rõ file nào. Kịch bản tìm phòng và đặt phòng là file có sẵn trong repo, nên gọi skill trước rồi đọc file, đừng trả lời theo kiến thức chung kể cả khi thấy tự trả lời được. Không dùng khi người dùng nhờ thay đổi kịch bản (viết mới, thêm, đổi, xóa, chuyển đổi), dù có nhắc tên file hay chi tiết ở trên. Cũng không dùng để giải thích khái niệm load testing hay JMeter, giải thích file, cài đặt, viết tài liệu hay checklist, hoặc đọc kết quả sau khi chạy (file .jtl, dùng jmeter-result-report).
 metadata:
   owner: MaRiCerrr
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Review kịch bản JMeter
